@@ -1,0 +1,1055 @@
+[
+  {
+    "id": "otitis-media-aguda",
+    "nombre": "Otitis media aguda",
+    "tags": ["oma", "otitis", "oido", "otalgia"],
+    "notas": ["Guía AAP 2013: niños de 6 meses a 12 años.", "Adultos: [TODO esquema con fuente]."],
+    "items": [
+      {
+        "id": "oma-amox-ped",
+        "farmaco": "Amoxicilina",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["penicilina"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "amoxicilina",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 80,
+            "mgKgMax": 90,
+            "tomasDia": 2
+          },
+          "presentacionId": "amoxicilina-500-5"
+        },
+        "via": "oral",
+        "frecuencia": "cada 12 horas",
+        "duracion": "< 2 años: 10 días; 2–5 años: 7 días; ≥ 6 años: 5–7 días",
+        "fuente": {
+          "cita": "Lieberthal AS, et al. The diagnosis and management of acute otitis media. Pediatrics 2013;131:e964-e999 (AAP)",
+          "año": 2013
+        },
+        "edadMinMeses": 6,
+        "edadMaxMeses": 156
+      },
+      {
+        "id": "oma-amoxclav-ped",
+        "farmaco": "Amoxicilina/ácido clavulánico",
+        "poblacion": "pediatrico",
+        "linea": "alternativa",
+        "grupos": ["penicilina"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "amoxicilina-clavulanico",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 90,
+            "mgKgMax": 90,
+            "tomasDia": 2
+          },
+          "presentacionId": "amoxiclav-400-57-5"
+        },
+        "via": "oral",
+        "frecuencia": "cada 12 horas",
+        "duracion": "< 2 años: 10 días; 2–5 años: 7 días; ≥ 6 años: 5–7 días",
+        "fuente": {
+          "cita": "Lieberthal AS, et al. The diagnosis and management of acute otitis media. Pediatrics 2013;131:e964-e999 (AAP)",
+          "año": 2013
+        },
+        "nota": "Si recibió amoxicilina en los últimos 30 días, conjuntivitis purulenta asociada o falta de respuesta. Dosis referida a amoxicilina. La AAP usa la formulación 14:1 (6,4 mg/kg/día de clavulánico); con 400/57 mg (7:1) la dosis de clavulánico se duplica: verificar.",
+        "edadMinMeses": 6,
+        "edadMaxMeses": 156
+      },
+      {
+        "id": "oma-cefurox-ped",
+        "farmaco": "Cefuroxima axetilo",
+        "poblacion": "pediatrico",
+        "linea": "alergia",
+        "grupos": ["cefalosporina"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "cefuroxima-axetilo",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 30,
+            "mgKgMax": 30,
+            "tomasDia": 2
+          }
+        },
+        "via": "oral",
+        "frecuencia": "cada 12 horas",
+        "duracion": "< 2 años: 10 días; 2–5 años: 7 días; ≥ 6 años: 5–7 días",
+        "fuente": {
+          "cita": "Lieberthal AS, et al. The diagnosis and management of acute otitis media. Pediatrics 2013;131:e964-e999 (AAP)",
+          "año": 2013
+        },
+        "nota": "Alergia a penicilina no grave (no tipo I).",
+        "edadMinMeses": 6,
+        "edadMaxMeses": 156
+      }
+    ],
+    "revisado": false
+  },
+  {
+    "id": "faringoamigdalitis-estreptococica",
+    "nombre": "Faringoamigdalitis estreptocócica",
+    "tags": ["faringitis", "amigdalitis", "estreptococo", "odinofagia"],
+    "notas": ["Tratar solo con test rápido o cultivo positivo para estreptococo grupo A."],
+    "items": [
+      {
+        "id": "fa-amox-ped",
+        "farmaco": "Amoxicilina",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["penicilina"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "amoxicilina",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 50,
+            "mgKgMax": 50,
+            "tomasDia": 1,
+            "topeDiaMg": 1000
+          },
+          "presentacionId": "amoxicilina-500-5"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas (alternativa: 25 mg/kg cada 12 horas, máx. 500 mg por toma)",
+        "duracion": "10 días",
+        "fuente": {
+          "cita": "Shulman ST, et al. Clinical practice guideline for the diagnosis and management of group A streptococcal pharyngitis: 2012 update by the IDSA. Clin Infect Dis 2012;55:e86-e102",
+          "año": 2012
+        }
+      },
+      {
+        "id": "fa-pnbz-ped",
+        "farmaco": "Penicilina benzatina",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["penicilina"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "< 27 kg: 600.000 UI; ≥ 27 kg: 1.200.000 UI",
+          "pedmedId": "penicilina-g-benzatina"
+        },
+        "via": "intramuscular",
+        "frecuencia": "dosis única",
+        "duracion": "dosis única",
+        "fuente": {
+          "cita": "Shulman ST, et al. Clinical practice guideline for the diagnosis and management of group A streptococcal pharyngitis: 2012 update by the IDSA. Clin Infect Dis 2012;55:e86-e102",
+          "año": 2012
+        },
+        "nota": "La dosis por peso de PedMed (50.000 UI/kg) difiere de esta pauta por tramos de la IDSA."
+      },
+      {
+        "id": "fa-cefadrox-ped",
+        "farmaco": "Cefadroxilo",
+        "poblacion": "pediatrico",
+        "linea": "alergia",
+        "grupos": ["cefalosporina"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "cefadroxilo",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 30,
+            "mgKgMax": 30,
+            "tomasDia": 1,
+            "topeDiaMg": 1000
+          },
+          "presentacionId": "cefadroxilo-500-5"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "10 días",
+        "fuente": {
+          "cita": "Shulman ST, et al. Clinical practice guideline for the diagnosis and management of group A streptococcal pharyngitis: 2012 update by the IDSA. Clin Infect Dis 2012;55:e86-e102",
+          "año": 2012
+        },
+        "nota": "Evitar si la alergia a penicilina fue de tipo inmediato (anafilaxia)."
+      },
+      {
+        "id": "fa-azi-ped",
+        "farmaco": "Azitromicina",
+        "poblacion": "pediatrico",
+        "linea": "alergia",
+        "grupos": ["macrolido"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "azitromicina",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 12,
+            "mgKgMax": 12,
+            "tomasDia": 1,
+            "topeDiaMg": 500
+          }
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "5 días",
+        "fuente": {
+          "cita": "Shulman ST, et al. Clinical practice guideline for the diagnosis and management of group A streptococcal pharyngitis: 2012 update by the IDSA. Clin Infect Dis 2012;55:e86-e102",
+          "año": 2012
+        }
+      },
+      {
+        "id": "fa-amox-ad",
+        "farmaco": "Amoxicilina",
+        "poblacion": "adulto",
+        "linea": "primera",
+        "grupos": ["penicilina"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "1 g"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas (alternativa: 500 mg cada 12 horas)",
+        "duracion": "10 días",
+        "fuente": {
+          "cita": "Shulman ST, et al. Clinical practice guideline for the diagnosis and management of group A streptococcal pharyngitis: 2012 update by the IDSA. Clin Infect Dis 2012;55:e86-e102",
+          "año": 2012
+        },
+        "ajusteRenal": [
+          {
+            "clcrMenorQue": 30,
+            "texto": "No usar 875 mg; 250–500 mg cada 12 horas",
+            "evitar": false
+          },
+          {
+            "clcrMenorQue": 10,
+            "texto": "250–500 mg cada 24 horas",
+            "evitar": false
+          }
+        ],
+        "fuenteRenal": {
+          "cita": "Amoxicilina, información de prescripción (ficha FDA, DailyMed): ajuste en insuficiencia renal",
+          "año": null,
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=amoxicillin"
+        }
+      },
+      {
+        "id": "fa-pnbz-ad",
+        "farmaco": "Penicilina benzatina",
+        "poblacion": "adulto",
+        "linea": "primera",
+        "grupos": ["penicilina"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "1.200.000 UI"
+        },
+        "via": "intramuscular",
+        "frecuencia": "dosis única",
+        "duracion": "dosis única",
+        "fuente": {
+          "cita": "Shulman ST, et al. Clinical practice guideline for the diagnosis and management of group A streptococcal pharyngitis: 2012 update by the IDSA. Clin Infect Dis 2012;55:e86-e102",
+          "año": 2012
+        }
+      },
+      {
+        "id": "fa-cefadrox-ad",
+        "farmaco": "Cefadroxilo",
+        "poblacion": "adulto",
+        "linea": "alergia",
+        "grupos": ["cefalosporina"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "1 g"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "10 días",
+        "fuente": {
+          "cita": "Shulman ST, et al. Clinical practice guideline for the diagnosis and management of group A streptococcal pharyngitis: 2012 update by the IDSA. Clin Infect Dis 2012;55:e86-e102",
+          "año": 2012
+        },
+        "nota": "Evitar si la alergia a penicilina fue de tipo inmediato (anafilaxia)."
+      },
+      {
+        "id": "fa-azi-ad",
+        "farmaco": "Azitromicina",
+        "poblacion": "adulto",
+        "linea": "alergia",
+        "grupos": ["macrolido"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "500 mg (12 mg/kg, máx. 500 mg)"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "5 días",
+        "fuente": {
+          "cita": "Shulman ST, et al. Clinical practice guideline for the diagnosis and management of group A streptococcal pharyngitis: 2012 update by the IDSA. Clin Infect Dis 2012;55:e86-e102",
+          "año": 2012
+        }
+      }
+    ],
+    "revisado": false
+  },
+  {
+    "id": "infeccion-urinaria",
+    "nombre": "Infección urinaria",
+    "tags": ["itu", "cistitis", "disuria", "urinaria", "pielonefritis"],
+    "notas": [
+      "Adultos: cistitis aguda no complicada en mujeres no embarazadas (IDSA/ESCMID).",
+      "Pediatría: primera ITU febril de 2 a 24 meses (AAP); ajustar según urocultivo.",
+      "Considerar la resistencia local antes de elegir el antibiótico."
+    ],
+    "items": [
+      {
+        "id": "itu-nitro-ad",
+        "farmaco": "Nitrofurantoína (macrocristales)",
+        "poblacion": "adulto",
+        "linea": "primera",
+        "grupos": ["nitrofurantoina"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "100 mg"
+        },
+        "via": "oral",
+        "frecuencia": "cada 12 horas",
+        "duracion": "5 días",
+        "fuente": {
+          "cita": "Gupta K, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women: 2010 update by the IDSA and ESCMID. Clin Infect Dis 2011;52:e103-e120",
+          "año": 2011
+        },
+        "ajusteRenal": [
+          {
+            "clcrMenorQue": 30,
+            "texto": "Evitar con ClCr < 30 mL/min",
+            "evitar": true
+          }
+        ],
+        "fuenteRenal": {
+          "cita": "2023 American Geriatrics Society Beers Criteria Update Expert Panel. J Am Geriatr Soc 2023;71:2052-2081 (evitar con ClCr < 30 mL/min; criterio para personas mayores)",
+          "año": 2023
+        },
+        "embarazo": {
+          "nivel": "precaucion",
+          "hastaSemana": 13,
+          "texto": "Primer trimestre: usar solo si no hay otra alternativa adecuada.",
+          "fuente": {
+            "cita": "ACOG Committee Opinion No. 717: Sulfonamides, nitrofurantoin, and risk of birth defects. Obstet Gynecol 2017;130:e150-e152",
+            "año": 2017
+          }
+        }
+      },
+      {
+        "id": "itu-fosfo-ad",
+        "farmaco": "Fosfomicina trometamol",
+        "poblacion": "adulto",
+        "linea": "primera",
+        "grupos": ["fosfomicina"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "3 g"
+        },
+        "via": "oral",
+        "frecuencia": "dosis única",
+        "duracion": "dosis única",
+        "fuente": {
+          "cita": "Gupta K, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women: 2010 update by the IDSA and ESCMID. Clin Infect Dis 2011;52:e103-e120",
+          "año": 2011
+        }
+      },
+      {
+        "id": "itu-cotri-ad",
+        "farmaco": "Cotrimoxazol (trimetoprim/sulfametoxazol)",
+        "poblacion": "adulto",
+        "linea": "alternativa",
+        "grupos": ["sulfonamida"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "160/800 mg"
+        },
+        "via": "oral",
+        "frecuencia": "cada 12 horas",
+        "duracion": "3 días",
+        "fuente": {
+          "cita": "Gupta K, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women: 2010 update by the IDSA and ESCMID. Clin Infect Dis 2011;52:e103-e120",
+          "año": 2011
+        },
+        "nota": "Solo si la resistencia local es < 20 % o hay sensibilidad demostrada.",
+        "embarazo": {
+          "nivel": "precaucion",
+          "hastaSemana": 13,
+          "texto": "Primer trimestre: usar solo si no hay otra alternativa adecuada.",
+          "fuente": {
+            "cita": "ACOG Committee Opinion No. 717: Sulfonamides, nitrofurantoin, and risk of birth defects. Obstet Gynecol 2017;130:e150-e152",
+            "año": 2017
+          }
+        }
+      },
+      {
+        "id": "itu-amoxclav-ped",
+        "farmaco": "Amoxicilina/ácido clavulánico",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["penicilina"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "amoxicilina-clavulanico",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 20,
+            "mgKgMax": 40,
+            "tomasDia": 3
+          },
+          "presentacionId": "amoxiclav-400-57-5"
+        },
+        "via": "oral",
+        "frecuencia": "cada 8 horas",
+        "duracion": "7–14 días",
+        "fuente": {
+          "cita": "AAP Subcommittee on Urinary Tract Infection. Urinary tract infection: clinical practice guideline for the diagnosis and management of the initial UTI in febrile infants and children 2 to 24 months. Pediatrics 2011;128:595-610",
+          "año": 2011
+        },
+        "edadMinMeses": 2,
+        "edadMaxMeses": 24,
+        "nota": "Dosis referida a amoxicilina."
+      },
+      {
+        "id": "itu-cefix-ped",
+        "farmaco": "Cefixima",
+        "poblacion": "pediatrico",
+        "linea": "alternativa",
+        "grupos": ["cefalosporina"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "cefixima",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 8,
+            "mgKgMax": 8,
+            "tomasDia": 1
+          }
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "7–14 días",
+        "fuente": {
+          "cita": "AAP Subcommittee on Urinary Tract Infection. Urinary tract infection: clinical practice guideline for the diagnosis and management of the initial UTI in febrile infants and children 2 to 24 months. Pediatrics 2011;128:595-610",
+          "año": 2011
+        },
+        "edadMinMeses": 2,
+        "edadMaxMeses": 24
+      }
+    ],
+    "revisado": false
+  },
+  {
+    "id": "neumonia-adquirida-comunidad",
+    "nombre": "Neumonía adquirida en la comunidad",
+    "tags": ["nac", "neumonia", "tos", "fiebre"],
+    "notas": [
+      "Adultos: NAC ambulatoria sin comorbilidades (ATS/IDSA 2019).",
+      "Pediatría: mayores de 3 meses con sospecha bacteriana y manejo ambulatorio (PIDS/IDSA 2011)."
+    ],
+    "items": [
+      {
+        "id": "nac-amox-ped",
+        "farmaco": "Amoxicilina",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["penicilina"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "amoxicilina",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 90,
+            "mgKgMax": 90,
+            "tomasDia": 2,
+            "topeDiaMg": 4000
+          },
+          "presentacionId": "amoxicilina-500-5"
+        },
+        "via": "oral",
+        "frecuencia": "cada 12 horas",
+        "duracion": "[completar duración]",
+        "fuente": {
+          "cita": "Bradley JS, et al. The management of community-acquired pneumonia in infants and children older than 3 months of age: guidelines by the PIDS and IDSA. Clin Infect Dis 2011;53:e25-e76",
+          "año": 2011
+        },
+        "edadMinMeses": 3
+      },
+      {
+        "id": "nac-azi-ped",
+        "farmaco": "Azitromicina",
+        "poblacion": "pediatrico",
+        "linea": "alternativa",
+        "grupos": ["macrolido"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "azitromicina"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "5 días",
+        "fuente": {
+          "cita": "Bradley JS, et al. The management of community-acquired pneumonia in infants and children older than 3 months of age: guidelines by the PIDS and IDSA. Clin Infect Dis 2011;53:e25-e76",
+          "año": 2011
+        },
+        "edadMinMeses": 3,
+        "nota": "Sospecha de neumonía atípica. Dosis de PedMed: 10 mg/kg el día 1 y 5 mg/kg los días 2–5."
+      },
+      {
+        "id": "nac-amox-ad",
+        "farmaco": "Amoxicilina",
+        "poblacion": "adulto",
+        "linea": "primera",
+        "grupos": ["penicilina"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "1 g"
+        },
+        "via": "oral",
+        "frecuencia": "cada 8 horas",
+        "duracion": "mínimo 5 días",
+        "fuente": {
+          "cita": "Metlay JP, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the ATS and IDSA. Am J Respir Crit Care Med 2019;200:e45-e67",
+          "año": 2019
+        },
+        "ajusteRenal": [
+          {
+            "clcrMenorQue": 30,
+            "texto": "No usar 875 mg; 250–500 mg cada 12 horas",
+            "evitar": false
+          },
+          {
+            "clcrMenorQue": 10,
+            "texto": "250–500 mg cada 24 horas",
+            "evitar": false
+          }
+        ],
+        "fuenteRenal": {
+          "cita": "Amoxicilina, información de prescripción (ficha FDA, DailyMed): ajuste en insuficiencia renal",
+          "año": null,
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=amoxicillin"
+        }
+      },
+      {
+        "id": "nac-doxi-ad",
+        "farmaco": "Doxiciclina",
+        "poblacion": "adulto",
+        "linea": "alternativa",
+        "grupos": ["tetraciclina"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "100 mg"
+        },
+        "via": "oral",
+        "frecuencia": "cada 12 horas",
+        "duracion": "mínimo 5 días",
+        "fuente": {
+          "cita": "Metlay JP, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the ATS and IDSA. Am J Respir Crit Care Med 2019;200:e45-e67",
+          "año": 2019
+        }
+      },
+      {
+        "id": "nac-azi-ad",
+        "farmaco": "Azitromicina",
+        "poblacion": "adulto",
+        "linea": "alternativa",
+        "grupos": ["macrolido"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "500 mg el día 1, luego 250 mg al día"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "5 días",
+        "fuente": {
+          "cita": "Metlay JP, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the ATS and IDSA. Am J Respir Crit Care Med 2019;200:e45-e67",
+          "año": 2019
+        },
+        "nota": "Solo si la resistencia local de neumococo a macrólidos es < 25 %."
+      }
+    ],
+    "revisado": false
+  },
+  {
+    "id": "crisis-asmatica",
+    "nombre": "Crisis asmática",
+    "tags": ["asma", "sibilancias", "broncoespasmo", "disnea"],
+    "notas": [
+      "Evaluar gravedad antes de indicar manejo ambulatorio.",
+      "Adolescentes ≥ 12 años: esquema de adultos (GINA)."
+    ],
+    "items": [
+      {
+        "id": "asma-salbu-ped",
+        "farmaco": "Salbutamol inhalador (100 mcg/puff) con aerocámara",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["adrenergico"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "≤ 5 años: 2 puffs (200 mcg); 6–11 años: 4–10 puffs"
+        },
+        "via": "inhalatoria con aerocámara",
+        "frecuencia": "cada 20 minutos durante la primera hora; luego según respuesta",
+        "duracion": "según evolución",
+        "fuente": {
+          "cita": "Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2024 update",
+          "año": 2024,
+          "url": "https://ginasthma.org/reports/"
+        }
+      },
+      {
+        "id": "asma-pred-ped-0-2",
+        "farmaco": "Prednisolona",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["corticoide"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "prednisolona",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 1,
+            "mgKgMax": 2,
+            "tomasDia": 1,
+            "topeDiaMg": 20
+          },
+          "presentacionId": "prednisolona-15-5"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "3–5 días",
+        "fuente": {
+          "cita": "Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2024 update",
+          "año": 2024,
+          "url": "https://ginasthma.org/reports/"
+        },
+        "edadMaxMeses": 24
+      },
+      {
+        "id": "asma-pred-ped-2-5",
+        "farmaco": "Prednisolona",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["corticoide"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "prednisolona",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 1,
+            "mgKgMax": 2,
+            "tomasDia": 1,
+            "topeDiaMg": 30
+          },
+          "presentacionId": "prednisolona-15-5"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "3–5 días",
+        "fuente": {
+          "cita": "Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2024 update",
+          "año": 2024,
+          "url": "https://ginasthma.org/reports/"
+        },
+        "edadMinMeses": 24,
+        "edadMaxMeses": 72
+      },
+      {
+        "id": "asma-pred-ped-6-11",
+        "farmaco": "Prednisolona",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["corticoide"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "prednisolona",
+          "indicacion": {
+            "base": "dia",
+            "mgKgMin": 1,
+            "mgKgMax": 2,
+            "tomasDia": 1,
+            "topeDiaMg": 40
+          },
+          "presentacionId": "prednisolona-15-5"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "3–5 días",
+        "fuente": {
+          "cita": "Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2024 update",
+          "año": 2024,
+          "url": "https://ginasthma.org/reports/"
+        },
+        "edadMinMeses": 72,
+        "edadMaxMeses": 144
+      },
+      {
+        "id": "asma-salbu-ad",
+        "farmaco": "Salbutamol inhalador (100 mcg/puff) con aerocámara",
+        "poblacion": "adulto",
+        "linea": "primera",
+        "grupos": ["adrenergico"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "4–10 puffs"
+        },
+        "via": "inhalatoria con aerocámara",
+        "frecuencia": "cada 20 minutos durante la primera hora; luego según respuesta",
+        "duracion": "según evolución",
+        "fuente": {
+          "cita": "Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2024 update",
+          "año": 2024,
+          "url": "https://ginasthma.org/reports/"
+        }
+      },
+      {
+        "id": "asma-pred-ad",
+        "farmaco": "Prednisolona",
+        "poblacion": "adulto",
+        "linea": "primera",
+        "grupos": ["corticoide"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "40–50 mg"
+        },
+        "via": "oral",
+        "frecuencia": "cada 24 horas",
+        "duracion": "5–7 días",
+        "fuente": {
+          "cita": "Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2024 update",
+          "año": 2024,
+          "url": "https://ginasthma.org/reports/"
+        },
+        "nota": "En Chile se usa con frecuencia prednisona: [TODO equivalencia con fuente]."
+      }
+    ],
+    "revisado": false
+  },
+  {
+    "id": "crup",
+    "nombre": "Laringitis obstructiva (crup)",
+    "tags": ["crup", "laringitis", "estridor", "tos perruna"],
+    "notas": ["Adultos: no aplica."],
+    "items": [
+      {
+        "id": "crup-dexa-ped",
+        "farmaco": "Dexametasona",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["corticoide"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "dexametasona"
+        },
+        "via": "oral (o IM/IV si no tolera)",
+        "frecuencia": "dosis única",
+        "duracion": "dosis única",
+        "fuente": {
+          "cita": "Gates A, et al. Glucocorticoids for croup in children. Cochrane Database Syst Rev 2018;(8):CD001955",
+          "año": 2018
+        },
+        "nota": "Dosis de PedMed (0,15–0,6 mg/kg, máx. 10 mg). La concentración de PedMed es referencial: verificar la presentación disponible."
+      }
+    ],
+    "revisado": false
+  },
+  {
+    "id": "anafilaxia",
+    "nombre": "Anafilaxia",
+    "tags": ["anafilaxia", "alergia", "shock anafilactico", "urticaria"],
+    "notas": [
+      "La adrenalina IM es el tratamiento de primera línea; no retrasarla por antihistamínicos o corticoides."
+    ],
+    "items": [
+      {
+        "id": "ana-adr-ped",
+        "farmaco": "Adrenalina 1 mg/mL (1:1.000)",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["adrenergico"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "epinefrina-sc",
+          "indicacion": {
+            "base": "dosis",
+            "mgKgMin": 0.01,
+            "mgKgMax": 0.01,
+            "tomasDia": null,
+            "topeDosisMg": 0.5
+          },
+          "presentacionId": "adrenalina-1-mg-ml"
+        },
+        "via": "intramuscular (cara anterolateral del muslo)",
+        "frecuencia": "repetir cada 5–15 minutos según respuesta",
+        "duracion": "según respuesta",
+        "fuente": {
+          "cita": "Cardona V, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J 2020;13:100472",
+          "año": 2020
+        },
+        "nota": "WAO 2020: máximo 0,3 mg por dosis en niños y 0,5 mg en adultos [TODO confirmar edad de corte]. El tope aplicado aquí es 0,5 mg."
+      },
+      {
+        "id": "ana-adr-ad",
+        "farmaco": "Adrenalina 1 mg/mL (1:1.000)",
+        "poblacion": "adulto",
+        "linea": "primera",
+        "grupos": ["adrenergico"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "0,5 mg (0,5 mL)"
+        },
+        "via": "intramuscular (cara anterolateral del muslo)",
+        "frecuencia": "repetir cada 5–15 minutos según respuesta",
+        "duracion": "según respuesta",
+        "fuente": {
+          "cita": "Cardona V, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J 2020;13:100472",
+          "año": 2020
+        }
+      }
+    ],
+    "revisado": false
+  },
+  {
+    "id": "gastroenteritis-aguda",
+    "nombre": "Gastroenteritis aguda",
+    "tags": ["gea", "diarrea", "vomitos", "deshidratacion"],
+    "notas": ["Adultos: [TODO esquema con fuente]."],
+    "items": [
+      {
+        "id": "gea-sro-ped",
+        "farmaco": "Sales de rehidratación oral de osmolaridad reducida",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": [],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "[TODO volumen con fuente]"
+        },
+        "via": "oral",
+        "frecuencia": "[TODO]",
+        "duracion": "[TODO]",
+        "fuente": {
+          "cita": "Guarino A, et al. ESPGHAN/ESPID evidence-based guidelines for the management of acute gastroenteritis in children in Europe: update 2014. J Pediatr Gastroenterol Nutr 2014;59:132-152",
+          "año": 2014
+        }
+      },
+      {
+        "id": "gea-ondan-ped",
+        "farmaco": "Ondansetrón",
+        "poblacion": "pediatrico",
+        "linea": "alternativa",
+        "grupos": ["antiemetico"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "ondansetron"
+        },
+        "via": "oral",
+        "frecuencia": "dosis única",
+        "duracion": "dosis única",
+        "fuente": {
+          "cita": "Guarino A, et al. ESPGHAN/ESPID evidence-based guidelines for the management of acute gastroenteritis in children in Europe: update 2014. J Pediatr Gastroenterol Nutr 2014;59:132-152",
+          "año": 2014
+        },
+        "edadMinMeses": 6,
+        "nota": "Vómitos que impiden la rehidratación oral."
+      }
+    ],
+    "revisado": false
+  },
+  {
+    "id": "fiebre-dolor",
+    "nombre": "Fiebre y dolor leve a moderado",
+    "tags": ["fiebre", "dolor", "analgesia", "antipiretico"],
+    "notas": [],
+    "items": [
+      {
+        "id": "fd-para-ped",
+        "farmaco": "Paracetamol",
+        "poblacion": "pediatrico",
+        "linea": "primera",
+        "grupos": ["paracetamol"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "paracetamol",
+          "presentacionId": "paracetamol-gotas-100"
+        },
+        "via": "oral",
+        "frecuencia": "cada 6 horas (15 mg/kg) o cada 4 horas (10 mg/kg); máximo 60 mg/kg al día",
+        "duracion": "mientras haya fiebre o dolor",
+        "fuente": {
+          "cita": "AEP · Pediamécum — Paracetamol (dosis de PedMed)",
+          "año": null,
+          "url": "https://www.aeped.es/comites/cm/pediamecum/principios-activos/paracetamol-acetaminofen"
+        }
+      },
+      {
+        "id": "fd-ibu-ped",
+        "farmaco": "Ibuprofeno",
+        "poblacion": "pediatrico",
+        "linea": "alternativa",
+        "grupos": ["aine"],
+        "dosis": {
+          "tipo": "peso",
+          "pedmedId": "ibuprofeno",
+          "presentacionId": "ibuprofeno-100-5"
+        },
+        "via": "oral",
+        "frecuencia": "cada 6–8 horas",
+        "duracion": "mientras haya fiebre o dolor",
+        "fuente": {
+          "cita": "AEP · Pediamécum — Ibuprofeno (dosis de PedMed)",
+          "año": null,
+          "url": "https://www.aeped.es/comites/cm/pediamecum/principios-activos/ibuprofeno"
+        }
+      },
+      {
+        "id": "fd-para-ad",
+        "farmaco": "Paracetamol",
+        "poblacion": "adulto",
+        "linea": "primera",
+        "grupos": ["paracetamol"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "500 mg – 1 g"
+        },
+        "via": "oral",
+        "frecuencia": "cada 6–8 horas; máximo 4 g al día",
+        "duracion": "mientras haya fiebre o dolor",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: prescription acetaminophen products to be limited to 325 mg per dosage unit (13-01-2011); máximo 4.000 mg al día",
+          "año": 2011
+        }
+      },
+      {
+        "id": "fd-ibu-ad",
+        "farmaco": "Ibuprofeno",
+        "poblacion": "adulto",
+        "linea": "alternativa",
+        "grupos": ["aine"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "200–400 mg"
+        },
+        "via": "oral",
+        "frecuencia": "cada 4–6 horas; máximo 1.200 mg al día (pauta de venta libre)",
+        "duracion": "mientras haya fiebre o dolor",
+        "fuente": {
+          "cita": "Ibuprofeno 200 mg, Drug Facts de venta libre (FDA, DailyMed)",
+          "año": null,
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ibuprofen+200+mg"
+        },
+        "ajusteRenal": [
+          {
+            "clcrMenorQue": 30,
+            "texto": "Evitar con ClCr < 30 mL/min",
+            "evitar": true
+          }
+        ],
+        "fuenteRenal": {
+          "cita": "2023 American Geriatrics Society Beers Criteria Update Expert Panel. J Am Geriatr Soc 2023;71:2052-2081 (evitar con ClCr < 30 mL/min; criterio para personas mayores)",
+          "año": 2023
+        },
+        "embarazo": {
+          "nivel": "evitar",
+          "desdeSemana": 20,
+          "texto": "Evitar AINE desde las 20 semanas (oligoamnios y disfunción renal fetal).",
+          "fuente": {
+            "cita": "FDA Drug Safety Communication: FDA recommends avoiding use of NSAIDs in pregnancy at 20 weeks or later (15-10-2020)",
+            "año": 2020,
+            "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic-fluid"
+          }
+        }
+      }
+    ],
+    "revisado": false
+  },
+  {
+    "id": "colico-renal",
+    "nombre": "Cólico renal",
+    "tags": ["colico renal", "litiasis", "urolitiasis", "dolor lumbar"],
+    "notas": ["EAU: AINE como primera línea si no hay contraindicación. Dosis pendientes de fuente."],
+    "items": [
+      {
+        "id": "cr-ketorolaco-ad",
+        "farmaco": "Ketorolaco",
+        "poblacion": "adulto",
+        "linea": "primera",
+        "grupos": ["aine"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "[TODO dosis con fuente]"
+        },
+        "via": "intramuscular o intravenosa",
+        "frecuencia": "[TODO]",
+        "duracion": "[TODO]",
+        "fuente": {
+          "cita": "EAU Guidelines on Urolithiasis 2024 (AINE como primera línea en el cólico renal)",
+          "año": 2024,
+          "url": "https://uroweb.org/guidelines/urolithiasis"
+        },
+        "ajusteRenal": [
+          {
+            "clcrMenorQue": 30,
+            "texto": "Evitar con ClCr < 30 mL/min",
+            "evitar": true
+          }
+        ],
+        "fuenteRenal": {
+          "cita": "2023 American Geriatrics Society Beers Criteria Update Expert Panel. J Am Geriatr Soc 2023;71:2052-2081 (evitar con ClCr < 30 mL/min; criterio para personas mayores)",
+          "año": 2023
+        },
+        "embarazo": {
+          "nivel": "evitar",
+          "desdeSemana": 20,
+          "texto": "Evitar AINE desde las 20 semanas (oligoamnios y disfunción renal fetal).",
+          "fuente": {
+            "cita": "FDA Drug Safety Communication: FDA recommends avoiding use of NSAIDs in pregnancy at 20 weeks or later (15-10-2020)",
+            "año": 2020,
+            "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic-fluid"
+          }
+        }
+      },
+      {
+        "id": "cr-diclofenaco-ad",
+        "farmaco": "Diclofenaco",
+        "poblacion": "adulto",
+        "linea": "alternativa",
+        "grupos": ["aine"],
+        "dosis": {
+          "tipo": "fija",
+          "texto": "[TODO dosis con fuente]"
+        },
+        "via": "[TODO]",
+        "frecuencia": "[TODO]",
+        "duracion": "[TODO]",
+        "fuente": {
+          "cita": "EAU Guidelines on Urolithiasis 2024 (AINE como primera línea en el cólico renal)",
+          "año": 2024,
+          "url": "https://uroweb.org/guidelines/urolithiasis"
+        },
+        "ajusteRenal": [
+          {
+            "clcrMenorQue": 30,
+            "texto": "Evitar con ClCr < 30 mL/min",
+            "evitar": true
+          }
+        ],
+        "fuenteRenal": {
+          "cita": "2023 American Geriatrics Society Beers Criteria Update Expert Panel. J Am Geriatr Soc 2023;71:2052-2081 (evitar con ClCr < 30 mL/min; criterio para personas mayores)",
+          "año": 2023
+        },
+        "embarazo": {
+          "nivel": "evitar",
+          "desdeSemana": 20,
+          "texto": "Evitar AINE desde las 20 semanas (oligoamnios y disfunción renal fetal).",
+          "fuente": {
+            "cita": "FDA Drug Safety Communication: FDA recommends avoiding use of NSAIDs in pregnancy at 20 weeks or later (15-10-2020)",
+            "año": 2020,
+            "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic-fluid"
+          }
+        }
+      }
+    ],
+    "revisado": false
+  }
+]

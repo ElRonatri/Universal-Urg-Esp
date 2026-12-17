@@ -1,4 +1,6 @@
-import { validarCatalogo, validarRevisionPedmed } from './validar'
+import { contarTodo, validarCatalogo, validarPatologias, validarRevisionPedmed } from './validar'
+import patologias from '../src/data/patologias.json'
+import presentaciones from '../src/data/presentaciones-cl.json'
 import { CATALOGO } from '../src/calculadoras/catalogo'
 import type { Calculadora } from '../src/calculadoras/tipos'
 import revision from '../src/data/revision-pedmed.json'
@@ -45,4 +47,28 @@ it('valida plantillas de ejemplo y detecta {dosis:x} inexistente', async () => {
   const mala = { ...EJEMPLOS[0], id: 'mala', medicamentos: '{dosis:inventado}' }
   expect(validarPlantillas([mala], ids).join('\n')).toContain('inventado')
   expect(validarPlantillas([EJEMPLOS[0], EJEMPLOS[0]], ids).join('\n')).toMatch(/duplicad/)
+})
+
+describe('validarPatologias', () => {
+  const meds = medicamentos() as any
+  it('los datos reales no tienen errores', () => {
+    expect(validarPatologias(patologias, presentaciones, meds)).toEqual([])
+  })
+  it('detecta id de PedMed inexistente y presentación de otro fármaco', () => {
+    const mal = structuredClone(patologias) as any[]
+    mal[0].items[0].dosis.pedmedId = 'no-existe'
+    expect(validarPatologias(mal, presentaciones, meds).join('\n')).toMatch(/no-existe no existe en PedMed/)
+    const mal2 = structuredClone(patologias) as any[]
+    mal2[0].items[0].dosis.presentacionId = 'ibuprofeno-100-5'
+    expect(validarPatologias(mal2, presentaciones, meds).join('\n')).toMatch(/es de ibuprofeno/)
+  })
+  it('exige "indicacion" para fármacos con rango diario en PedMed', () => {
+    const mal = structuredClone(patologias) as any[]
+    const it0 = mal
+      .find((p) => p.id === 'infeccion-urinaria')
+      .items.find((i: any) => i.id === 'itu-cefix-ped')
+    delete it0.dosis.indicacion
+    expect(validarPatologias(mal, presentaciones, meds).join('\n')).toMatch(/rango diario/)
+  })
+  it('cuenta los TODO', () => expect(contarTodo({ a: '[TODO x]', b: ['[TODO y]'] })).toBe(2))
 })

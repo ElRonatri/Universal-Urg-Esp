@@ -7,7 +7,11 @@ export type Paciente = {
   pesoEstimado: boolean
   sexo: 'F' | 'M' | null
   embarazo: { estado: 'no' | 'si' | 'desconocido'; semanas: number | null }
+  /** Solo si la paciente está amamantando (alertas de lactancia). */
+  lactancia: boolean
   alergias: string
+  /** Creatinina plasmática en mg/dL, para el ajuste renal de adultos. */
+  creatininaMgDl: number | null
   guardadoEn: number
 }
 
@@ -17,7 +21,9 @@ export const PACIENTE_VACIO: Paciente = {
   pesoEstimado: false,
   sexo: null,
   embarazo: { estado: 'desconocido', semanas: null },
+  lactancia: false,
   alergias: '',
+  creatininaMgDl: null,
   guardadoEn: 0,
 }
 

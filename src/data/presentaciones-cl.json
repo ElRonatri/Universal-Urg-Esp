@@ -1,0 +1,131 @@
+[
+  {
+    "id": "amoxicilina-250-5",
+    "pedmedId": "amoxicilina",
+    "texto": "250 mg/5 mL",
+    "forma": "polvo para suspensión oral",
+    "mgPorMl": 50,
+    "fuente": {
+      "cita": "Vademécum Chile: Amoxicilina polvo para suspensión oral 250 mg/5 mL (registros ISP)",
+      "año": null,
+      "url": "https://www.vademecum.es/chile/equivalencias/1387208/amoxicilina-polvo-para-suspension-oral-250-mg-5-ml"
+    },
+    "revisado": false
+  },
+  {
+    "id": "amoxicilina-500-5",
+    "pedmedId": "amoxicilina",
+    "texto": "500 mg/5 mL",
+    "forma": "polvo para suspensión oral",
+    "mgPorMl": 100,
+    "fuente": {
+      "cita": "Folleto de información al profesional Amobiotic 500 mg/5 mL (registro ISP F-22897/16)",
+      "año": null,
+      "url": "https://il.hcpportals.tevapharm.com/globalassets/hcp-chile/pdfs/f-22897_amobiotic_500mg-5ml.pdf"
+    },
+    "revisado": false
+  },
+  {
+    "id": "amoxiclav-400-57-5",
+    "pedmedId": "amoxicilina-clavulanico",
+    "texto": "400/57 mg por 5 mL (amoxicilina/clavulánico)",
+    "forma": "polvo para suspensión oral",
+    "mgPorMl": 80,
+    "fuente": {
+      "cita": "Folleto Ambilan BID 400/57, Laboratorio Chile (registro ISP F-27032/22)",
+      "año": null,
+      "url": "https://www.laboratoriochile.cl/wp-content/uploads/2015/11/Ambilan%C2%AE-BID-400-57.pdf"
+    },
+    "revisado": false
+  },
+  {
+    "id": "cefadroxilo-250-5",
+    "pedmedId": "cefadroxilo",
+    "texto": "250 mg/5 mL",
+    "forma": "polvo para suspensión oral",
+    "mgPorMl": 50,
+    "fuente": {
+      "cita": "Folleto Adroxef 250 mg/5 mL, Laboratorio Chile",
+      "año": null,
+      "url": "https://www.laboratoriochile.cl/wp-content/uploads/2015/11/Adroxef%C2%AE-250-mg-_-5-ml.pdf"
+    },
+    "revisado": false
+  },
+  {
+    "id": "cefadroxilo-500-5",
+    "pedmedId": "cefadroxilo",
+    "texto": "500 mg/5 mL",
+    "forma": "polvo para suspensión oral",
+    "mgPorMl": 100,
+    "fuente": {
+      "cita": "Folleto Adroxef 500 mg/5 mL, Laboratorio Chile",
+      "año": null,
+      "url": "https://www.laboratoriochile.cl/wp-content/uploads/2015/11/Adroxef%C2%AE-500-mg-_-5-ml.pdf"
+    },
+    "revisado": false
+  },
+  {
+    "id": "ibuprofeno-100-5",
+    "pedmedId": "ibuprofeno",
+    "texto": "100 mg/5 mL",
+    "forma": "suspensión oral",
+    "mgPorMl": 20,
+    "fuente": {
+      "cita": "Vademécum Chile: Ibuprofeno suspensión oral 100 mg/5 mL (registros ISP)",
+      "año": null,
+      "url": "https://www.vademecum.es/chile/equivalencias/1138467/ibuprofeno-suspension-oral-100-mg-5-ml"
+    },
+    "revisado": false
+  },
+  {
+    "id": "ibuprofeno-200-5",
+    "pedmedId": "ibuprofeno",
+    "texto": "200 mg/5 mL (forte)",
+    "forma": "suspensión oral",
+    "mgPorMl": 40,
+    "fuente": {
+      "cita": "Vademécum Chile: Ibuprofeno Forte suspensión oral 200 mg/5 mL (registro ISP F-18088/25)",
+      "año": null,
+      "url": "https://www.vademecum.es/chile/medicamento/1138477/ibuprofeno-forte-suspension-oral-200-mg-5-ml"
+    },
+    "revisado": false
+  },
+  {
+    "id": "paracetamol-gotas-100",
+    "pedmedId": "paracetamol",
+    "texto": "100 mg/mL gotas (1 mL = 30 gotas)",
+    "forma": "solución oral para gotas",
+    "mgPorMl": 100,
+    "fuente": {
+      "cita": "Ficha Kitadol Infantil 100 mg/mL, Laboratorio Chile",
+      "año": 2015,
+      "url": "https://www.laboratoriochile.cl/wp-content/uploads/2015/11/Kitadol-Infantil-100-mg_ml.pdf"
+    },
+    "revisado": false
+  },
+  {
+    "id": "prednisolona-15-5",
+    "pedmedId": "prednisolona",
+    "texto": "15 mg/5 mL",
+    "forma": "solución oral",
+    "mgPorMl": 3,
+    "fuente": {
+      "cita": "Vademécum Chile: Prednisolona solución oral 15 mg/5 mL (registro ISP F-26552/21)",
+      "año": null,
+      "url": "https://www.vademecum.es/chile/cl/alfa/p/r"
+    },
+    "revisado": false
+  },
+  {
+    "id": "adrenalina-1-mg-ml",
+    "pedmedId": "epinefrina-sc",
+    "texto": "1 mg/mL (1:1.000) ampolla",
+    "forma": "solución inyectable",
+    "mgPorMl": 1,
+    "fuente": {
+      "cita": "Cardona V, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J 2020;13:100472",
+      "año": 2020
+    },
+    "revisado": false
+  }
+]

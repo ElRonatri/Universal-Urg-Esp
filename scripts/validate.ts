@@ -3,7 +3,15 @@ import { CATALOGO } from '../src/calculadoras/catalogo'
 import { medicamentos } from '../src/pedmed'
 import { esquemaMedPed } from '../src/pedmed/schema'
 import revision from '../src/data/revision-pedmed.json'
-import { validarCatalogo, validarPlantillas, validarRevisionPedmed } from './validar'
+import {
+  contarTodo,
+  validarCatalogo,
+  validarPatologias,
+  validarPlantillas,
+  validarRevisionPedmed,
+} from './validar'
+import patologias from '../src/data/patologias.json'
+import presentaciones from '../src/data/presentaciones-cl.json'
 import { EJEMPLOS } from '../src/plantillas/ejemplos'
 
 const meds = medicamentos()
@@ -13,6 +21,7 @@ const errores = [
     EJEMPLOS,
     meds.map((m) => m.id),
   ),
+  ...validarPatologias(patologias, presentaciones, meds as any),
   ...validarRevisionPedmed(
     meds.map((m) => m.id),
     revision,
@@ -34,6 +43,11 @@ const pedSinRevisar = Object.values(revision as Record<string, { revisado: boole
 ).length
 console.log(`✓ ${CATALOGO.length} calculadoras y ${meds.length} fármacos PedMed validados.`)
 console.log(`✓ ${EJEMPLOS.length} plantillas de ejemplo validadas.`)
+const items = (patologias as { items: unknown[] }[]).flatMap((p) => p.items)
 console.log(
-  `⚠ Sin revisar: ${calcSinRevisar} calculadoras, ${pedSinRevisar} fármacos PedMed, ${EJEMPLOS.filter((p) => !p.revisado).length} plantillas de ejemplo.`,
+  `✓ ${patologias.length} patologías (${items.length} esquemas) y ${presentaciones.length} presentaciones validadas.`,
 )
+console.log(
+  `⚠ Sin revisar: ${calcSinRevisar} calculadoras, ${pedSinRevisar} fármacos PedMed, ${EJEMPLOS.filter((p) => !p.revisado).length} plantillas de ejemplo, ${patologias.filter((p) => !p.revisado).length} patologías, ${presentaciones.filter((p) => !p.revisado).length} presentaciones.`,
+)
+console.log(`⚠ Marcadores [TODO] en patologías: ${contarTodo(patologias)}.`)
