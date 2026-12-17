@@ -11,6 +11,9 @@ import glasgowPed from './glasgow-ped'
 import pecarnTec from './pecarn-tec'
 import tal from './tal'
 import westley from './westley'
+import cockcroftGault from './cockcroft-gault'
+import ckdEpi2021 from './ckd-epi-2021'
+import hollidaySegar from './holliday-segar'
 
 export const CATALOGO: Calculadora[] = [
   glasgow,
@@ -25,6 +28,9 @@ export const CATALOGO: Calculadora[] = [
   pecarnTec,
   tal,
   westley,
+  hollidaySegar,
+  cockcroftGault,
+  ckdEpi2021,
 ]
 
 export function calculadoraPorId(id: string): Calculadora | undefined {
