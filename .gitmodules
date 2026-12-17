@@ -1,0 +1,3 @@
+[submodule "vendor/pedmed"]
+	path = vendor/pedmed
+	url = https://github.com/ElRonatri/PedMed.git
