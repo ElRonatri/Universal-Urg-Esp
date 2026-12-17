@@ -1,13 +1,17 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { useLiveQuery } from 'dexie-react-hooks'
+import type { Plantilla } from '../plantillas/esquema'
 
-/** Base local: solo preferencias del usuario (nunca datos del paciente). */
+/** Base local: preferencias y plantillas del usuario (nunca datos del paciente). */
 class BaseUrgencias extends Dexie {
   favoritos!: EntityTable<{ id: string }, 'id'>
   recientes!: EntityTable<{ id: string; en: number }, 'id'>
+  plantillas!: EntityTable<Plantilla, 'id'>
+  meta!: EntityTable<{ clave: string; valor: unknown }, 'clave'>
   constructor() {
     super('urgencias-molina')
     this.version(1).stores({ favoritos: 'id', recientes: 'id, en' })
+    this.version(2).stores({ plantillas: 'id, categoria, titulo', meta: 'clave' })
   }
 }
 
