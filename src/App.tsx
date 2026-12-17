@@ -17,7 +17,7 @@ function Rutas() {
       vista = id ? <Calculadora id={id} /> : <Calculadoras />
       break
     case 'farmacos':
-      vista = <Farmacos />
+      vista = <Farmacos id={id} />
       break
     case 'dx':
       vista = <Placeholder titulo="Apoyo diagnóstico" fase={5} />

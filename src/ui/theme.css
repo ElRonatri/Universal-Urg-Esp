@@ -392,3 +392,79 @@ input[aria-invalid='true'] {
 .lista small {
   color: var(--texto-2);
 }
+.filtro {
+  margin: 0.6rem 0;
+}
+.neonatal {
+  margin: 0.6rem 0;
+}
+.tarjeta-dosis {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 0.8rem;
+  margin-top: 0.6rem;
+}
+.tarjeta-dosis header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.tarjeta-dosis h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.tarjeta-dosis dl {
+  margin: 0.6rem 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.dosis-fila {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.5rem;
+}
+.dosis-fila dt {
+  color: var(--texto-2);
+}
+.dosis-fila dd {
+  margin: 0;
+}
+.indicacion,
+.frecuencia {
+  margin: 0.4rem 0;
+}
+.advertencia-med {
+  color: var(--texto-2);
+  font-size: 0.88rem;
+}
+.seguridad {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  margin: 0.5rem 0;
+}
+.seg-ok {
+  background: #12261a;
+  color: #7ee2a8;
+}
+.seg-caution {
+  background: #3d3214;
+  color: #f2cc60;
+}
+.seg-contraindicated {
+  background: #3c1618;
+  color: #ff9b95;
+  font-weight: 600;
+}
+.seg-unknown {
+  background: var(--superficie-2);
+  color: var(--texto-2);
+}
+.tope {
+  background: #3c1618;
+  color: #ff9b95;
+  border: 1px solid var(--rojo);
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 700;
+}
