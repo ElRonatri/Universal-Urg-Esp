@@ -566,3 +566,20 @@ a.btn-primario {
   padding: 0.7rem;
   font-size: 0.85rem;
 }
+
+.hallazgo.sev-contraindicada,
+.hallazgo.sev-grave {
+  border-left: 4px solid var(--rojo);
+}
+.hallazgo.sev-moderada {
+  border-left: 4px solid #f2cc60;
+}
+.sev-badge-contraindicada,
+.sev-badge-grave {
+  background: #3c1618;
+  color: #ff9b95;
+}
+.sev-badge-moderada {
+  background: #3d3214;
+  color: #f2cc60;
+}

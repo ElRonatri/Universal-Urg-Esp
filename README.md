@@ -27,7 +27,13 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 - **Alertas** de alergia por grupos (p. ej. PNC → betalactámicos), embarazo y lactancia. Si falta el dato, lo dice: no lo inventa.
 - **Agregar al alta:** envía el fármaco con su dosis calculada a la hoja de alta.
 
-Próximas fases: interacciones y apoyo diagnóstico.
+## Fase 4: interacciones
+
+- **Medicación actual** del paciente (se borra con **Nuevo**) y revisión de interacciones: severidad, efecto, mecanismo, conducta y fuente con año.
+- **Base curada e incompleta** (17 interacciones y 3 reglas de efecto aditivo: QT, serotoninérgico y depresión del SNC): la ausencia de alerta no significa ausencia de interacción.
+- Cada fármaco de "Fármacos por patología" se cruza con la medicación actual, y la alerta llega a la línea del alta.
+
+Próxima fase: apoyo diagnóstico.
 
 ## Usarla
 

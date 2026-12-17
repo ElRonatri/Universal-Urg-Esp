@@ -49,9 +49,7 @@ export function Inicio() {
           </a>
         </li>
         <li>
-          <a href="#/interacciones">
-            Interacciones <small>(Fase 4)</small>
-          </a>
+          <a href="#/interacciones">Interacciones</a>
         </li>
         <li>
           <a href="#/alta">Alta e indicaciones</a>

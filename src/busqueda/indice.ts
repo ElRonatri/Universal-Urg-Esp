@@ -4,9 +4,10 @@ import { medicamentos } from '../pedmed'
 import { normalizar } from '../lib/texto'
 import { ETIQUETA_CATEGORIA_PLANTILLA, type Plantilla } from '../plantillas/esquema'
 import { patologias } from '../patologias'
+import { farmacosInteraccion } from '../interacciones/motor'
 
 export type ItemBusqueda = {
-  tipo: 'calculadora' | 'farmaco' | 'motivo' | 'plantilla' | 'patologia'
+  tipo: 'calculadora' | 'farmaco' | 'motivo' | 'plantilla' | 'patologia' | 'interaccion'
   id: string
   titulo: string
   subtitulo: string
@@ -48,7 +49,23 @@ export function construirIndice(plantillas: Plantilla[] = []): ItemBusqueda[] {
     ruta: `#/patologias/${p.id}`,
     texto: normalizar([p.nombre, ...p.tags, ...p.items.map((i) => i.farmaco), 'tratamiento'].join(' ')),
   }))
-  return [...calcs, ...pats, ...farmacos, ...altas]
+  const inter: ItemBusqueda = {
+    tipo: 'interaccion',
+    id: 'interacciones',
+    titulo: 'Interacciones',
+    subtitulo: 'Revisar la medicación actual',
+    ruta: '#/interacciones',
+    texto: normalizar(
+      [
+        'interacciones',
+        'interaccion',
+        'qt',
+        'serotoninergico',
+        ...farmacosInteraccion().map((f) => f.nombre),
+      ].join(' '),
+    ),
+  }
+  return [...calcs, ...pats, inter, ...farmacos, ...altas]
 }
 
 export function buscar(indice: ItemBusqueda[], q: string, max = 20): ItemBusqueda[] {

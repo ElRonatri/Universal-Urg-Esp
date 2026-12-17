@@ -3,6 +3,11 @@ import { esquemaPlantilla } from '../src/plantillas/esquema'
 import type { Calculadora } from '../src/calculadoras/tipos'
 import { z } from 'zod'
 import { esquemaPatologia, esquemaPresentacion } from '../src/patologias/esquema'
+import {
+  esquemaEfectoAditivo,
+  esquemaFarmacoInteraccion,
+  esquemaInteraccion,
+} from '../src/interacciones/esquema'
 
 const AÑO_ACTUAL = new Date().getFullYear()
 
@@ -138,4 +143,46 @@ export function validarPatologias(pats: unknown[], presentaciones: unknown[], me
 /** Cuenta los marcadores [TODO …] en un JSON de datos clínicos. */
 export function contarTodo(datos: unknown): number {
   return (JSON.stringify(datos).match(/\[TODO/g) ?? []).length
+}
+
+/** Interacciones: ids únicos, cada referencia (fármaco o @grupo) existe en el catálogo, esquema Zod. */
+export function validarInteracciones(
+  farmacos: unknown[],
+  interacciones: unknown[],
+  aditivos: unknown[],
+): string[] {
+  const f = z.array(esquemaFarmacoInteraccion).safeParse(farmacos)
+  if (!f.success)
+    return [
+      `farmacos-interaccion.json: ${f.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`,
+    ]
+  const it = z.array(esquemaInteraccion).safeParse(interacciones)
+  if (!it.success)
+    return [
+      `interacciones.json: ${it.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`,
+    ]
+  const ad = z.array(esquemaEfectoAditivo).safeParse(aditivos)
+  if (!ad.success) return [`efectos-aditivos.json: ${ad.error.issues.map((i) => i.message).join('; ')}`]
+  const errores: string[] = []
+  const ids = new Set<string>()
+  const grupos = new Set<string>()
+  for (const x of f.data) {
+    if (ids.has(x.id)) errores.push(`Fármaco de interacción duplicado: ${x.id}`)
+    ids.add(x.id)
+    x.grupos.forEach((g) => grupos.add(g))
+  }
+  const vistos = new Set<string>()
+  for (const x of it.data) {
+    if (vistos.has(x.id)) errores.push(`Interacción duplicada: ${x.id}`)
+    vistos.add(x.id)
+    for (const ref of x.participantes.flat()) {
+      const ok = ref.startsWith('@') ? grupos.has(ref.slice(1)) : ids.has(ref)
+      if (!ok) errores.push(`Interacción ${x.id}: ${ref} no existe en el catálogo`)
+    }
+  }
+  const efectos = new Set(ad.data.map((a) => a.efecto))
+  for (const x of f.data)
+    for (const e of x.efectos)
+      if (!efectos.has(e.efecto)) errores.push(`${x.id}: efecto ${e.efecto} sin regla aditiva`)
+  return errores
 }

@@ -5,6 +5,7 @@ import { Inicio } from './vistas/Inicio'
 import { Calculadoras } from './vistas/Calculadoras'
 import { Calculadora } from './vistas/Calculadora'
 import { Placeholder } from './vistas/Placeholder'
+import { Interacciones } from './vistas/Interacciones'
 import { Farmacos } from './vistas/Farmacos'
 import { Alta } from './vistas/Alta'
 import { Patologias } from './vistas/Patologias'
@@ -30,7 +31,7 @@ function Rutas() {
       vista = <Placeholder titulo="Apoyo diagnóstico" fase={5} />
       break
     case 'interacciones':
-      vista = <Placeholder titulo="Interacciones" fase={4} />
+      vista = <Interacciones />
       break
     case 'alta':
       vista = <Alta key={id ?? ''} id={id} />

@@ -64,18 +64,31 @@ export function agregarExtra(
 }
 
 /** Huella de los datos del paciente que cambian la dosis o las alertas. */
-export function firmaPaciente(p: {
-  edad: unknown
-  pesoKg: unknown
-  pesoEstimado: unknown
-  sexo: unknown
-  embarazo: unknown
-  lactancia: unknown
-  alergias: unknown
-  creatininaMgDl: unknown
-}): string {
+export function firmaPaciente(
+  p: {
+    edad: unknown
+    pesoKg: unknown
+    pesoEstimado: unknown
+    sexo: unknown
+    embarazo: unknown
+    lactancia: unknown
+    alergias: unknown
+    creatininaMgDl: unknown
+  },
+  medicacion: string[] = [],
+): string {
   const { edad, pesoKg, pesoEstimado, sexo, embarazo, lactancia, alergias, creatininaMgDl } = p
-  return JSON.stringify([edad, pesoKg, pesoEstimado, sexo, embarazo, lactancia, alergias, creatininaMgDl])
+  return JSON.stringify([
+    edad,
+    pesoKg,
+    pesoEstimado,
+    sexo,
+    embarazo,
+    lactancia,
+    alergias,
+    creatininaMgDl,
+    [...medicacion].sort(),
+  ])
 }
 
 /** Fármacos (por nombre) que aparecen más de una vez entre los agregados. */

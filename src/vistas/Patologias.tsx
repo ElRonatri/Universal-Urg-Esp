@@ -5,6 +5,9 @@ import { bandaEdad, clcrDelPaciente, dosisPeso, tramoRenal, type Rango } from '.
 import { alertasItem } from '../patologias/alertas'
 import { lineaAlta } from '../patologias/texto'
 import { agregarExtra, firmaPaciente } from '../alta/extras'
+import { useMedicacion } from '../interacciones/medicacion'
+import { idPorNombre, interaccionesDe } from '../interacciones/motor'
+import { ETIQUETA_SEVERIDAD, TEXTO_INCOMPLETA } from '../interacciones/esquema'
 import { fuentesDe, medicamentos } from '../pedmed'
 import { usePaciente } from '../paciente/PacienteContext'
 import { edadEnAños, type Paciente } from '../paciente/modelo'
@@ -186,7 +189,10 @@ function TarjetaEsquema({ item, pat, paciente }: { item: ItemEsquema; pat: Patol
   const [aviso, setAviso] = useState<string | null>(null)
   const pres = opciones.find((p) => p.id === presId) ?? presentacionPorDefecto(item)
   const alertas = alertasItem(item, paciente)
-  const linea = lineaAlta(item, paciente, pres)
+  const medicacion = useMedicacion()
+  const idInter = idPorNombre(item.farmaco)
+  const interacciones = idInter ? interaccionesDe(idInter, medicacion) : []
+  const linea = lineaAlta(item, paciente, pres, medicacion)
   const med =
     item.dosis.tipo === 'peso' ? medicamentos().find((m) => m.id === (item.dosis as any).pedmedId) : null
   const fuentes: Fuente[] = [
@@ -244,6 +250,22 @@ function TarjetaEsquema({ item, pat, paciente }: { item: ItemEsquema; pat: Patol
         <Fila k="Frecuencia" v={item.frecuencia} />
         <Fila k="Duración" v={item.duracion} />
       </dl>
+      {interacciones.map((h) => (
+        <p
+          key={h.clave}
+          className={h.severidad === 'moderada' ? 'advertencia' : 'tope'}
+          role={h.severidad === 'moderada' ? undefined : 'alert'}
+        >
+          {h.severidad === 'moderada' ? '⚠' : '⛔'} Interacción{' '}
+          {ETIQUETA_SEVERIDAD[h.severidad].toLowerCase()} con la medicación actual: {h.titulo}. {h.conducta}{' '}
+          <a href="#/interacciones">Ver detalle</a>
+        </p>
+      ))}
+      {medicacion.length > 0 && !interacciones.length && (
+        <p className="ayuda">
+          Sin interacciones con la medicación actual en la base local. {TEXTO_INCOMPLETA}
+        </p>
+      )}
       {item.nota && <p className="advertencia-med">{item.nota}</p>}
       <p className="ayuda">Texto para el alta: {linea}</p>
       <div className="fila">
@@ -260,7 +282,7 @@ function TarjetaEsquema({ item, pat, paciente }: { item: ItemEsquema; pat: Patol
                 agregarExtra(pat.nombre, linea, {
                   itemId: item.id,
                   farmaco: item.farmaco,
-                  firma: firmaPaciente(paciente),
+                  firma: firmaPaciente(paciente, medicacion),
                 })
               ],
             )

@@ -6,6 +6,7 @@ import { usePaciente } from '../paciente/PacienteContext'
 import { BotonCopiar } from '../ui/BotonCopiar'
 import { normalizar } from '../lib/texto'
 import { farmacosRepetidosExtras, firmaPaciente, quitarExtra, useExtrasAlta } from '../alta/extras'
+import { useMedicacion } from '../interacciones/medicacion'
 
 export function Alta({ id }: { id?: string }) {
   const plantillas = usePlantillas()
@@ -16,6 +17,7 @@ export function Alta({ id }: { id?: string }) {
 
   const elegidas = seleccion.map((s) => plantillas.find((p) => p.id === s)).filter((p): p is Plantilla => !!p)
   const extras = useExtrasAlta()
+  const medicacion = useMedicacion()
   const hay = elegidas.length > 0 || extras.length > 0
   const generado = hay ? componerAlta(elegidas, paciente, new Date(), extras) : ''
   const texto = editado ?? generado
@@ -98,7 +100,7 @@ export function Alta({ id }: { id?: string }) {
           {elegidas.some((p) => !p.revisado) && !elegidas.every((p) => p.ejemplo) && (
             <p className="advertencia">⚠ Incluye plantillas no revisadas.</p>
           )}
-          {extras.some((e) => e.firma !== undefined && e.firma !== firmaPaciente(paciente)) && (
+          {extras.some((e) => e.firma !== undefined && e.firma !== firmaPaciente(paciente, medicacion)) && (
             <p className="tope" role="alert">
               ⛔ Los datos del paciente cambiaron después de agregar fármacos desde "Fármacos por patología":
               vuelva a agregarlos para recalcular la dosis.
@@ -115,7 +117,7 @@ export function Alta({ id }: { id?: string }) {
               Deje una sola indicación.
             </p>
           )}
-          {/\[(contraindicado|precaución|revisar alerta|evitar por función renal|dosis limitada)/i.test(
+          {/\[(contraindicado|precaución|revisar alerta|revisar interacción|evitar por función renal|dosis limitada)/i.test(
             texto,
           ) && (
             <p className="tope" role="alert">

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import { PACIENTE_VACIO, type Paciente } from './modelo'
 import { reiniciarNeonatal } from '../farmacos/neonatal'
 import { limpiarExtras } from '../alta/extras'
+import { limpiarMedicacion } from '../interacciones/medicacion'
 
 export const CLAVE_PACIENTE = 'urg:paciente:v1'
 
@@ -50,6 +51,7 @@ export function PacienteProvider({ children }: { children: ReactNode }) {
     }
     reiniciarNeonatal()
     limpiarExtras()
+    limpiarMedicacion()
     setPaciente(PACIENTE_VACIO)
     setVersion((v) => v + 1)
   }, [])

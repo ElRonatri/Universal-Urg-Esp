@@ -3,6 +3,8 @@ import { formatear, formatearRango } from '../lib/numero'
 import type { ItemEsquema, Presentacion } from './esquema'
 import { bandaEdad, clcrDelPaciente, dosisPeso, redondearDosis, tramoRenal, type Rango } from './dosis'
 import { alertasItem } from './alertas'
+import { idPorNombre, interaccionesDe } from '../interacciones/motor'
+import { ETIQUETA_SEVERIDAD } from '../interacciones/esquema'
 
 const rango = (r: Rango, u: string) =>
   r.min === r.max ? `${formatear(r.min)} ${u}` : formatearRango(r.min, r.max, u)
@@ -69,7 +71,12 @@ function partesPeso(item: ItemEsquema, p: Paciente, pres: Presentacion | null): 
 }
 
 /** Línea de la hoja de alta para un fármaco del esquema, con marcadores [ ] para lo que el médico debe revisar. */
-export function lineaAlta(item: ItemEsquema, p: Paciente, pres: Presentacion | null): string {
+export function lineaAlta(
+  item: ItemEsquema,
+  p: Paciente,
+  pres: Presentacion | null,
+  medicacion: string[] = [],
+): string {
   const { dosis, extra, frecuencia } =
     item.dosis.tipo === 'fija' ? partesFija(item, p) : partesPeso(item, p, pres)
   const banda = item.poblacion === 'pediatrico' ? bandaEdad(item) : null
@@ -80,5 +87,9 @@ export function lineaAlta(item: ItemEsquema, p: Paciente, pres: Presentacion | n
     const t = a.texto.replace(/\s*\[TODO\]/g, '')
     post.push(a.nivel === 'rojo' ? `[revisar alerta: ${t}]` : `[precaución: ${t}]`)
   }
+  const id = idPorNombre(item.farmaco)
+  if (id)
+    for (const h of interaccionesDe(id, medicacion))
+      post.push(`[revisar interacción (${ETIQUETA_SEVERIDAD[h.severidad].toLowerCase()}): ${h.titulo}]`)
   return [...pre, `${nombre}: ${dosis} ${cola(item, frecuencia)}`, ...post].join(' ')
 }

@@ -5,6 +5,7 @@ import { db } from '../db/db'
 import { CLAVE_PACIENTE } from '../paciente/PacienteContext'
 import { PACIENTE_VACIO, type Paciente } from '../paciente/modelo'
 import { _reiniciarCache, leerExtras } from '../alta/extras'
+import { _reiniciarMedicacion, leerMedicacion } from '../interacciones/medicacion'
 
 beforeEach(async () => {
   localStorage.clear()
@@ -76,6 +77,8 @@ it('adulto: pide creatinina para el ajuste renal y lo aplica', async () => {
 it('"Nuevo paciente" borra los fármacos agregados al alta', async () => {
   const user = userEvent.setup()
   conPaciente({ pesoKg: 10, edad: { valor: 2, unidad: 'años' } })
+  localStorage.setItem('urg:medicacion:v1', JSON.stringify(['tramadol']))
+  _reiniciarMedicacion()
   window.location.hash = '#/patologias/fiebre-dolor'
   render(<App />)
   await user.click(
@@ -86,4 +89,5 @@ it('"Nuevo paciente" borra los fármacos agregados al alta', async () => {
   await user.click(screen.getByRole('button', { name: 'Editar paciente' }))
   await user.click(screen.getByRole('button', { name: /Nuevo/ }))
   expect(leerExtras()).toHaveLength(0)
+  expect(leerMedicacion()).toEqual([])
 })

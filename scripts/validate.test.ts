@@ -1,5 +1,14 @@
-import { contarTodo, validarCatalogo, validarPatologias, validarRevisionPedmed } from './validar'
+import {
+  validarInteracciones,
+  contarTodo,
+  validarCatalogo,
+  validarPatologias,
+  validarRevisionPedmed,
+} from './validar'
 import patologias from '../src/data/patologias.json'
+import farmacosInter from '../src/data/farmacos-interaccion.json'
+import interacciones from '../src/data/interacciones.json'
+import aditivos from '../src/data/efectos-aditivos.json'
 import presentaciones from '../src/data/presentaciones-cl.json'
 import { CATALOGO } from '../src/calculadoras/catalogo'
 import type { Calculadora } from '../src/calculadoras/tipos'
@@ -71,4 +80,15 @@ describe('validarPatologias', () => {
     expect(validarPatologias(mal, presentaciones, meds).join('\n')).toMatch(/rango diario/)
   })
   it('cuenta los TODO', () => expect(contarTodo({ a: '[TODO x]', b: ['[TODO y]'] })).toBe(2))
+})
+
+describe('validarInteracciones', () => {
+  it('los datos reales no tienen errores', () => {
+    expect(validarInteracciones(farmacosInter, interacciones, aditivos)).toEqual([])
+  })
+  it('detecta referencias inexistentes', () => {
+    const mal = structuredClone(interacciones) as any[]
+    mal[0].participantes[0] = ['@no-existe']
+    expect(validarInteracciones(farmacosInter, mal, aditivos).join('\n')).toMatch(/@no-existe no existe/)
+  })
 })

@@ -20,6 +20,7 @@ App de apoyo clínico para Urgencias (adulto, pediatría y gineco-obstetricia). 
 - `src/pedmed/` — adaptador tipado (`medicamentos`, `dosisPediatrica`, `fuentesDe`, `revisionDe`) y esquema Zod.
 - `src/data/revision-pedmed.json` — `año` y `revisado` de cada fármaco de PedMed, sin tocar PedMed.
 - `src/patologias/` — fármacos por patología (motor de dosis, alertas, texto del alta); vista `src/vistas/Patologias.tsx`.
+- `src/interacciones/` — catálogo, motor y medicación actual; vista `src/vistas/Interacciones.tsx`.
 - `src/paciente/` — contexto del paciente (persistido en `localStorage`, clave `urg:paciente:v1`; se borra con "Nuevo").
 - `src/calculadoras/` — una calculadora por archivo + su `.test.ts`; registro en `catalogo.ts`; formulario genérico `FormCalculadora.tsx`.
 - `src/busqueda/` — índice global. `src/db/` — Dexie (favoritos, recientes; nunca datos del paciente).
@@ -62,7 +63,13 @@ npm test && npm run validate
 
 ## Interacciones (Fase 4)
 
-Su contenido irá en `src/data/` (JSON validado con Zod), siempre con `fuente`, `año` y `revisado`. Las interacciones se marcan `"revisado": false` y la UI muestra "Base de interacciones incompleta: la ausencia de alerta no significa ausencia de interacción".
+- Datos curados (no se importa DDInter: CC BY-NC-SA; openFDA es CC0 pero texto libre, se cita vía DailyMed):
+  - `src/data/farmacos-interaccion.json`: catálogo (id, nombre, sinónimos, `grupos`, `efectos` con fuente: `qt`, `serotoninergico`, `depresor-snc`).
+  - `src/data/interacciones.json`: `participantes` = lista de conjuntos de ids o `@grupo`; se activa si cada conjunto aporta un fármaco distinto (pares y tríos). Severidad `contraindicada | grave | moderada`, efecto, mecanismo, conducta, categoría, `fuente` con año, `revisado: false`.
+  - `src/data/efectos-aditivos.json`: regla de clase cuando 2+ fármacos comparten un efecto; no se repite si un par curado de la misma categoría ya cubre todos los pares.
+- Motor `src/interacciones/motor.ts` (`buscarInteracciones`, `interaccionesDe`, `idPorNombre`). Medicación actual en `localStorage` `urg:medicacion:v1` (se borra con "Nuevo").
+- La UI muestra siempre "Base de interacciones incompleta: la ausencia de alerta no significa ausencia de interacción". En "Fármacos por patología" cada fármaco se cruza con la medicación actual y la línea del alta lleva `[revisar interacción (…): …]`.
+- Solo agregar interacciones con fuente citable; nunca inventarlas. `npm run validate` revisa referencias y cuenta las no revisadas.
 
 ## Dosis diarias en PedMed
 
