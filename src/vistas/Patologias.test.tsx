@@ -42,7 +42,7 @@ it('alergia a penicilina marca en rojo y "Agregar al alta" llega a la hoja de al
   const amox = await screen.findByTestId('esquema-oma-amox-ped')
   expect(within(amox).getByRole('alert')).toHaveTextContent(/Alergia registrada a penicilinas/)
   const cefu = screen.getByTestId('esquema-oma-cefurox-ped')
-  expect(within(cefu).getByText(/Reactividad cruzada/)).toBeInTheDocument()
+  expect(within(cefu).getByText(/Reactividad cruzada/, { selector: 'p.advertencia' })).toBeInTheDocument()
 
   await user.click(within(cefu).getByRole('button', { name: 'Agregar al alta' }))
   expect(within(cefu).getByRole('status')).toHaveTextContent('Agregado al alta')
@@ -54,6 +54,7 @@ it('alergia a penicilina marca en rojo y "Agregar al alta" llega a la hoja de al
   const texto = (await screen.findByRole('textbox', { name: /Texto del alta/ })) as HTMLTextAreaElement
   expect(texto.value).toContain('Diagnóstico:\n- Otitis media aguda')
   expect(texto.value).toMatch(/Medicamentos:\n- Cefuroxima axetilo: 150 mg cada 12 horas/)
+  expect(texto.value).toMatch(/\[precaución: Reactividad cruzada/)
   await user.click(screen.getByRole('button', { name: /^Quitar / }))
   expect(screen.queryByRole('textbox', { name: /Texto del alta/ })).not.toBeInTheDocument()
 })

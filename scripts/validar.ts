@@ -119,9 +119,14 @@ export function validarPatologias(pats: unknown[], presentaciones: unknown[], me
       // Dosis por indicación: se calcula en mg. Un fármaco de PedMed en mL (p. ej. adrenalina 1:1.000)
       // solo se acepta si el esquema declara la presentación que convierte mg a mL.
       const enMg = med.doseType === 'standard' || med.doseType === 'azithromycin' || med.unit === 'mg'
-      const mlConPresentacion = med.unit === 'mL' && Boolean(it.dosis.presentacionId)
+      const mlConPresentacion =
+        med.unit === 'mL' &&
+        Boolean(it.dosis.presentacionId) &&
+        it.dosis.indicacion?.topeDosisMg !== undefined
       if (it.dosis.indicacion && !enMg && !mlConPresentacion)
-        errores.push(`${ref}: dosis por indicación requiere un fármaco en mg (${med.id} usa ${med.unit})`)
+        errores.push(
+          `${ref}: dosis por indicación requiere un fármaco en mg (${med.id} usa ${med.unit}; en mL exige presentación y topeDosisMg)`,
+        )
       const diario = med.doseType === 'weightDose' && med.maxDailyMax && !med.maxDailyPerKg
       if (!it.dosis.indicacion && diario)
         errores.push(`${ref}: ${med.id} tiene rango diario en PedMed; defina "indicacion"`)

@@ -28,6 +28,14 @@ describe('gruposAlergicos', () => {
     expect(gruposAlergicos('azitromicina')).toContain('macrolido')
     expect(gruposAlergicos('')).toEqual(new Set())
     expect(gruposAlergicos('niega')).toEqual(new Set())
+    expect(gruposAlergicos('Clavulin, Bactrim, cipro')).toEqual(
+      new Set(['penicilina', 'sulfonamida', 'quinolona']),
+    )
+    expect(gruposAlergicos('antiinflamatorios; ASA')).toEqual(new Set(['aine']))
+    expect(gruposAlergicos('cefaclor')).toContain('cefalosporina')
+    expect(gruposAlergicos('Zitromax')).toContain('macrolido')
+    // sulfato ferroso no es una sulfonamida
+    expect(gruposAlergicos('sulfato ferroso')).toEqual(new Set())
   })
 })
 
@@ -46,6 +54,12 @@ describe('alertasItem', () => {
   it('sin alergias no hay alertas', () => {
     expect(alertasItem(item({ grupos: ['penicilina'] }), pac({}))).toEqual([])
   })
+  it('alergia no reconocida: aviso amarillo para revisar a mano', () => {
+    const a = alertasItem(item({ grupos: ['penicilina'] }), pac({ alergias: 'mariscos' }))
+    expect(a).toEqual([
+      expect.objectContaining({ nivel: 'amarillo', texto: expect.stringMatching(/no reconocidas/) }),
+    ])
+  })
   it('embarazo: aplica el tramo de semanas', () => {
     const aine = item({
       grupos: ['aine'],
@@ -53,7 +67,10 @@ describe('alertasItem', () => {
     })
     const emb = (semanas: number | null) => pac({ sexo: 'F', embarazo: { estado: 'si', semanas } })
     expect(alertasItem(aine, emb(24))[0].nivel).toBe('rojo')
-    expect(alertasItem(aine, emb(12))).toEqual([])
+    expect(alertasItem(aine, emb(12))[0]).toMatchObject({
+      nivel: 'amarillo',
+      texto: expect.stringMatching(/sin información para esta edad gestacional/),
+    })
     // semanas desconocidas: se avisa igual
     expect(alertasItem(aine, emb(null))[0].nivel).toBe('rojo')
   })

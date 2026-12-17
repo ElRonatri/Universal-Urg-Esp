@@ -1,6 +1,7 @@
 import { computeDose } from '@pedmed/utils/doseCalculator.js'
 import { dosisPediatrica, medicamentos, type DatoFaltante, type MedPed, type SeguridadEdad } from '../pedmed'
-import { edadEnAños, edadEnMeses, type Paciente } from '../paciente/modelo'
+import { edadEnAños, edadEnMeses, pesoValido, type Paciente } from '../paciente/modelo'
+import { formatear } from '../lib/numero'
 import { textoDosis } from '../plantillas/variables'
 import cockcroftGault from '../calculadoras/cockcroft-gault'
 import type { ItemEsquema, Presentacion, TramoRenal } from './esquema'
@@ -21,10 +22,14 @@ export type ResultadoPeso =
       dia: Rango | null
       topeDosis: number | null
       topeDia: number | null
-      origenTope: 'indicación' | 'PedMed'
+      /** 'indicación', 'PedMed' o 'indicación y PedMed' (cada tope viene de la indicación si lo declara). */
+      origenTope: string
+      /** Topes generales de PedMed que la indicación reemplaza (para mostrarlos). */
+      topesPedMedReemplazados: string[]
       recortada: boolean
       ml: Rango | null
       mlPractico: Rango | null
+      mgPorMl: number | null
       /** Texto de la concentración usada para los mL. */
       concentracion: string | null
     }
@@ -52,16 +57,34 @@ function buscarMed(id: string): MedPed {
   return med
 }
 
-function fueraDeEdad(item: ItemEsquema, edadMeses: number | null): string | null {
-  if (edadMeses === null) return null
-  if (item.edadMinMeses !== undefined && edadMeses < item.edadMinMeses)
-    return `Esquema indicado desde los ${item.edadMinMeses} meses.`
-  if (item.edadMaxMeses !== undefined && edadMeses >= item.edadMaxMeses)
-    return `Esquema indicado hasta antes de los ${item.edadMaxMeses} meses.`
+/** Redondeo de una dosis en mg: 2 decimales desde 1 mg; 2 cifras significativas bajo 1 mg (no llega a 0). */
+export function redondearDosis(n: number): number {
+  if (!(n > 0)) return 0
+  return n >= 1 ? r2(n) : Number(n.toPrecision(2))
+}
+
+/** Banda de edad del esquema en texto, o null si no tiene. */
+export function bandaEdad(item: ItemEsquema): string | null {
+  const t = (m: number) => (m % 12 === 0 ? `${m / 12} ${m === 12 ? 'año' : 'años'}` : `${m} meses`)
+  const { edadMinMeses: a, edadMaxMeses: b } = item
+  if (a !== undefined && b !== undefined) return `desde ${t(a)} y menos de ${t(b)}`
+  if (a !== undefined) return `desde ${t(a)}`
+  if (b !== undefined) return `menos de ${t(b)}`
   return null
 }
 
-/** Dosis por peso de un ítem pediátrico, calculada con computeDose/getAgeSafety de PedMed. */
+function fueraDeEdad(item: ItemEsquema, edadMeses: number): string | null {
+  const banda = bandaEdad(item)
+  if (item.edadMinMeses !== undefined && edadMeses < item.edadMinMeses) return `Esquema para ${banda}.`
+  if (item.edadMaxMeses !== undefined && edadMeses >= item.edadMaxMeses) return `Esquema para ${banda}.`
+  return null
+}
+
+/**
+ * Dosis por peso de un ítem pediátrico. Usa getAgeSafety de PedMed y computeDose sobre una copia derivada del
+ * fármaco (para sus banderas de tope); los mg se recalculan sin el redondeo a 0,1 de PedMed para no perder
+ * precisión en dosis pequeñas (p. ej. adrenalina).
+ */
 export function dosisPeso(item: ItemEsquema, p: Paciente, presentacion: Presentacion | null): ResultadoPeso {
   if (item.dosis.tipo !== 'peso') throw new Error(`${item.id}: no es una dosis por peso`)
   const { pedmedId, indicacion } = item.dosis
@@ -71,22 +94,37 @@ export function dosisPeso(item: ItemEsquema, p: Paciente, presentacion: Presenta
   const base = dosisPediatrica(med, { pesoKg: p.pesoKg, edadMeses })
   const seguridad = base.seguridad
 
-  const fuera = fueraDeEdad(item, edadMeses)
+  const conEdad = item.edadMinMeses !== undefined || item.edadMaxMeses !== undefined
+  if (edadMeses === null && conEdad) return { estado: 'faltan', faltan: ['edad'], seguridad }
+  const fuera = edadMeses === null ? null : fueraDeEdad(item, edadMeses)
   if (fuera) return { estado: 'fuera-edad', texto: fuera, seguridad }
 
   const peso = p.pesoKg
-  if (peso === null || !(peso > 0)) return { estado: 'faltan', faltan: ['peso'], seguridad }
+  if (peso === null || !pesoValido(peso)) return { estado: 'faltan', faltan: ['peso'], seguridad }
 
   let derivado: any
-  let origenTope: 'indicación' | 'PedMed'
+  let origenTope: string
   let tomasDia: number | null
+  const reemplazados: string[] = []
   if (indicacion) {
     tomasDia = indicacion.tomasDia
     const div = indicacion.base === 'dia' ? (tomasDia as number) : 1
-    const conTopes = indicacion.topeDosisMg !== undefined || indicacion.topeDiaMg !== undefined
-    origenTope = conTopes ? 'indicación' : 'PedMed'
-    const topeDosisPed = m.maxSingleDoseMg ?? m.maxSingle ?? null
-    const topeDiaPed = m.maxDailyMg ?? m.maxDailyMax ?? null
+    const topeDosisPed: number | null = m.maxSingleDoseMg ?? m.maxSingle ?? null
+    const topeDiaPed: number | null = m.maxDailyMg ?? m.maxDailyMax ?? null
+    // Tope por campo: el de la indicación si lo declara; si no, el de PedMed.
+    const topeDosis = indicacion.topeDosisMg ?? topeDosisPed
+    const topeDia = indicacion.topeDiaMg ?? topeDiaPed
+    const unidadPed = m.unit && m.unit !== 'mg' ? m.unit : 'mg'
+    if (
+      indicacion.topeDosisMg !== undefined &&
+      topeDosisPed !== null &&
+      topeDosisPed !== indicacion.topeDosisMg
+    )
+      reemplazados.push(`${formatear(topeDosisPed)} ${unidadPed} por toma`)
+    if (indicacion.topeDiaMg !== undefined && topeDiaPed !== null && topeDiaPed !== indicacion.topeDiaMg)
+      reemplazados.push(`${formatear(topeDiaPed)} ${unidadPed} al día`)
+    const deInd = [indicacion.topeDosisMg !== undefined, indicacion.topeDiaMg !== undefined]
+    origenTope = deInd.every(Boolean) ? 'indicación' : deInd.some(Boolean) ? 'indicación y PedMed' : 'PedMed'
     const mgKgDiaMax =
       indicacion.base === 'dia'
         ? indicacion.mgKgMax
@@ -98,9 +136,9 @@ export function dosisPeso(item: ItemEsquema, p: Paciente, presentacion: Presenta
       doseType: 'standard',
       mgPerKgMin: indicacion.mgKgMin / div,
       mgPerKgMax: indicacion.mgKgMax / div,
-      maxSingleDoseMg: conTopes ? (indicacion.topeDosisMg ?? null) : topeDosisPed,
+      maxSingleDoseMg: topeDosis,
       maxDailyMgPerKg: mgKgDiaMax ?? indicacion.mgKgMax,
-      maxDailyMg: conTopes ? (indicacion.topeDiaMg ?? null) : topeDiaPed,
+      maxDailyMg: topeDia,
       concentrationMgPerMl: null,
     }
   } else {
@@ -110,22 +148,22 @@ export function dosisPeso(item: ItemEsquema, p: Paciente, presentacion: Presenta
     derivado = { ...med, concentrationMgPerMl: null }
   }
 
+  // computeDose de PedMed: solo para sus banderas de tope (redondea a 0,1 mg).
   const r = computeDose(derivado, peso, edadMeses, null, null) as any
-  let min: number = r.singleMin
-  let max: number = r.singleMax
-  let recortada = Boolean(r.cappedBySingleMax)
   const topeDiaAbs: number | null = derivado.maxDailyMg ?? null
   let topeDosis: number | null = derivado.maxSingleDoseMg ?? null
   if (tomasDia !== null && topeDiaAbs !== null) {
     const porToma = topeDiaAbs / tomasDia
     if (topeDosis === null || porToma < topeDosis) topeDosis = r2(porToma)
-    if (max > porToma) {
-      max = r2(porToma)
-      recortada = true
-    }
-    if (min > porToma) min = r2(porToma)
   }
-  if (r.cappedByDailyMax && tomasDia !== null) recortada = true
+  const rawMin = peso * derivado.mgPerKgMin
+  const rawMax = peso * derivado.mgPerKgMax
+  const min = redondearDosis(topeDosis !== null ? Math.min(rawMin, topeDosis) : rawMin)
+  const max = redondearDosis(topeDosis !== null ? Math.min(rawMax, topeDosis) : rawMax)
+  const recortada =
+    (topeDosis !== null && rawMax > topeDosis + 1e-9) ||
+    Boolean(r.cappedBySingleMax) ||
+    (tomasDia !== null && Boolean(r.cappedByDailyMax))
 
   const mgPorMl: number | null = presentacion?.mgPorMl ?? m.concentrationMgPerMl ?? null
   const concentracion = presentacion
@@ -133,11 +171,12 @@ export function dosisPeso(item: ItemEsquema, p: Paciente, presentacion: Presenta
     : mgPorMl
       ? `${m.concentrationLabel} (PedMed)`
       : null
-  const ml = mgPorMl ? { min: r2(min / mgPorMl), max: r2(max / mgPorMl) } : null
+  const ml = mgPorMl ? { min: redondearDosis(min / mgPorMl), max: redondearDosis(max / mgPorMl) } : null
   let mlPractico: Rango | null = null
   if (ml && mgPorMl) {
-    const a = redondeoPractico(ml.min, mgPorMl, topeDosis)
-    const b = redondeoPractico(ml.max, mgPorMl, topeDosis)
+    // el redondeo nunca supera la dosis máxima del rango (que ya respeta los topes)
+    const a = redondeoPractico(ml.min, mgPorMl, max)
+    const b = redondeoPractico(ml.max, mgPorMl, max)
     if (a !== null && b !== null) mlPractico = { min: a, max: b }
   }
   return {
@@ -145,15 +184,18 @@ export function dosisPeso(item: ItemEsquema, p: Paciente, presentacion: Presenta
     seguridad,
     unidad: 'mg',
     mgKgDosis: { min: r2(derivado.mgPerKgMin), max: r2(derivado.mgPerKgMax) },
-    dosis: { min: r2(min), max: r2(max) },
+    dosis: { min, max },
     tomasDia,
-    dia: tomasDia !== null ? { min: r2(min * tomasDia), max: r2(max * tomasDia) } : null,
+    dia:
+      tomasDia !== null ? { min: redondearDosis(min * tomasDia), max: redondearDosis(max * tomasDia) } : null,
     topeDosis,
     topeDia: topeDiaAbs,
     origenTope,
+    topesPedMedReemplazados: reemplazados,
     recortada,
     ml,
     mlPractico,
+    mgPorMl,
     concentracion,
   }
 }

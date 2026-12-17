@@ -29,6 +29,7 @@
           "cita": "Lieberthal AS, et al. The diagnosis and management of acute otitis media. Pediatrics 2013;131:e964-e999 (AAP)",
           "año": 2013
         },
+        "nota": "La AAP 2013 no fija tope; se aplican los generales de PedMed (1 g por toma, 3 g al día), que en niños de más de ~20 kg dejan la dosis bajo 80 mg/kg/día [TODO tope con fuente].",
         "edadMinMeses": 6,
         "edadMaxMeses": 156
       },
@@ -461,6 +462,7 @@
             "mgKgMin": 90,
             "mgKgMax": 90,
             "tomasDia": 2,
+            "topeDosisMg": 2000,
             "topeDiaMg": 4000
           },
           "presentacionId": "amoxicilina-500-5"
@@ -472,7 +474,8 @@
           "cita": "Bradley JS, et al. The management of community-acquired pneumonia in infants and children older than 3 months of age: guidelines by the PIDS and IDSA. Clin Infect Dis 2011;53:e25-e76",
           "año": 2011
         },
-        "edadMinMeses": 3
+        "edadMinMeses": 3,
+        "nota": "Tope de la guía: 4 g al día (2 g por toma en 2 tomas); reemplaza los topes generales de PedMed."
       },
       {
         "id": "nac-azi-ped",
@@ -775,7 +778,7 @@
             "mgKgMin": 0.01,
             "mgKgMax": 0.01,
             "tomasDia": null,
-            "topeDosisMg": 0.5
+            "topeDosisMg": 0.3
           },
           "presentacionId": "adrenalina-1-mg-ml"
         },
@@ -786,7 +789,7 @@
           "cita": "Cardona V, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J 2020;13:100472",
           "año": 2020
         },
-        "nota": "WAO 2020: máximo 0,3 mg por dosis en niños y 0,5 mg en adultos [TODO confirmar edad de corte]. El tope aplicado aquí es 0,5 mg."
+        "nota": "WAO 2020: máximo 0,3 mg por dosis en niños y 0,5 mg en adultos. Aquí se aplica 0,3 mg; en adolescentes con peso de adulto evaluar el esquema de adultos [TODO edad de corte con fuente]."
       },
       {
         "id": "ana-adr-ad",
@@ -913,11 +916,12 @@
           "texto": "500 mg – 1 g"
         },
         "via": "oral",
-        "frecuencia": "cada 6–8 horas; máximo 4 g al día",
+        "frecuencia": "cada 6 horas; máximo diario [TODO con fuente]",
         "duracion": "mientras haya fiebre o dolor",
         "fuente": {
-          "cita": "FDA Drug Safety Communication: prescription acetaminophen products to be limited to 325 mg per dosage unit (13-01-2011); máximo 4.000 mg al día",
-          "año": 2011
+          "cita": "Paracetamol 500 mg, Drug Facts de venta libre (FDA, DailyMed)",
+          "año": null,
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=acetaminophen+500+mg"
         }
       },
       {

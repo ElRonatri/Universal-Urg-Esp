@@ -76,7 +76,7 @@ describe('dosisPeso: dosis por indicación sobre PedMed', () => {
     expect(r.recortada).toBe(true)
   })
 
-  it('usa solo los topes de la indicación y limita la toma al tope diario ÷ tomas', () => {
+  it('cada tope viene de la indicación si lo declara; si no, de PedMed (y se informa el reemplazo)', () => {
     const nac = item({
       dosis: {
         tipo: 'peso',
@@ -86,9 +86,32 @@ describe('dosisPeso: dosis por indicación sobre PedMed', () => {
     })
     const r = dosisPeso(nac, pac({ pesoKg: 50, edad: { valor: 13, unidad: 'años' } }), amox250)
     if (r.estado !== 'ok') throw new Error(r.estado)
-    expect(r.origenTope).toBe('indicación')
+    expect(r.origenTope).toBe('indicación y PedMed')
+    expect(r.topesPedMedReemplazados).toEqual(['3.000 mg al día'])
     expect(r.topeDia).toBe(4000)
-    expect(r.topeDosis).toBe(2000)
+    expect(r.topeDosis).toBe(1000)
+    expect(r.dosis).toEqual({ min: 1000, max: 1000 })
+    expect(r.recortada).toBe(true)
+  })
+
+  it('con ambos topes de la indicación limita la toma al tope diario ÷ tomas', () => {
+    const nac = item({
+      dosis: {
+        tipo: 'peso',
+        pedmedId: 'amoxicilina',
+        indicacion: {
+          base: 'dia',
+          mgKgMin: 90,
+          mgKgMax: 90,
+          tomasDia: 2,
+          topeDosisMg: 2000,
+          topeDiaMg: 4000,
+        },
+      },
+    })
+    const r = dosisPeso(nac, pac({ pesoKg: 50, edad: { valor: 13, unidad: 'años' } }), amox250)
+    if (r.estado !== 'ok') throw new Error(r.estado)
+    expect(r.origenTope).toBe('indicación')
     expect(r.dosis).toEqual({ min: 2000, max: 2000 })
     expect(r.dia).toEqual({ min: 4000, max: 4000 })
     expect(r.recortada).toBe(true)
@@ -112,6 +135,26 @@ describe('dosisPeso: dosis por indicación sobre PedMed', () => {
     if (r60.estado !== 'ok') throw new Error(r60.estado)
     expect(r60.dosis).toEqual({ min: 0.5, max: 0.5 })
     expect(r60.recortada).toBe(true)
+    // dosis pequeñas: sin el redondeo a 0,1 mg de PedMed y nunca 0
+    const mg = (kg: number) => {
+      const r = dosisPeso(adr, pac({ pesoKg: kg, edad: { valor: 1, unidad: 'años' } }), p1mg)
+      if (r.estado !== 'ok') throw new Error(r.estado)
+      return [r.dosis.max, r.ml!.max, r.recortada]
+    }
+    expect(mg(3.4)).toEqual([0.034, 0.034, false])
+    expect(mg(7)).toEqual([0.07, 0.07, false])
+    expect(mg(12)).toEqual([0.12, 0.12, false])
+  })
+
+  it('peso imposible no calcula', () => {
+    expect(dosisPeso(oma, pac({ pesoKg: 400, edad: { valor: 2, unidad: 'años' } }), amox250).estado).toBe(
+      'faltan',
+    )
+  })
+
+  it('un esquema con rango de edad exige la edad', () => {
+    const r = dosisPeso({ ...oma, edadMinMeses: 6 }, pac({ pesoKg: 10 }), amox250)
+    expect(r).toMatchObject({ estado: 'faltan', faltan: ['edad'] })
   })
 
   it('sin indicación usa la dosis de PedMed y la concentración de la presentación', () => {

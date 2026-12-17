@@ -21,7 +21,7 @@ describe('lineaAlta', () => {
     )
     // 50 mg/kg/día × 15 kg = 750 mg en 1 toma; 500 mg/5 mL → 7,5 mL
     expect(l).toBe(
-      'Amoxicilina 500 mg/5 mL: 750 mg (7,5 mL) cada 24 horas (alternativa: 25 mg/kg cada 12 horas, máx. 500 mg por toma), vía oral, por 10 días.',
+      'Amoxicilina: 750 mg (7,5 mL de 500 mg/5 mL) cada 24 horas (alternativa: 25 mg/kg cada 12 horas, máx. 500 mg por toma), vía oral, por 10 días.',
     )
   })
 
@@ -32,7 +32,9 @@ describe('lineaAlta', () => {
       pac({ pesoKg: 10, edad: { valor: 2, unidad: 'años' } }),
       presentacionPorDefecto(it0),
     )
-    expect(l).toMatch(/^Amoxicilina 500 mg\/5 mL: 400 – 450 mg \(4 – 4,5 mL\) \[elegir dosis\] cada 12 horas/)
+    expect(l).toMatch(
+      /^Amoxicilina: 400 – 450 mg \(4 – 4,5 mL de 500 mg\/5 mL\) \[elegir dosis\] cada 12 horas/,
+    )
   })
 
   it('marca peso estimado, falta de peso y fuera de edad', () => {
@@ -73,6 +75,35 @@ describe('lineaAlta', () => {
     )
     const fosfo = buscar('infeccion-urinaria', 'itu-fosfo-ad')
     expect(lineaAlta(fosfo, pac({}), null)).toBe('Fosfomicina trometamol: 3 g dosis única, vía oral.')
+  })
+
+  it('avisa el tope, la concentración de PedMed y las alertas amarillas', () => {
+    const amox = buscar('otitis-media-aguda', 'oma-amox-ped')
+    const l30 = lineaAlta(
+      amox,
+      pac({ pesoKg: 30, edad: { valor: 8, unidad: 'años' } }),
+      presentacionPorDefecto(amox),
+    )
+    expect(l30).toMatch(/^Amoxicilina: 1\.000 mg \(10 mL de 500 mg\/5 mL\)/)
+    expect(l30).toContain('[dosis limitada por tope máximo: 1.000 mg por toma, 3.000 mg al día (PedMed)]')
+    const dexa = buscar('crup', 'crup-dexa-ped')
+    expect(lineaAlta(dexa, pac({ pesoKg: 10, edad: { valor: 2, unidad: 'años' } }), null)).toMatch(
+      /mL de 1 mg \/ mL.*concentración de PedMed: verificar presentación/,
+    )
+    const cefu = buscar('otitis-media-aguda', 'oma-cefurox-ped')
+    expect(
+      lineaAlta(cefu, pac({ pesoKg: 10, edad: { valor: 2, unidad: 'años' }, alergias: 'PNC' }), null),
+    ).toMatch(/\[precaución: Reactividad cruzada/)
+    const ana = buscar('anafilaxia', 'ana-adr-ped')
+    expect(
+      lineaAlta(ana, pac({ pesoKg: 7, edad: { valor: 8, unidad: 'meses' } }), presentacionPorDefecto(ana)),
+    ).toMatch(
+      /^Adrenalina 1 mg\/mL \(1:1\.000\): 0,07 mg \(0,07 mL de 1 mg\/mL \(1:1\.000\) ampolla\) repetir cada 5–15 minutos según respuesta, vía intramuscular \(cara anterolateral del muslo\), según respuesta\./,
+    )
+    const pred = buscar('crisis-asmatica', 'asma-pred-ped-2-5')
+    expect(lineaAlta(pred, pac({ pesoKg: 15 }), null)).toMatch(
+      /^Prednisolona \(desde 2 años y menos de 6 años\): \[falta edad\]/,
+    )
   })
 
   it('contraindicación por edad de PedMed', () => {

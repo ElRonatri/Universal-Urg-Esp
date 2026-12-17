@@ -5,7 +5,7 @@ import { ETIQUETA_CATEGORIA_PLANTILLA, CATEGORIAS_PLANTILLA, type Plantilla } fr
 import { usePaciente } from '../paciente/PacienteContext'
 import { BotonCopiar } from '../ui/BotonCopiar'
 import { normalizar } from '../lib/texto'
-import { quitarExtra, useExtrasAlta } from '../alta/extras'
+import { farmacosRepetidosExtras, firmaPaciente, quitarExtra, useExtrasAlta } from '../alta/extras'
 
 export function Alta({ id }: { id?: string }) {
   const plantillas = usePlantillas()
@@ -98,13 +98,26 @@ export function Alta({ id }: { id?: string }) {
           {elegidas.some((p) => !p.revisado) && !elegidas.every((p) => p.ejemplo) && (
             <p className="advertencia">⚠ Incluye plantillas no revisadas.</p>
           )}
+          {extras.some((e) => e.firma !== undefined && e.firma !== firmaPaciente(paciente)) && (
+            <p className="tope" role="alert">
+              ⛔ Los datos del paciente cambiaron después de agregar fármacos desde "Fármacos por patología":
+              vuelva a agregarlos para recalcular la dosis.
+            </p>
+          )}
+          {farmacosRepetidosExtras(extras).length > 0 && (
+            <p className="advertencia">
+              ⚠ El mismo fármaco fue agregado más de una vez: {farmacosRepetidosExtras(extras).join(', ')}.
+            </p>
+          )}
           {farmacosRepetidos(elegidas).length > 0 && (
             <p className="advertencia">
               ⚠ El mismo fármaco aparece en más de una plantilla: {farmacosRepetidos(elegidas).join(', ')}.
               Deje una sola indicación.
             </p>
           )}
-          {/\[(contraindicado|precaución|revisar alerta|evitar por función renal)/i.test(texto) && (
+          {/\[(contraindicado|precaución|revisar alerta|evitar por función renal|dosis limitada)/i.test(
+            texto,
+          ) && (
             <p className="tope" role="alert">
               ⛔ Hay fármacos contraindicados, con precaución o con alertas: revise los [corchetes].
             </p>

@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { patologia, patologias, presentacionPorDefecto, presentacionesDe } from '../patologias'
 import { ETIQUETA_LINEA, type ItemEsquema, type Patologia, type Presentacion } from '../patologias/esquema'
-import { clcrDelPaciente, dosisPeso, tramoRenal, type Rango } from '../patologias/dosis'
+import { bandaEdad, clcrDelPaciente, dosisPeso, tramoRenal, type Rango } from '../patologias/dosis'
 import { alertasItem } from '../patologias/alertas'
 import { lineaAlta } from '../patologias/texto'
-import { agregarExtra } from '../alta/extras'
+import { agregarExtra, firmaPaciente } from '../alta/extras'
 import { fuentesDe, medicamentos } from '../pedmed'
 import { usePaciente } from '../paciente/PacienteContext'
 import { edadEnAños, type Paciente } from '../paciente/modelo'
@@ -51,7 +51,11 @@ function DosisPeso({
     return (
       <>
         {seg}
-        <p className="pendiente">Ingrese el peso del paciente para calcular la dosis.</p>
+        <p className="pendiente">
+          {r.faltan.includes('edad')
+            ? 'Ingrese la edad del paciente: este esquema depende de la edad.'
+            : 'Ingrese un peso válido del paciente para calcular la dosis.'}
+        </p>
       </>
     )
   if (r.estado === 'fuera-edad')
@@ -120,7 +124,19 @@ function DosisPeso({
         {r.dia && <Fila k="Dosis diaria" v={rango(r.dia, 'mg/día')} />}
         <Fila
           k="Tope"
-          v={topes.length ? `${topes.join(' · ')} (${r.origenTope})` : `Sin tope definido (${r.origenTope})`}
+          v={
+            <>
+              {topes.length
+                ? `${topes.join(' · ')} (${r.origenTope})`
+                : `Sin tope definido (${r.origenTope})`}
+              {r.topesPedMedReemplazados.length > 0 && (
+                <small className="ayuda">
+                  {' '}
+                  Reemplaza el tope general de PedMed: {r.topesPedMedReemplazados.join(' · ')}.
+                </small>
+              )}
+            </>
+          }
         />
       </dl>
     </>
@@ -183,7 +199,12 @@ function TarjetaEsquema({ item, pat, paciente }: { item: ItemEsquema; pat: Patol
   return (
     <article className="tarjeta-dosis" data-testid={`esquema-${item.id}`}>
       <header>
-        <h3>{item.farmaco}</h3>
+        <h3>
+          {item.farmaco}
+          {item.poblacion === 'pediatrico' && bandaEdad(item) && (
+            <small className="ayuda"> ({bandaEdad(item)})</small>
+          )}
+        </h3>
       </header>
       {alertas.map((a, i) => (
         <p
@@ -230,7 +251,19 @@ function TarjetaEsquema({ item, pat, paciente }: { item: ItemEsquema; pat: Patol
           type="button"
           className="btn"
           onClick={() =>
-            setAviso(agregarExtra(pat.nombre, linea) ? 'Agregado al alta.' : 'Ya estaba en el alta.')
+            setAviso(
+              {
+                agregado: 'Agregado al alta.',
+                actualizado: 'Línea del alta actualizada.',
+                igual: 'Ya estaba en el alta.',
+              }[
+                agregarExtra(pat.nombre, linea, {
+                  itemId: item.id,
+                  farmaco: item.farmaco,
+                  firma: firmaPaciente(paciente),
+                })
+              ],
+            )
           }
         >
           Agregar al alta

@@ -54,10 +54,10 @@ npm test && npm run validate
 ## Fármacos por patología (Fase 3)
 
 - Datos: `src/data/patologias.json` y `src/data/presentaciones-cl.json`, esquema Zod en `src/patologias/esquema.ts`. Cada ítem lleva `fuente` (cita y año); la patología y cada presentación llevan `revisado`.
-- Ítem `dosis.tipo: 'fija'` (texto, adultos o dosis no ponderales) o `'peso'` (solo pediátrico): referencia un `pedmedId`. Sin `indicacion` se usa la dosis de PedMed tal cual; con `indicacion` (`base: 'dia' | 'dosis'`, `mgKgMin/Max`, `tomasDia`, topes opcionales) se calcula con `computeDose` sobre una copia derivada del fármaco. Si la indicación trae topes se usan solo esos; si no, los de PedMed. La toma nunca supera tope diario ÷ tomas.
+- Ítem `dosis.tipo: 'fija'` (texto, adultos o dosis no ponderales) o `'peso'` (solo pediátrico): referencia un `pedmedId`. Sin `indicacion` se usa la dosis de PedMed tal cual; con `indicacion` (`base: 'dia' | 'dosis'`, `mgKgMin/Max`, `tomasDia`, topes opcionales) se calcula sobre una copia derivada del fármaco (con `computeDose` para las banderas de tope; los mg se recalculan sin el redondeo a 0,1 de PedMed). Cada tope (`topeDosisMg`, `topeDiaMg`) viene de la indicación si lo declara y si no de PedMed; la UI muestra el tope de PedMed que se reemplaza. La toma nunca supera tope diario ÷ tomas. Un esquema con `edadMin/MaxMeses` exige la edad.
 - Motor en `src/patologias/dosis.ts` (`dosisPeso`, `tramoRenal`, `clcrDelPaciente`, `redondeoPractico`), alertas en `alertas.ts`, línea del alta en `texto.ts`. Redondeo práctico de mL: convención de la app (< 1 mL a 0,01; 1–5 a 0,1; 5–10 a 0,5; ≥ 10 a 1), nunca sobre el tope ni con más de 10 % de diferencia.
 - Ajuste renal: `ajusteRenal` (tramos `clcrMenorQue`) exige `fuenteRenal`. Embarazo/lactancia: si el ítem no trae dato, la UI avisa "Sin información… [TODO]".
-- "Agregar al alta": `src/alta/extras.ts` (`localStorage` `urg:alta-extra:v1`, se borra con "Nuevo").
+- "Agregar al alta": `src/alta/extras.ts` (`localStorage` `urg:alta-extra:v1`, se borra con "Nuevo"). Agregar de nuevo el mismo ítem reemplaza su línea; si los datos del paciente cambiaron después de agregar, el alta avisa en rojo. La línea lleva la concentración de los mL, el tope si recortó la dosis y las alertas (rojas como `[revisar alerta: …]`, amarillas como `[precaución: …]`).
 - Para agregar una patología: editar el JSON, `npm test && npm run validate` (revisa ids de PedMed, presentaciones del mismo fármaco, unidades y cuenta los `[TODO]`).
 
 ## Interacciones (Fase 4)

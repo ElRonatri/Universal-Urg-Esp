@@ -6,12 +6,18 @@ export type Alerta = { nivel: 'rojo' | 'amarillo'; texto: string; fuente?: Fuent
 
 /** Palabras (sin tildes, en minúscula) que identifican cada grupo en el texto libre de alergias. */
 const CLAVES: [Grupo, RegExp][] = [
-  ['penicilina', /penicil|\bpnc\b|amoxi|ampicil|cloxacil|flucloxa|beta ?-?lactam|betalactam/],
-  ['cefalosporina', /cefalospor|cefadrox|cefalex|ceftriax|cefurox|cefix|cefazol|cefotax|cefepim|ceftaz/],
-  ['macrolido', /macrolid|azitro|claritro|eritromic/],
-  ['aine', /\baine|\bains\b|ibuprof|ketorol|diclofen|naprox|aspirin|acido acetilsalicil|\baas\b|ketoprof/],
-  ['sulfonamida', /sulfa|cotrimox|trimetoprim/],
-  ['quinolona', /quinolon|ciproflox|levoflox|moxiflox/],
+  [
+    'penicilina',
+    /penicil|\bpnc\b|amoxi|ampicil|oxacil|cloxacil|flucloxa|beta ?-?lactam|betalactam|clavul|augmentin|ambilan|unasyn|sulbactam|piperacil/,
+  ],
+  ['cefalosporina', /cefalospor|\bcef(?!ale)[a-z]{3,}|ceftri|cefurox|zinnat/],
+  ['macrolido', /macrolid|azitro|claritro|eritromic|zitromax/],
+  [
+    'aine',
+    /\baine|\bains\b|antiinflam|anti-inflam|ibuprof|ketorol|diclofen|naprox|aspirin|acido acetilsalicil|\baas\b|\basa\b|ketoprof|mefenam|meloxic|celecox|nimesul/,
+  ],
+  ['sulfonamida', /sulfa(?!to)|sulfonamid|sulfametox|cotrimox|trimetoprim|bactrim|septra/],
+  ['quinolona', /quinolon|\bcipro|levoflox|moxiflox|norflox|oflox/],
   ['nitrofurantoina', /nitrofur/],
   ['paracetamol', /paracetamol|acetaminof/],
   ['tetraciclina', /tetracicl|doxicicl/],
@@ -42,6 +48,11 @@ function aplicaSemanas(a: { desdeSemana?: number; hastaSemana?: number }, semana
 export function alertasItem(item: ItemEsquema, p: Paciente): Alerta[] {
   const out: Alerta[] = []
   const alergicos = gruposAlergicos(p.alergias)
+  if (p.alergias.trim() && !alergicos.size)
+    out.push({
+      nivel: 'amarillo',
+      texto: `Alergias registradas no reconocidas automáticamente ("${p.alergias.trim()}"): revisar manualmente.`,
+    })
   const directos = item.grupos.filter((g) => alergicos.has(g))
   if (directos.length)
     out.push({
@@ -61,7 +72,13 @@ export function alertasItem(item: ItemEsquema, p: Paciente): Alerta[] {
         nivel: 'amarillo',
         texto: 'Embarazo: Sin información de embarazo cargada para este fármaco [TODO]: verificar.',
       })
-    else if (e.nivel !== 'compatible' && aplicaSemanas(e, p.embarazo.semanas))
+    else if (e.nivel !== 'compatible' && !aplicaSemanas(e, p.embarazo.semanas))
+      out.push({
+        nivel: 'amarillo',
+        texto: `Embarazo: alerta cargada solo para otra edad gestacional (${e.texto}); sin información para esta edad gestacional [TODO]: verificar.`,
+        fuente: e.fuente,
+      })
+    else if (e.nivel !== 'compatible')
       out.push({
         nivel: e.nivel === 'evitar' ? 'rojo' : 'amarillo',
         texto: `Embarazo: ${e.texto}${p.embarazo.semanas === null ? ' (semanas no ingresadas)' : ''}`,
