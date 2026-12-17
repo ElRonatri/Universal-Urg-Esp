@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "sync:revision": "tsx scripts/sync-revision-pedmed.ts",
-    "validate": "tsx scripts/validate.ts && node vendor/pedmed/scripts/validate-medications.mjs"
+    "validate": "tsx scripts/validate.ts && node vendor/pedmed/scripts/validate-medications.mjs",
+    "e2e": "node scripts/e2e-offline.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",

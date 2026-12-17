@@ -1,1 +1,44 @@
-# Universal-Urg-Esp
+# Urgencias Molina — apoyo clínico
+
+Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el Servicio de Urgencias del Hospital de Molina (Servicio de Salud Maule): adultos, pediatría y gineco-obstetricia.
+
+> ⚠ **Herramienta de apoyo: no reemplaza el criterio clínico. Verifique siempre las dosis.**
+> Todo dato marcado **"No revisado"** está pendiente de validación por un médico.
+
+## Qué hace (Fase 1)
+
+- **Contexto del paciente** (edad, peso, sexo, embarazo, alergias) en la barra superior. Peso estimado por edad (APLS) marcado como **ESTIMADO**. Se guarda solo en este navegador y se borra con **Nuevo**. No tiene campos para datos identificables.
+- **15 calculadoras** con su fuente y "Copiar para ficha": Glasgow (adulto y pediátrico), HEART, Wells TEP, PERC, CURB-65, qSOFA, NEWS2, Alvarado, PECARN TEC, Tal modificado, Westley, Holliday-Segar, Cockcroft-Gault y CKD-EPI 2021.
+- **Fármacos pediátricos** de [PedMed](https://github.com/ElRonatri/PedMed): dosis por peso y edad, mL de la suspensión cuando PedMed tiene la presentación, topes en rojo y seguridad por edad.
+- **Búsqueda global**, favoritos y recientes.
+
+Próximas fases: plantillas de alta, medicamentos por patología, interacciones y apoyo diagnóstico.
+
+## Usarla
+
+- En línea: `https://elronatri.github.io/Universal-Urg-Esp/` (después del merge a `main`).
+- **Instalar en el celular:** abrir la URL en Chrome (Android) → menú → *Instalar app*; en Safari (iPhone) → Compartir → *Agregar a pantalla de inicio*. Tras la primera carga funciona sin red.
+
+## Desarrollo
+
+```bash
+git clone --recurse-submodules https://github.com/ElRonatri/Universal-Urg-Esp.git
+cd Universal-Urg-Esp
+npm install
+npm run dev          # http://localhost:5173
+```
+
+| Comando | Qué hace |
+|---|---|
+| `npm test` | Tests (Vitest) |
+| `npm run validate` | Revisa la consistencia de los datos clínicos y lista lo no revisado |
+| `npm run lint` / `npm run typecheck` | Calidad del código |
+| `npm run build` | Compila la PWA en `dist/` |
+| `npm run e2e` | Tras `build`: comprueba que funciona sin red (requiere Playwright) |
+| `npm run sync:revision` | Agrega a la capa de revisión los fármacos nuevos de PedMed |
+
+Convenciones y reglas de seguridad clínica: ver [`CLAUDE.md`](CLAUDE.md). Diseño: [`docs/superpowers/specs`](docs/superpowers/specs).
+
+## Privacidad
+
+Sin backend, sin analítica, sin cookies y sin llamadas de red con datos del paciente.

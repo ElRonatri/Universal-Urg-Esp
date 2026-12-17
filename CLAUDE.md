@@ -1,0 +1,54 @@
+# CLAUDE.md — Urgencias Molina
+
+App de apoyo clínico para Urgencias (adulto, pediatría y gineco-obstetricia). PWA offline en React 18 + Vite + TypeScript. Interfaz en **español de Chile**, sistema métrico. Diseño: `docs/superpowers/specs/2026-12-17-urgencias-app-design.md`.
+
+## Reglas de seguridad clínica (no negociables)
+
+- Aviso visible y permanente: herramienta de apoyo, no reemplaza el criterio clínico; verificar siempre las dosis.
+- **Todo dato clínico debe tener una fuente.** Si no hay una fuente fiable para un dato, no inventarlo: dejarlo como `TODO` y avisar al usuario.
+- Cada entrada clínica (dosis, score, interacción, esquema) lleva `fuente`, `año` y `revisado` (booleano). Todo dato nuevo nace con `revisado: false`; la interfaz lo marca en amarillo. Solo el médico usuario cambia `revisado` a `true`.
+- Validaciones de entrada: rangos fisiológicos para el peso según la edad (advertir si es improbable), evitar confusiones kg/g y mg/mL, redondeo práctico para dosis en mL.
+- Las dosis muestran siempre mg/kg, dosis total, mL de la presentación y tope máximo, y avisan en rojo cuando el tope recorta la dosis.
+- Tests unitarios para cada calculadora y cada cálculo de dosis; `npm run validate` revisa ids, unidades y fuentes.
+- Sin analítica, sin cookies y sin llamadas a red con datos del paciente. **Ningún campo para nombre, RUT, dirección o teléfono.**
+- **No reescribir ni "corregir" dosis de PedMed** sin mostrar antes al usuario el cambio exacto con su fuente. Nunca editar `vendor/pedmed`.
+- No crear una tabla de dosis pediátricas paralela: los módulos referencian fármacos de PedMed por `id` y usan su `computeDose`/`getAgeSafety` (vía `src/pedmed`).
+
+## Estructura
+
+- `vendor/pedmed/` — submodule de PedMed (solo lectura), importado como `@pedmed/*`.
+- `src/pedmed/` — adaptador tipado (`medicamentos`, `dosisPediatrica`, `fuentesDe`, `revisionDe`) y esquema Zod.
+- `src/data/revision-pedmed.json` — `año` y `revisado` de cada fármaco de PedMed, sin tocar PedMed.
+- `src/paciente/` — contexto del paciente (persistido en `localStorage`, clave `urg:paciente:v1`; se borra con "Nuevo").
+- `src/calculadoras/` — una calculadora por archivo + su `.test.ts`; registro en `catalogo.ts`; formulario genérico `FormCalculadora.tsx`.
+- `src/busqueda/` — índice global. `src/db/` — Dexie (favoritos, recientes; nunca datos del paciente).
+- `scripts/validate.ts` — validación de datos; `scripts/e2e-offline.mjs` — prueba sin red.
+
+## Cómo agregar una calculadora
+
+1. Crear `src/calculadoras/<id>.ts` que exporte por defecto un `Calculadora` (ver `tipos.ts`): `campos` declarativos (`opciones`, `booleano`, `numero` con `min`/`max`/`unidad` y `desdeContexto` opcional, `sexo`), `fuentes` con cita y año, `revisado: false` y `calcular(valores)` puro que devuelva `{ puntaje, valorTexto, nivel, tramo, interpretacion, conducta, textoFicha }`.
+2. Escribir primero `src/calculadoras/<id>.test.ts` con **casos publicados** (o casos construidos desde los criterios, documentados como tales) y límites de cada tramo. Usar `ok()` de `_test-utils.ts`.
+3. Registrar en `catalogo.ts` y actualizar `catalogo.test.ts`.
+4. `npm test && npm run validate`.
+
+## Cómo actualizar PedMed
+
+```bash
+git submodule update --remote vendor/pedmed
+git -C vendor/pedmed log --oneline -5   # revisar qué cambió
+git diff vendor/pedmed                   # mostrar al usuario los cambios de dosis
+npm run sync:revision                    # ids nuevos quedan revisado:false
+npm test && npm run validate
+```
+
+## Plantillas, fármacos por patología e interacciones
+
+Llegan en las Fases 2–4: su contenido irá en `src/data/` (JSON validado con Zod), siempre con `fuente`, `año` y `revisado`. Las interacciones se marcan `"revisado": false` y la UI muestra "Base de interacciones incompleta: la ausencia de alerta no significa ausencia de interacción".
+
+## Comandos
+
+`npm run dev | test | validate | lint | typecheck | build | e2e | sync:revision`. CI (`.github/workflows/ci.yml`): lint, typecheck, test, validate, build. Despliegue a Pages desde `main` (`deploy.yml`).
+
+## Ver lo pendiente de revisión
+
+`npm run validate` imprime cuántas calculadoras y fármacos tienen `revisado: false`.
