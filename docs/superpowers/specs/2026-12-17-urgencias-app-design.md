@@ -1,6 +1,6 @@
 # Diseño — App de apoyo clínico para Urgencias (Hospital de Molina)
 
-Estado: borrador para aprobación · Fecha: 2026-12-17
+Estado: aprobado por el usuario · Fecha: 2026-12-17
 
 ## 1. Intención
 
@@ -17,7 +17,7 @@ Herramienta de bolsillo para un médico de turno de urgencia (adulto, pediatría
 - No tiene backend ni sincronización en la nube.
 
 ### Anti-objetivos (fracaso aunque "funcione")
-- Guardar datos identificables (nombre, RUT, dirección, teléfono), o guardar el contexto clínico más allá de la atención.
+- Guardar datos identificables (nombre, RUT, dirección, teléfono). La app no tiene campos para ellos.
 - Mostrar una dosis sin mg/kg, total, mL y tope, o recortar por el tope sin avisar en rojo.
 - Dato clínico inventado o sin fuente. Lo que no tenga fuente queda como `TODO` y se informa.
 - Cualquier llamada de red con datos del paciente, analítica o cookies.
@@ -81,12 +81,12 @@ src/
   schemas/                      Zod para todo lo de data/
   busqueda/                     índice global (calculadoras, motivos, fármacos, plantillas)
   alta/                         editor de plantillas, render, impresión (Fase 2)
-  db/                           Dexie: plantillas, favoritos, recientes, preferencias (NUNCA el paciente)
+  db/                           Dexie: plantillas, favoritos, recientes, preferencias
 scripts/validate.ts             ids referenciados, unidades, fuentes, `revisado`, más el validate de PedMed
 ```
 
 ### Contexto del paciente
-- Vive solo en memoria (React state). No se guarda en IndexedDB ni en localStorage. Se pierde al recargar y "Nuevo paciente" lo borra.
+- Se guarda en `localStorage` (solo datos clínicos no identificables), así que sobrevive a una recarga o a cerrar la pestaña. Se borra únicamente con "Nuevo paciente". (Cambio pedido por el usuario.)
 - Campos: edad (años, meses o días, normalizada a meses), peso en kg (o "estimado APLS", marcado **ESTIMADO**), sexo, embarazo (no / sí + semanas) y alergias como texto libre con detección de palabras clave (por ejemplo, "penicilina" o "PNC" activa la alerta de betalactámicos).
 - Validación: peso fuera de los percentiles plausibles para la edad → advertencia (no bloquea). Un valor que parece estar en gramos (por ejemplo, 3200 para un lactante) → avisa "¿ingresó gramos?".
 
@@ -135,7 +135,7 @@ Calculadora (ejemplo HEART):
 |---|---|
 | 0 | Este documento ✅ |
 | 1 | Esqueleto PWA (offline, manifest, tema oscuro), contexto del paciente con APLS y validaciones, submodule PedMed + adaptador tipado + vista de fármacos PedMed, búsqueda global, favoritos y recientes, CI (lint, test, validate, build) y despliegue a Pages, `CLAUDE.md` y README. **Calculadoras:** Glasgow adulto, Glasgow pediátrico, HEART, Wells TEP, PERC, CURB-65, NEWS2, qSOFA, PECARN TEC, Tal modificada, Westley, Alvarado, Cockcroft-Gault, CKD-EPI 2021, Holliday-Segar (más el peso APLS dentro del contexto) |
-| 2 | Plantillas (Dexie), editor, variables `{peso}`/`{edad}`/`{dosis:x}`, generación del alta (copiar / imprimir / PDF con `window.print` y CSS de impresión, letra grande), 12 plantillas de ejemplo, exportar e importar JSON |
+| 2 | Plantillas (Dexie), editor, variables `{peso}`/`{edad}`/`{dosis:x}`, generación del alta como **bloque de texto plano editable con botón Copiar** (sin PDF ni impresión), 12 plantillas de ejemplo, exportar e importar JSON |
 | 3 | Medicamentos por patología: indicaciones que referencian PedMed, tabla de presentaciones habituales en Chile, adultos con ajuste renal, alertas de embarazo, lactancia y alergias, "Agregar al alta" |
 | 4 | Interacciones: evaluar la licencia de DDInter y openFDA; estructura, set inicial `revisado:false` y aviso de base incompleta |
 | 5 | Apoyo diagnóstico por motivo de consulta (datos JSON) |
@@ -148,15 +148,15 @@ Al cerrar cada fase: tests, build, instrucciones de prueba y lista de datos con 
 - Presentaciones habituales en Chile (4.3).
 - Calculadoras de la Fase 1 según lo propuesto, más Alvarado.
 - Las interacciones se investigan en la Fase 4 con verificación de licencia.
+- El contexto del paciente persiste en `localStorage` hasta "Nuevo paciente" (no hay datos identificables).
+- El alta es solo texto copiable: sin PDF ni impresión.
 
 ## 9. Decisiones mías (revisables)
 - Submodule en lugar de paquete o copia.
 - TypeScript con `allowJs`; navegación por hash.
-- Contexto del paciente solo en memoria: se pierde al recargar, a propósito.
 - Capa `revision-pedmed.json` para marcar `año` y `revisado` de los fármacos de PedMed sin editarlos. Todos parten con `revisado: false`.
 - Detección de alergias por palabras clave sobre el texto libre (lista en datos, ampliable).
 - Redondeo de mL: 0,5 mL bajo 10 mL y 1 mL sobre 10 mL (marcado como no revisado).
-- PDF mediante la impresión del navegador (sin librería de PDF), para mantener el bundle liviano y offline.
 - Alvarado en la Fase 1 en su versión original (adulto). El PAS pediátrico queda para la Fase 6.
 
 ## 10. Queda a criterio del implementador
