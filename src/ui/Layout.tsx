@@ -25,7 +25,9 @@ export function Layout({ seccion, children }: { seccion: string; children: React
             <a
               key={s.hash}
               href={s.hash}
-              className={seccion === s.ruta ? 'activo' : ''}
+              className={
+                seccion === s.ruta || (s.ruta === 'alta' && seccion === 'plantillas') ? 'activo' : ''
+              }
               aria-current={seccion === s.ruta ? 'page' : undefined}
             >
               <span aria-hidden="true">{s.icono}</span>

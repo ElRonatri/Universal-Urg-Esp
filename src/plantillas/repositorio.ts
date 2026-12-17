@@ -31,7 +31,13 @@ export async function guardarPlantilla(p: Plantilla): Promise<void> {
 export async function duplicarPlantilla(id: string): Promise<string> {
   const p = await db.plantillas.get(id)
   if (!p) throw new Error('Plantilla no encontrada')
-  const copia = { ...p, id: nuevoId(), titulo: `${p.titulo} (copia)`, ejemplo: false, actualizadoEn: Date.now() }
+  const copia = {
+    ...p,
+    id: nuevoId(),
+    titulo: `${p.titulo} (copia)`,
+    ejemplo: false,
+    actualizadoEn: Date.now(),
+  }
   await db.plantillas.put(copia)
   return copia.id
 }
@@ -51,10 +57,18 @@ export function usePlantilla(id: string | undefined): Plantilla | undefined | nu
 
 export async function exportarJSON(): Promise<string> {
   const plantillas = await db.plantillas.toArray()
-  return JSON.stringify({ formato: FORMATO, version: 1, exportadoEn: new Date().toISOString(), plantillas }, null, 2)
+  return JSON.stringify(
+    { formato: FORMATO, version: 1, exportadoEn: new Date().toISOString(), plantillas },
+    null,
+    2,
+  )
 }
 
-const esquemaArchivo = z.object({ formato: z.literal(FORMATO), version: z.literal(1), plantillas: z.array(z.unknown()) })
+const esquemaArchivo = z.object({
+  formato: z.literal(FORMATO),
+  version: z.literal(1),
+  plantillas: z.array(z.unknown()),
+})
 
 /** Valida todo el archivo antes de escribir. Un id existente se agrega como copia. */
 export async function importarJSON(texto: string): Promise<{ agregadas: number; copias: number }> {

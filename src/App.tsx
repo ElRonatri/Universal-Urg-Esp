@@ -6,6 +6,9 @@ import { Calculadoras } from './vistas/Calculadoras'
 import { Calculadora } from './vistas/Calculadora'
 import { Placeholder } from './vistas/Placeholder'
 import { Farmacos } from './vistas/Farmacos'
+import { Alta } from './vistas/Alta'
+import { Plantillas } from './vistas/Plantillas'
+import { EditorPlantilla } from './vistas/EditorPlantilla'
 import './ui/theme.css'
 
 function Rutas() {
@@ -26,7 +29,10 @@ function Rutas() {
       vista = <Placeholder titulo="Interacciones" fase={4} />
       break
     case 'alta':
-      vista = <Placeholder titulo="Alta e indicaciones" fase={2} />
+      vista = <Alta key={id ?? ''} id={id} />
+      break
+    case 'plantillas':
+      vista = id ? <EditorPlantilla id={id} /> : <Plantillas />
       break
     default:
       vista = <Inicio />

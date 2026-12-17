@@ -1,6 +1,14 @@
 import { useState } from 'react'
 
-export function BotonCopiar({ texto, etiqueta = 'Copiar' }: { texto: string; etiqueta?: string }) {
+export function BotonCopiar({
+  texto,
+  etiqueta = 'Copiar',
+  mostrarTexto = true,
+}: {
+  texto: string
+  etiqueta?: string
+  mostrarTexto?: boolean
+}) {
   const [estado, setEstado] = useState<'listo' | 'copiado' | 'error'>('listo')
   const copiar = async () => {
     try {
@@ -18,7 +26,7 @@ export function BotonCopiar({ texto, etiqueta = 'Copiar' }: { texto: string; eti
       </button>
       {estado === 'copiado' && <span role="status">Copiado</span>}
       {estado === 'error' && <span role="status">No se pudo copiar: seleccione el texto</span>}
-      <code className="texto-ficha">{texto}</code>
+      {mostrarTexto && <code className="texto-ficha">{texto}</code>}
     </div>
   )
 }

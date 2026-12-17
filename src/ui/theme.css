@@ -507,3 +507,62 @@ input[aria-invalid='true'] {
   background: none !important;
   border: none !important;
 }
+.grupo-plantillas {
+  border: none;
+  padding: 0;
+  margin: 0.8rem 0 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.grupo-plantillas legend {
+  color: var(--texto-2);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.alta-salida {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.texto-alta {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.item-plantilla {
+  display: grid;
+  gap: 0.3rem;
+}
+.acciones {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.acciones .btn {
+  padding: 0.35rem 0.7rem;
+  min-height: 38px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--texto);
+}
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--texto);
+}
+a.btn-primario {
+  color: #04121f;
+}
+.editor-plantilla {
+  display: grid;
+  gap: 0.8rem;
+}
+.vista-previa {
+  white-space: pre-wrap;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 0.7rem;
+  font-size: 0.85rem;
+}
