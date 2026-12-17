@@ -1,6 +1,6 @@
 import { MEDICATIONS } from '@pedmed/data/medications.js'
 import { esquemaMedPed } from './schema'
-import { medicamentos, dosisPediatrica, fuentesDe, revisionDe } from './index'
+import { medicamentos, dosisPediatrica, fuentesDe, revisionDe, esRangoDiario } from './index'
 import revision from '../data/revision-pedmed.json'
 
 const med = (id: string) => {
@@ -52,4 +52,13 @@ describe('adaptador PedMed', () => {
     for (const m of medicamentos()) expect(rev[m.id], m.id).toBeDefined()
     expect(revisionDe('paracetamol')).toEqual({ año: null, revisado: false })
   })
+})
+
+it('identifica los weightDose con rango diario', () => {
+  const ids = medicamentos()
+    .filter(esRangoDiario)
+    .map((m) => m.id)
+  expect(ids).toHaveLength(28)
+  expect(ids).toContain('cefotaxima')
+  expect(esRangoDiario(med('paracetamol'))).toBe(false)
 })

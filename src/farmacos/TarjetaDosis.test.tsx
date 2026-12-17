@@ -65,3 +65,19 @@ it('hospitalarios y neonatales sin NaN/undefined', () => {
     unmount()
   }
 })
+
+describe('weightDose con rango diario (tope solo diario en PedMed)', () => {
+  it('cefotaxima 20 kg se muestra como dosis diaria con su máximo', () => {
+    render(<TarjetaDosis med={med('cefotaxima')} entrada={p(20, 60)} />)
+    expect(screen.queryByText('Dosis por toma')).toBeNull()
+    expect(screen.getByText('Dosis diaria')).toBeInTheDocument()
+    expect(screen.getByText('2.000 – 3.000 mg/día')).toBeInTheDocument()
+    expect(screen.getByText('12.000 mg/día')).toBeInTheDocument()
+    expect(screen.getByText(/se interpreta como dosis diaria/)).toBeInTheDocument()
+  })
+  it('cefotaxima 100 kg recorta por el máximo diario y avisa en rojo', () => {
+    render(<TarjetaDosis med={med('cefotaxima')} entrada={p(100, 180)} />)
+    expect(screen.getByText('10.000 – 12.000 mg/día')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent(/tope/)
+  })
+})

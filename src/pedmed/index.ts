@@ -73,3 +73,28 @@ export function dosisPediatrica(
     : computeDose(med, e.pesoKg, e.edadMeses, e.egSemanas ?? null, e.diasPostnatales ?? null)
   return { faltan, resultado, seguridad }
 }
+
+/**
+ * weightDose cuyo único tope es diario absoluto (maxDailyMax) y sin tope diario por kg:
+ * en PedMed su rango perKg corresponde a la dosis por DÍA (su frecuencia y advertencias
+ * lo describen en mg/kg/día). Se presentan como dosis diaria; ver CLAUDE.md.
+ */
+export function esRangoDiario(med: MedPed): boolean {
+  const m = med as any
+  return med.doseType === 'weightDose' && Boolean(m.maxDailyMax) && !m.maxDailyPerKg
+}
+
+export type DosisDiaria = { min: number; max: number; tope: number; unidad: string; recortada: boolean }
+
+export function dosisDiaria(med: MedPed, pesoKg: number): DosisDiaria {
+  const m = med as any
+  const rawMin = pesoKg * m.perKgMin
+  const rawMax = pesoKg * m.perKgMax
+  return {
+    min: Math.round(Math.min(rawMin, m.maxDailyMax) * 100) / 100,
+    max: Math.round(Math.min(rawMax, m.maxDailyMax) * 100) / 100,
+    tope: m.maxDailyMax,
+    unidad: m.unit,
+    recortada: rawMax > m.maxDailyMax,
+  }
+}

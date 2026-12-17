@@ -1,4 +1,12 @@
-import { dosisPediatrica, fuentesDe, revisionDe, type DatoFaltante, type MedPed } from '../pedmed'
+import {
+  dosisDiaria,
+  dosisPediatrica,
+  esRangoDiario,
+  fuentesDe,
+  revisionDe,
+  type DatoFaltante,
+  type MedPed,
+} from '../pedmed'
 import { formatear } from '../lib/numero'
 import { Fuentes } from '../ui/comunes'
 
@@ -30,6 +38,30 @@ function Fila({ k, v }: { k: string; v: React.ReactNode }) {
 }
 
 /** Dibuja el resultado de computeDose de PedMed según su tipo. */
+function DetalleDiario({ med, pesoKg }: { med: MedPed; pesoKg: number }) {
+  const d = dosisDiaria(med, pesoKg)
+  const m = med as any
+  return (
+    <>
+      {d.recortada && (
+        <p className="tope" role="alert">
+          ⛔ Dosis diaria limitada por el tope máximo diario.
+        </p>
+      )}
+      <dl>
+        <Fila k="Dosis por kg" v={`${rango(m.perKgMin, m.perKgMax, `${d.unidad}/kg/día`)}`} />
+        <Fila k="Dosis diaria" v={<strong>{rango(d.min, d.max, `${d.unidad}/día`)}</strong>} />
+        <Fila k="Máximo diario" v={`${f(d.tope)} ${d.unidad}/día`} />
+        <Fila k="Por toma" v="Dividir la dosis diaria según la frecuencia indicada abajo." />
+      </dl>
+      <p className="advertencia">
+        ⚠ En PedMed este rango no indica si es por toma o por día; como su único tope es diario, se interpreta
+        como dosis diaria. Verifique con la fuente.
+      </p>
+    </>
+  )
+}
+
 function Detalle({ med, r }: { med: MedPed; r: any }) {
   const m = med as any
   switch (r.kind) {
@@ -135,7 +167,10 @@ export function TarjetaDosis({ med, entrada }: { med: MedPed; entrada: EntradaTa
       {faltan.length > 0 ? (
         <p className="pendiente">Ingrese {faltan.map((x) => NOMBRE_FALTANTE[x]).join(', ')} para calcular.</p>
       ) : (
-        resultado && (
+        resultado &&
+        (esRangoDiario(med) ? (
+          <DetalleDiario med={med} pesoKg={entrada.pesoKg as number} />
+        ) : (
           <>
             {recortada(resultado) && (
               <p className="tope" role="alert">
@@ -144,7 +179,7 @@ export function TarjetaDosis({ med, entrada }: { med: MedPed; entrada: EntradaTa
             )}
             <Detalle med={med} r={resultado} />
           </>
-        )
+        ))
       )}
       {med.frequencyText && <p className="frecuencia">{med.frequencyText}</p>}
       {med.generalWarning && <p className="advertencia-med">{med.generalWarning}</p>}

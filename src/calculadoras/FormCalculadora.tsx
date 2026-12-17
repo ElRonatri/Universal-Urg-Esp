@@ -84,15 +84,19 @@ function CampoUI({
 
 export function FormCalculadora({ calc }: { calc: Calculadora }) {
   const { paciente } = usePaciente()
-  const [valores, setValores] = useState<Valores>(() => prellenar(calc, paciente))
-  const [textos, setTextos] = useState<Record<string, string>>(() => textoInicial(calc, valores))
+  // Lo ingresado a mano manda; los campos no tocados siguen al contexto del paciente.
+  const [propios, setPropios] = useState<Valores>({})
+  const [textosPropios, setTextosPropios] = useState<Record<string, string>>({})
+  const desdeContexto = prellenar(calc, paciente)
+  const valores: Valores = { ...desdeContexto, ...propios }
+  const textos = { ...textoInicial(calc, desdeContexto), ...textosPropios }
   const ev = evaluar(calc, valores)
   const errores = ev.estado === 'invalido' ? ev.errores : {}
 
   const setTexto = (id: string, t: string) => {
-    setTextos((x) => ({ ...x, [id]: t }))
+    setTextosPropios((x) => ({ ...x, [id]: t }))
     const n = parseNumero(t)
-    setValores((v) => ({ ...v, [id]: t.trim() === '' ? null : (n ?? Number.NaN) }))
+    setPropios((v) => ({ ...v, [id]: t.trim() === '' ? null : (n ?? Number.NaN) }))
   }
 
   return (
@@ -106,7 +110,7 @@ export function FormCalculadora({ calc }: { calc: Calculadora }) {
             valor={valores[c.id] ?? null}
             texto={textos[c.id] ?? ''}
             error={errores[c.id]}
-            set={(v) => setValores((x) => ({ ...x, [c.id]: v }))}
+            set={(v) => setPropios((x) => ({ ...x, [c.id]: v }))}
             setTexto={(t) => setTexto(c.id, t)}
           />
         ))}

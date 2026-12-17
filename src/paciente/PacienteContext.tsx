@@ -1,10 +1,13 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { PACIENTE_VACIO, type Paciente } from './modelo'
+import { reiniciarNeonatal } from '../farmacos/neonatal'
 
 export const CLAVE_PACIENTE = 'urg:paciente:v1'
 
 type Api = {
   paciente: Paciente
+  /** Cambia cada vez que se inicia un paciente nuevo. */
+  version: number
   actualizar(parcial: Partial<Paciente>): void
   nuevoPaciente(): void
 }
@@ -24,6 +27,7 @@ function leer(): Paciente {
 
 export function PacienteProvider({ children }: { children: ReactNode }) {
   const [paciente, setPaciente] = useState<Paciente>(leer)
+  const [version, setVersion] = useState(0)
 
   const actualizar = useCallback((parcial: Partial<Paciente>) => {
     setPaciente((prev) => {
@@ -38,11 +42,20 @@ export function PacienteProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const nuevoPaciente = useCallback(() => {
-    localStorage.removeItem(CLAVE_PACIENTE)
+    try {
+      localStorage.removeItem(CLAVE_PACIENTE)
+    } catch {
+      /* almacenamiento no disponible */
+    }
+    reiniciarNeonatal()
     setPaciente(PACIENTE_VACIO)
+    setVersion((v) => v + 1)
   }, [])
 
-  const api = useMemo(() => ({ paciente, actualizar, nuevoPaciente }), [paciente, actualizar, nuevoPaciente])
+  const api = useMemo(
+    () => ({ paciente, version, actualizar, nuevoPaciente }),
+    [paciente, version, actualizar, nuevoPaciente],
+  )
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>
 }
 

@@ -40,7 +40,14 @@ function Editor() {
   const unidad = p.edad?.unidad ?? 'años'
   const meses = edadEnMeses(p.edad)
   const apls = meses !== null ? pesoAPLS(meses) : null
-  const avisos = p.pesoKg !== null ? advertenciasPeso(p.pesoKg, meses) : []
+  const pesoTipeado = parseNumero(pesoTxt)
+  const avisos =
+    pesoTipeado === null
+      ? []
+      : [
+          ...(pesoValido(pesoTipeado) ? [] : ['Peso fuera de rango: no se usó para los cálculos.']),
+          ...advertenciasPeso(pesoTipeado, meses),
+        ]
 
   const cambiarEdad = (txt: string, u: Edad['unidad']) => {
     setEdadTxt(txt)

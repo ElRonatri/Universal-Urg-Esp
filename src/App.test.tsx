@@ -49,3 +49,38 @@ it('navega a una calculadora por hash', async () => {
   })
   expect(await screen.findByRole('heading', { name: /Glasgow/ })).toBeInTheDocument()
 })
+
+it('peso en gramos se advierte aunque se rechace', async () => {
+  const user = userEvent.setup()
+  localStorage.setItem(
+    CLAVE_PACIENTE,
+    JSON.stringify({ ...PACIENTE_VACIO, edad: { valor: 2, unidad: 'meses' }, guardadoEn: Date.now() }),
+  )
+  render(<App />)
+  await user.click(screen.getByRole('button', { name: /Editar paciente/ }))
+  await user.type(screen.getByLabelText('Peso (kg)'), '3200')
+  expect(screen.getByText(/gramos/)).toBeInTheDocument()
+})
+
+it('la calculadora abierta sigue el peso que se escribe en la barra', async () => {
+  const user = userEvent.setup()
+  window.location.hash = '#/calc/holliday-segar'
+  render(<App />)
+  await user.click(screen.getByRole('button', { name: /Editar paciente/ }))
+  await user.type(document.getElementById('p-peso')!, '25')
+  expect(screen.getByTestId('resultado')).toHaveTextContent('65 mL/h')
+})
+
+it('Nuevo paciente borra EG y días postnatales', async () => {
+  const user = userEvent.setup()
+  const { setNeonatal, leerNeonatal } = await import('./farmacos/neonatal')
+  setNeonatal({ egSemanas: 28, diasPostnatales: 3 })
+  localStorage.setItem(
+    CLAVE_PACIENTE,
+    JSON.stringify({ ...PACIENTE_VACIO, pesoKg: 1.2, guardadoEn: Date.now() }),
+  )
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
+  render(<App />)
+  await user.click(screen.getByRole('button', { name: 'Nuevo' }))
+  expect(leerNeonatal()).toEqual({ egSemanas: null, diasPostnatales: null })
+})

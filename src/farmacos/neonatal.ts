@@ -10,6 +10,14 @@ export function setNeonatal(parcial: Partial<Neo>) {
   oyentes.forEach((f) => f())
 }
 
+export function leerNeonatal(): Neo {
+  return estado
+}
+
+export function reiniciarNeonatal() {
+  setNeonatal({ egSemanas: null, diasPostnatales: null })
+}
+
 export function useNeonatal(): Neo {
   return useSyncExternalStore(
     (f) => {

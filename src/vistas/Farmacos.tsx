@@ -39,7 +39,7 @@ function DatosNeonatales() {
 }
 
 export function Farmacos({ id }: { id?: string }) {
-  const { paciente } = usePaciente()
+  const { paciente, version } = usePaciente()
   const neo = useNeonatal()
   const [pestaña, setPestaña] = useState<Pestaña>('ambulatorio')
   const [filtro, setFiltro] = useState('')
@@ -59,7 +59,7 @@ export function Farmacos({ id }: { id?: string }) {
         </a>
         {med ? (
           <>
-            {med.venue === 'neonatal' && <DatosNeonatales />}
+            {med.venue === 'neonatal' && <DatosNeonatales key={version} />}
             <TarjetaDosis med={med} entrada={entrada} />
           </>
         ) : (
@@ -84,7 +84,7 @@ export function Farmacos({ id }: { id?: string }) {
           </button>
         ))}
       </div>
-      {pestaña === 'neonatal' && <DatosNeonatales />}
+      {pestaña === 'neonatal' && <DatosNeonatales key={version} />}
       <input
         aria-label="Filtrar fármacos"
         placeholder="Filtrar…"

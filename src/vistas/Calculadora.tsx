@@ -5,7 +5,7 @@ import { usePaciente } from '../paciente/PacienteContext'
 import { alternarFavorito, registrarReciente, useFavoritos } from '../db/db'
 
 export function Calculadora({ id }: { id: string }) {
-  const { paciente } = usePaciente()
+  const { version } = usePaciente()
   const calc = calculadoraPorId(id)
   const favoritos = useFavoritos()
   useEffect(() => {
@@ -36,8 +36,8 @@ export function Calculadora({ id }: { id: string }) {
         </button>
       </div>
       <p className="poblacion">{calc.poblacion}</p>
-      {/* key: al cambiar de paciente se reinicia el formulario con el nuevo contexto */}
-      <FormCalculadora key={`${calc.id}-${paciente.guardadoEn === 0 ? 'vacio' : 'p'}`} calc={calc} />
+      {/* key: 'Nuevo paciente' reinicia lo ingresado a mano */}
+      <FormCalculadora key={`${calc.id}-${version}`} calc={calc} />
     </section>
   )
 }
