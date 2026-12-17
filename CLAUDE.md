@@ -66,7 +66,8 @@ npm test && npm run validate
 - Datos curados (no se importa DDInter: CC BY-NC-SA; openFDA es CC0 pero texto libre, se cita vía DailyMed):
   - `src/data/farmacos-interaccion.json`: catálogo (id, nombre, sinónimos, `grupos`, `efectos` con fuente: `qt`, `serotoninergico`, `depresor-snc`).
   - `src/data/interacciones.json`: `participantes` = lista de conjuntos de ids o `@grupo`; se activa si cada conjunto aporta un fármaco distinto (pares y tríos). Severidad `contraindicada | grave | moderada`, efecto, mecanismo, conducta, categoría, `fuente` con año, `revisado: false`.
-  - `src/data/efectos-aditivos.json`: regla de clase cuando 2+ fármacos comparten un efecto; no se repite si un par curado de la misma categoría ya cubre todos los pares.
+  - `src/data/efectos-aditivos.json`: regla de clase cuando 2+ fármacos comparten un efecto; no se repite si un par curado de la misma categoría ya cubre todos los pares. `fuente` de la combinación puede ser `null` ([TODO]): la UI lo avisa (`sinFuenteCombinacion`).
+  - No se extrapolan interacciones entre fármacos parecidos (warfarina→acenocumarol, AINE→aspirina). `tieneCobertura`/`sinCobertura` avisan cuando un fármaco no tiene nada cargado: nunca mostrar "sin interacciones" en ese caso.
 - Motor `src/interacciones/motor.ts` (`buscarInteracciones`, `interaccionesDe`, `idPorNombre`). Medicación actual en `localStorage` `urg:medicacion:v1` (se borra con "Nuevo").
 - La UI muestra siempre "Base de interacciones incompleta: la ausencia de alerta no significa ausencia de interacción". En "Fármacos por patología" cada fármaco se cruza con la medicación actual y la línea del alta lleva `[revisar interacción (…): …]`.
 - Solo agregar interacciones con fuente citable; nunca inventarlas. `npm run validate` revisa referencias y cuenta las no revisadas.

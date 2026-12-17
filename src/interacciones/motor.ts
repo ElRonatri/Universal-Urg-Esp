@@ -37,6 +37,8 @@ export type Hallazgo = {
   mecanismo?: string
   conducta: string
   fuentes: Fuente[]
+  /** Regla aditiva sin fuente propia: la severidad y la conducta no están verificadas. */
+  sinFuenteCombinacion?: boolean
   revisado: boolean
 }
 
@@ -108,7 +110,11 @@ export function buscarInteracciones(ids: string[]): Hallazgo[] {
       titulo: `${ad.titulo}: ${con.map((f) => f.nombre).join(' + ')}`,
       farmacos: con.map((f) => f.id),
       conducta: ad.conducta,
-      fuentes: fuentes.filter((f, i) => fuentes.findIndex((g) => g.cita === f.cita) === i),
+      fuentes: [
+        ...(ad.fuente ? [ad.fuente] : []),
+        ...fuentes.filter((f, i) => fuentes.findIndex((g) => g.cita === f.cita) === i),
+      ],
+      sinFuenteCombinacion: !ad.fuente,
       revisado: ad.revisado,
     })
   }
@@ -139,4 +145,17 @@ export function buscarFarmacos(q: string, max = 8): FarmacoInteraccion[] {
     0,
     max,
   )
+}
+
+/** true si el fármaco tiene al menos una interacción o un efecto aditivo cargado. */
+export function tieneCobertura(id: string): boolean {
+  const f = POR_ID.get(id)
+  if (!f) return false
+  if (f.efectos.length) return true
+  return INTERACCIONES.some((it) => it.participantes.flat().some((r) => coincide(r, f)))
+}
+
+/** Fármacos de la lista sin nada cargado en la base (su ausencia de alertas no informa nada). */
+export function sinCobertura(ids: string[]): string[] {
+  return ids.filter((id) => !tieneCobertura(id))
 }

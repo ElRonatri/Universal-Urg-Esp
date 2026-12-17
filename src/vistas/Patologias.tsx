@@ -6,7 +6,7 @@ import { alertasItem } from '../patologias/alertas'
 import { lineaAlta } from '../patologias/texto'
 import { agregarExtra, firmaPaciente } from '../alta/extras'
 import { useMedicacion } from '../interacciones/medicacion'
-import { idPorNombre, interaccionesDe } from '../interacciones/motor'
+import { farmacoInteraccion, idPorNombre, interaccionesDe, tieneCobertura } from '../interacciones/motor'
 import { ETIQUETA_SEVERIDAD, TEXTO_INCOMPLETA } from '../interacciones/esquema'
 import { fuentesDe, medicamentos } from '../pedmed'
 import { usePaciente } from '../paciente/PacienteContext'
@@ -261,11 +261,19 @@ function TarjetaEsquema({ item, pat, paciente }: { item: ItemEsquema; pat: Patol
           <a href="#/interacciones">Ver detalle</a>
         </p>
       ))}
-      {medicacion.length > 0 && !interacciones.length && (
-        <p className="ayuda">
-          Sin interacciones con la medicación actual en la base local. {TEXTO_INCOMPLETA}
-        </p>
-      )}
+      <p className="ayuda" data-testid="estado-interacciones">
+        {!medicacion.length
+          ? 'Sin medicación actual registrada: interacciones no revisadas. '
+          : !idInter
+            ? 'Este fármaco no está en la base de interacciones: no se revisó [TODO]. '
+            : !tieneCobertura(idInter)
+              ? `Sin interacciones cargadas para ${item.farmaco} [TODO]: no se revisó. `
+              : !interacciones.length
+                ? 'Sin interacciones con la medicación actual en la base local. '
+                : ''}
+        {idInter && farmacoInteraccion(idInter)?.nota ? `${farmacoInteraccion(idInter)!.nota} ` : ''}
+        {TEXTO_INCOMPLETA} <a href="#/interacciones">Medicación actual e interacciones</a>
+      </p>
       {item.nota && <p className="advertencia-med">{item.nota}</p>}
       <p className="ayuda">Texto para el alta: {linea}</p>
       <div className="fila">

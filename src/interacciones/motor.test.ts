@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buscarFarmacos, buscarInteracciones, idPorNombre, interaccionesDe } from './motor'
+import { buscarFarmacos, buscarInteracciones, idPorNombre, interaccionesDe, sinCobertura } from './motor'
 
 const claves = (ids: string[]) => buscarInteracciones(ids).map((h) => h.clave)
 
@@ -26,6 +26,17 @@ describe('buscarInteracciones', () => {
     expect(h).toHaveLength(1)
     expect(h[0].clave).toBe('aditivo-qt')
     expect(h[0].fuentes.map((f) => f.año).sort()).toEqual([2012, 2013])
+    expect(h[0].sinFuenteCombinacion).toBe(true)
+  })
+
+  it('no extrapola de warfarina a acenocumarol ni de AINE a aspirina, y lo informa como sin cobertura', () => {
+    expect(buscarInteracciones(['acenocumarol', 'ibuprofeno'])).toEqual([])
+    expect(buscarInteracciones(['warfarina', 'aspirina'])).toEqual([])
+    expect(sinCobertura(['acenocumarol', 'aspirina', 'lovastatina', 'warfarina'])).toEqual([
+      'acenocumarol',
+      'aspirina',
+      'lovastatina',
+    ])
   })
 
   it('serotoninérgico: tramadol + sertralina', () => {
@@ -61,6 +72,7 @@ describe('auxiliares', () => {
   })
   it('buscarFarmacos por nombre o sinónimo', () => {
     expect(buscarFarmacos('bactrim').map((f) => f.id)).toEqual(['cotrimoxazol'])
+    expect(idPorNombre('Trimetoprim')).toBeNull()
     expect(buscarFarmacos('azep').map((f) => f.id)).toEqual(expect.arrayContaining(['diazepam', 'lorazepam']))
     expect(buscarFarmacos('')).toEqual([])
   })

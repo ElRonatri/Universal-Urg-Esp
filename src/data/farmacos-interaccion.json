@@ -35,7 +35,8 @@
           "año": 2012
         }
       }
-    ]
+    ],
+    "nota": "La comunicación FDA 2012 se refiere a la dosis IV de 32 mg; el riesgo es dependiente de la dosis."
   },
   {
     "id": "haloperidol",
@@ -103,7 +104,8 @@
           "año": 2006
         }
       }
-    ]
+    ],
+    "nota": "QT dependiente de la dosis (FDA 2011: no superar 40 mg/día)."
   },
   {
     "id": "escitalopram",
@@ -471,8 +473,9 @@
     "id": "aspirina",
     "nombre": "Ácido acetilsalicílico",
     "sinonimos": ["aspirina", "aas"],
-    "grupos": ["aine"],
-    "efectos": []
+    "grupos": ["aas"],
+    "efectos": [],
+    "nota": "No se incluye en el grupo AINE: los estudios citados no lo cubren [TODO interacciones con fuente]."
   },
   {
     "id": "enalapril",
@@ -519,7 +522,7 @@
   {
     "id": "cotrimoxazol",
     "nombre": "Cotrimoxazol (trimetoprim/sulfametoxazol)",
-    "sinonimos": ["trimetoprim", "sulfametoxazol", "bactrim"],
+    "sinonimos": ["sulfametoxazol", "bactrim"],
     "grupos": ["trimetoprim"],
     "efectos": []
   },
@@ -536,7 +539,7 @@
     "sinonimos": [],
     "grupos": ["cumarinico"],
     "efectos": [],
-    "nota": "Las interacciones cargadas para cumarínicos provienen de estudios con warfarina [TODO fuente específica para acenocumarol]."
+    "nota": "Sin interacciones cargadas para acenocumarol: las cargadas para warfarina no se extrapolan [TODO fuente específica]."
   },
   {
     "id": "simvastatina",
@@ -550,7 +553,8 @@
     "nombre": "Lovastatina",
     "sinonimos": [],
     "grupos": ["estatina-cyp3a4"],
-    "efectos": []
+    "efectos": [],
+    "nota": "Sin interacciones cargadas [TODO]."
   },
   {
     "id": "clopidogrel",

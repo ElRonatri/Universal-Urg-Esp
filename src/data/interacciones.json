@@ -42,8 +42,8 @@
     "revisado": false
   },
   {
-    "id": "ieca-ara-espironolactona",
-    "participantes": [["@ieca", "@ara2"], ["@ahorrador-potasio"]],
+    "id": "ieca-espironolactona",
+    "participantes": [["@ieca"], ["@ahorrador-potasio"]],
     "severidad": "grave",
     "categoria": "hiperkalemia",
     "efecto": "Hiperkalemia grave.",
@@ -146,7 +146,7 @@
     "categoria": "hipotension",
     "efecto": "Hipotensión grave.",
     "mecanismo": "Potenciación de la vía óxido nítrico–GMPc.",
-    "conducta": "Contraindicado. Preguntar por uso reciente de IPDE5 antes de dar nitratos.",
+    "conducta": "Contraindicado. Preguntar por uso reciente de IPDE5 antes de dar nitratos. Fuente: ficha de sildenafil; tadalafil (intervalo distinto) [TODO ficha de tadalafil].",
     "fuente": {
       "cita": "Sildenafil (Viagra), información de prescripción FDA (DailyMed): contraindicado con nitratos",
       "año": null,
@@ -161,7 +161,7 @@
     "categoria": "hipotension",
     "efecto": "Hipotensión y sedación excesiva.",
     "mecanismo": "Inhibición del CYP1A2 que eleva mucho la tizanidina.",
-    "conducta": "Contraindicado.",
+    "conducta": "Contraindicado (fichas de ciprofloxacino y tizanidina [TODO cita de las fichas]).",
     "fuente": {
       "cita": "Granfors MT, et al. Ciprofloxacin greatly increases concentrations and hypotensive effect of tizanidine by inhibiting its cytochrome P450 1A2-mediated presystemic metabolism. Clin Pharmacol Ther 2004;76:598-606",
       "año": 2004
@@ -169,8 +169,8 @@
     "revisado": false
   },
   {
-    "id": "quinolona-cationes",
-    "participantes": [["@fluoroquinolona"], ["@cation-polivalente"]],
+    "id": "ciprofloxacino-cationes",
+    "participantes": [["ciprofloxacino"], ["@cation-polivalente"]],
     "severidad": "moderada",
     "categoria": "absorcion",
     "efecto": "Menor efecto del antibiótico.",
@@ -204,7 +204,7 @@
     "categoria": "toxicidad",
     "efecto": "Toxicidad por litio con hospitalización.",
     "mecanismo": "Menor excreción renal de litio.",
-    "conducta": "Evitar o controlar litemia y función renal. (El estudio no mostró asociación con tiazidas en ese período; ver ficha.)",
+    "conducta": "Evitar o controlar litemia y función renal; riesgo mayor en el primer mes tras iniciar el IECA o el diurético de asa. Tiazidas: sin dato cargado [TODO].",
     "fuente": {
       "cita": "Juurlink DN, et al. Drug-induced lithium toxicity in the elderly: a population-based study. J Am Geriatr Soc 2004;52:794-798",
       "año": 2004
@@ -220,7 +220,7 @@
     "mecanismo": "Inhibición de la glicoproteína P que eleva la digoxina.",
     "conducta": "Preferir otro antibiótico o controlar digoxinemia.",
     "fuente": {
-      "cita": "Gomes T, et al. Clarithromycin and digoxin toxicity in elderly patients (estudio poblacional de casos y controles). Clin Pharmacol Ther 2009;86:383-386",
+      "cita": "Gomes T, Mamdani MM, Juurlink DN. Macrolide-induced digoxin toxicity: a population-based study. Clin Pharmacol Ther 2009;86:383-386",
       "año": 2009
     },
     "revisado": false

@@ -4,6 +4,7 @@
     "titulo": "Prolongación del QT aditiva",
     "severidad": "grave",
     "conducta": "Evitar combinar si es posible; ECG y control de potasio y magnesio si se usan juntos.",
+    "fuente": null,
     "revisado": false
   },
   {
@@ -11,6 +12,7 @@
     "titulo": "Riesgo de síndrome serotoninérgico",
     "severidad": "grave",
     "conducta": "Evitar o vigilar agitación, temblor, clonus, hipertermia y diarrea.",
+    "fuente": null,
     "revisado": false
   },
   {
@@ -18,6 +20,7 @@
     "titulo": "Depresión aditiva del SNC y respiratoria",
     "severidad": "grave",
     "conducta": "Usar dosis mínimas y vigilar sedación y respiración.",
+    "fuente": null,
     "revisado": false
   }
 ]

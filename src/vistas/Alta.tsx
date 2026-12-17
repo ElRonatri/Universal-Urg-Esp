@@ -102,8 +102,8 @@ export function Alta({ id }: { id?: string }) {
           )}
           {extras.some((e) => e.firma !== undefined && e.firma !== firmaPaciente(paciente, medicacion)) && (
             <p className="tope" role="alert">
-              ⛔ Los datos del paciente cambiaron después de agregar fármacos desde "Fármacos por patología":
-              vuelva a agregarlos para recalcular la dosis.
+              ⛔ Los datos del paciente o su medicación actual cambiaron después de agregar fármacos desde
+              "Fármacos por patología": vuelva a agregarlos para recalcular la dosis.
             </p>
           )}
           {farmacosRepetidosExtras(extras).length > 0 && (

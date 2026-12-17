@@ -47,6 +47,8 @@ export const esquemaEfectoAditivo = z.object({
   titulo: z.string().min(1),
   severidad: z.enum(SEVERIDADES),
   conducta: z.string().min(1),
+  /** Fuente de la combinación (severidad y conducta). null = [TODO]: solo hay fuentes por fármaco. */
+  fuente: esquemaFuente.nullable(),
   revisado: z.boolean(),
 })
 

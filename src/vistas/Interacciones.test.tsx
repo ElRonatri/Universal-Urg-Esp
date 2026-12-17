@@ -60,7 +60,42 @@ it('cruza la medicación actual con "Fármacos por patología" y la línea del a
     '[revisar interacción (grave): Warfarina + Ibuprofeno]',
   )
   const para = screen.getByTestId('esquema-fd-para-ad')
-  expect(
-    within(para).getByText(/Sin interacciones con la medicación actual en la base local/),
-  ).toBeInTheDocument()
+  // paracetamol no tiene interacciones cargadas: no debe decir "sin interacciones"
+  expect(within(para).getByTestId('estado-interacciones')).toHaveTextContent(
+    /no se revisó \[TODO\]|\[TODO\]: no se revisó/,
+  )
+})
+
+it('avisa los fármacos sin interacciones cargadas y que Enter ambiguo no agrega nada', async () => {
+  const user = userEvent.setup()
+  window.location.hash = '#/interacciones'
+  render(<App />)
+  const buscar = screen.getByLabelText(/Agregar fármaco/)
+  await user.type(buscar, 'azep{Enter}')
+  expect(leerMedicacion()).toEqual([])
+  await user.clear(buscar)
+  await user.type(buscar, 'acenocumarol{Enter}')
+  await user.type(buscar, 'ibuprofeno{Enter}')
+  expect(leerMedicacion()).toEqual(['acenocumarol', 'ibuprofeno'])
+  expect(screen.getByText(/Sin interacciones cargadas para: Acenocumarol/)).toBeInTheDocument()
+  expect(screen.getAllByText(/las cargadas para warfarina no se extrapolan/).length).toBeGreaterThan(0)
+})
+
+it('en "Fármacos por patología" distingue "sin medicación registrada" de "sin interacciones"', async () => {
+  localStorage.setItem(
+    CLAVE_PACIENTE,
+    JSON.stringify({
+      ...PACIENTE_VACIO,
+      edad: { valor: 70, unidad: 'años' },
+      pesoKg: 70,
+      guardadoEn: Date.now(),
+    }),
+  )
+  window.location.hash = '#/patologias/fiebre-dolor'
+  render(<App />)
+  await userEvent.setup().click(screen.getByRole('button', { name: 'Adulto' }))
+  const ibu = await screen.findByTestId('esquema-fd-ibu-ad')
+  expect(within(ibu).getByTestId('estado-interacciones')).toHaveTextContent(
+    'Sin medicación actual registrada: interacciones no revisadas',
+  )
 })

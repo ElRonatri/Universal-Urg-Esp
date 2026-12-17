@@ -3,12 +3,14 @@ import {
   buscarFarmacos,
   buscarInteracciones,
   farmacoInteraccion,
+  sinCobertura,
   type Hallazgo,
 } from '../interacciones/motor'
 import { agregarMedicamento, quitarMedicamento, useMedicacion } from '../interacciones/medicacion'
 import { ETIQUETA_SEVERIDAD, TEXTO_INCOMPLETA } from '../interacciones/esquema'
 import { BadgeNoRevisado, Fuentes } from '../ui/comunes'
 import { BotonCopiar } from '../ui/BotonCopiar'
+import { normalizar } from '../lib/texto'
 
 export function TarjetaHallazgo({ h }: { h: Hallazgo }) {
   return (
@@ -18,6 +20,12 @@ export function TarjetaHallazgo({ h }: { h: Hallazgo }) {
         <h3>{h.titulo}</h3>
         {!h.revisado && <BadgeNoRevisado />}
       </header>
+      {h.sinFuenteCombinacion && (
+        <p className="advertencia">
+          ⚠ Regla de efecto aditivo sin fuente propia [TODO]: severidad y conducta no verificadas. Las fuentes
+          respaldan el efecto de cada fármaco, no la combinación.
+        </p>
+      )}
       <dl>
         {h.efecto && (
           <div className="dosis-fila">
@@ -82,7 +90,11 @@ export function Interacciones() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' && sugerencias[0]) agregar(sugerencias[0].id)
+          if (e.key !== 'Enter') return
+          // solo con una coincidencia única o exacta, para no agregar un fármaco equivocado
+          const exacta = sugerencias.find((f) => normalizar(f.nombre) === normalizar(q.trim()))
+          if (exacta) agregar(exacta.id)
+          else if (sugerencias.length === 1) agregar(sugerencias[0].id)
         }}
       />
       {q.trim() && (
@@ -129,6 +141,15 @@ export function Interacciones() {
           </p>
         ))}
 
+      {sinCobertura(medicacion).length > 0 && (
+        <p className="advertencia">
+          ⚠ Sin interacciones cargadas para:{' '}
+          {sinCobertura(medicacion)
+            .map((id) => farmacoInteraccion(id)?.nombre ?? id)
+            .join(', ')}
+          . Para estos fármacos la ausencia de alertas no informa nada.
+        </p>
+      )}
       {medicacion.length > 1 && (
         <>
           <h2>Resultado</h2>
