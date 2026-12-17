@@ -63,3 +63,13 @@ it('detecta el mismo fármaco en varias plantillas', async () => {
   expect(farmacosRepetidos([a, b])).toEqual(['ibuprofeno'])
   expect(farmacosRepetidos([a])).toEqual([])
 })
+it('agrega los fármacos de "Fármacos por patología" al diagnóstico y a medicamentos', () => {
+  const t = componerAlta([], pac(), hoy, [
+    { id: '1', diagnostico: 'Otitis media aguda', linea: 'Amoxicilina: 400 mg cada 12 horas' },
+    { id: '2', diagnostico: 'Otitis media aguda', linea: 'Paracetamol: 150 mg cada 6 horas' },
+  ])
+  expect(t).toContain('Diagnóstico:\n- Otitis media aguda')
+  expect(t).toContain(
+    'Medicamentos:\n- Amoxicilina: 400 mg cada 12 horas\n- Paracetamol: 150 mg cada 6 horas',
+  )
+})

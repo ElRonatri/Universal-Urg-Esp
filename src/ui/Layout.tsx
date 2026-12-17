@@ -26,7 +26,11 @@ export function Layout({ seccion, children }: { seccion: string; children: React
               key={s.hash}
               href={s.hash}
               className={
-                seccion === s.ruta || (s.ruta === 'alta' && seccion === 'plantillas') ? 'activo' : ''
+                seccion === s.ruta ||
+                (s.ruta === 'alta' && seccion === 'plantillas') ||
+                (s.ruta === 'farmacos' && seccion === 'patologias')
+                  ? 'activo'
+                  : ''
               }
               aria-current={seccion === s.ruta ? 'page' : undefined}
             >

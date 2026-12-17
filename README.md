@@ -7,7 +7,7 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 
 ## Fase 1: scores, dosis y contexto
 
-- **Contexto del paciente** (edad, peso, sexo, embarazo, alergias) en la barra superior. Peso estimado por edad (APLS) marcado como **ESTIMADO**. Se guarda solo en este navegador y se borra con **Nuevo**. No tiene campos para datos identificables.
+- **Contexto del paciente** (edad, peso, sexo, embarazo, lactancia, alergias, creatinina) en la barra superior. Peso estimado por edad (APLS) marcado como **ESTIMADO**. Se guarda solo en este navegador y se borra con **Nuevo**. No tiene campos para datos identificables.
 - **15 calculadoras** con su fuente y "Copiar para ficha": Glasgow (adulto y pediátrico), HEART, Wells TEP, PERC, CURB-65, qSOFA, NEWS2, Alvarado, PECARN TEC, Tal modificado, Westley, Holliday-Segar, Cockcroft-Gault y CKD-EPI 2021.
 - **Fármacos pediátricos** de [PedMed](https://github.com/ElRonatri/PedMed): dosis por peso y edad, mL de la suspensión cuando PedMed tiene la presentación, topes en rojo y seguridad por edad.
 - **Búsqueda global**, favoritos y recientes.
@@ -19,7 +19,15 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 - **Generar alta:** elegir una o más plantillas → texto editable → **Copiar alta** para pegar en la ficha.
 - 12 plantillas de **ejemplo** (revisar antes de usar) y **exportar/importar JSON** para respaldar o compartir con colegas.
 
-Próximas fases: medicamentos por patología, interacciones y apoyo diagnóstico.
+## Fase 3: fármacos por patología
+
+- **10 patologías** (OMA, faringoamigdalitis estreptocócica, ITU, NAC, crisis asmática, crup, anafilaxia, GEA, fiebre/dolor, cólico renal) con primera línea, alternativas y opciones para alergia, cada una con fuente y año.
+- **Pediatría:** dosis por peso calculada con PedMed, mL de presentaciones habituales en Chile con **redondeo práctico**, tope (y su origen) y aviso en rojo cuando el tope recorta la dosis.
+- **Adultos:** dosis estándar con **ajuste renal** (Cockcroft-Gault con la creatinina ingresada).
+- **Alertas** de alergia por grupos (p. ej. PNC → betalactámicos), embarazo y lactancia. Si falta el dato, lo dice: no lo inventa.
+- **Agregar al alta:** envía el fármaco con su dosis calculada a la hoja de alta.
+
+Próximas fases: interacciones y apoyo diagnóstico.
 
 ## Usarla
 

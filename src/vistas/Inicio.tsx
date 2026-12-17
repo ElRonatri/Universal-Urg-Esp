@@ -38,6 +38,9 @@ export function Inicio() {
           <a href="#/calc">Calculadoras y scores</a>
         </li>
         <li>
+          <a href="#/patologias">Fármacos por patología</a>
+        </li>
+        <li>
           <a href="#/farmacos">Fármacos pediátricos (PedMed)</a>
         </li>
         <li>
@@ -51,9 +54,7 @@ export function Inicio() {
           </a>
         </li>
         <li>
-          <a href="#/alta">
-            Alta e indicaciones <small>(Fase 2)</small>
-          </a>
+          <a href="#/alta">Alta e indicaciones</a>
         </li>
       </ul>
     </section>

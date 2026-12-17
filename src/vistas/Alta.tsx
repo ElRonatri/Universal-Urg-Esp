@@ -5,6 +5,7 @@ import { ETIQUETA_CATEGORIA_PLANTILLA, CATEGORIAS_PLANTILLA, type Plantilla } fr
 import { usePaciente } from '../paciente/PacienteContext'
 import { BotonCopiar } from '../ui/BotonCopiar'
 import { normalizar } from '../lib/texto'
+import { quitarExtra, useExtrasAlta } from '../alta/extras'
 
 export function Alta({ id }: { id?: string }) {
   const plantillas = usePlantillas()
@@ -14,7 +15,9 @@ export function Alta({ id }: { id?: string }) {
   const [filtro, setFiltro] = useState('')
 
   const elegidas = seleccion.map((s) => plantillas.find((p) => p.id === s)).filter((p): p is Plantilla => !!p)
-  const generado = elegidas.length ? componerAlta(elegidas, paciente) : ''
+  const extras = useExtrasAlta()
+  const hay = elegidas.length > 0 || extras.length > 0
+  const generado = hay ? componerAlta(elegidas, paciente, new Date(), extras) : ''
   const texto = editado ?? generado
   const q = normalizar(filtro)
   const visibles = plantillas.filter(
@@ -55,11 +58,32 @@ export function Alta({ id }: { id?: string }) {
           </fieldset>
         )
       })}
-      {!plantillas.length && (
+      {!plantillas.length && !extras.length && (
         <p className="pendiente">No hay plantillas. Cree una en "Gestionar plantillas".</p>
       )}
 
-      {elegidas.length > 0 && (
+      {extras.length > 0 && (
+        <fieldset className="grupo-plantillas" aria-label="Agregados desde Fármacos por patología">
+          <legend>Agregados desde Fármacos por patología</legend>
+          <ul className="lista-extras">
+            {extras.map((e) => (
+              <li key={e.id}>
+                <span>{e.linea}</span>
+                <button
+                  type="button"
+                  className="btn"
+                  aria-label={`Quitar ${e.linea}`}
+                  onClick={() => quitarExtra(e.id)}
+                >
+                  Quitar
+                </button>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      )}
+
+      {hay && (
         <div className="alta-salida">
           {elegidas.some((p) => p.ejemplo) && (
             <p className="advertencia">
@@ -80,14 +104,14 @@ export function Alta({ id }: { id?: string }) {
               Deje una sola indicación.
             </p>
           )}
-          {/\[(contraindicado|precaución)/i.test(texto) && (
+          {/\[(contraindicado|precaución|revisar alerta|evitar por función renal)/i.test(texto) && (
             <p className="tope" role="alert">
-              ⛔ Hay fármacos contraindicados o con precaución para la edad: revise los [corchetes].
+              ⛔ Hay fármacos contraindicados, con precaución o con alertas: revise los [corchetes].
             </p>
           )}
-          {/\[(TODO|falta|completar|fármaco desconocido)/i.test(texto) && (
-            <p className="advertencia">⚠ Hay campos entre [corchetes] por completar antes de entregar.</p>
-          )}
+          {/\[(TODO|falta|completar|fármaco desconocido|elegir|verificar|fuera del rango|ajuste renal)/i.test(
+            texto,
+          ) && <p className="advertencia">⚠ Hay campos entre [corchetes] por completar antes de entregar.</p>}
           <label htmlFor="texto-alta" className="etiqueta">
             Texto del alta (editable)
           </label>

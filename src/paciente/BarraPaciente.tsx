@@ -28,6 +28,7 @@ function Resumen({ p }: { p: Paciente }) {
       </span>
       {p.sexo && <span>{p.sexo === 'F' ? '♀' : '♂'}</span>}
       {p.embarazo.estado === 'si' && <span>🤰{p.embarazo.semanas ? ` ${p.embarazo.semanas} sem` : ''}</span>}
+      {p.sexo === 'F' && p.lactancia && <span>Lactancia</span>}
       {p.alergias.trim() && <span className="alerta-txt">⚠ Alergias</span>}
     </span>
   )
@@ -150,6 +151,16 @@ function Editor() {
             />
           )}
         </div>
+      )}
+      {p.sexo === 'F' && (
+        <label className="campo-bool">
+          <input
+            type="checkbox"
+            checked={p.lactancia}
+            onChange={(ev) => actualizar({ lactancia: ev.target.checked })}
+          />
+          <span>Lactancia</span>
+        </label>
       )}
       <div className="fila columna">
         <label htmlFor="p-alergias">Alergias</label>

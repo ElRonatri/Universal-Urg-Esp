@@ -77,6 +77,9 @@ export function Farmacos({ id }: { id?: string }) {
   return (
     <section>
       <h1>Fármacos pediátricos (PedMed)</h1>
+      <p>
+        <a href="#/patologias">Ver fármacos por patología →</a>
+      </p>
       <div className="chips" role="group" aria-label="Ámbito">
         {PESTAÑAS.map((p) => (
           <button key={p.id} type="button" aria-pressed={pestaña === p.id} onClick={() => setPestaña(p.id)}>

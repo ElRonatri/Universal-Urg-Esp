@@ -19,6 +19,7 @@ App de apoyo clínico para Urgencias (adulto, pediatría y gineco-obstetricia). 
 - `vendor/pedmed/` — submodule de PedMed (solo lectura), importado como `@pedmed/*`.
 - `src/pedmed/` — adaptador tipado (`medicamentos`, `dosisPediatrica`, `fuentesDe`, `revisionDe`) y esquema Zod.
 - `src/data/revision-pedmed.json` — `año` y `revisado` de cada fármaco de PedMed, sin tocar PedMed.
+- `src/patologias/` — fármacos por patología (motor de dosis, alertas, texto del alta); vista `src/vistas/Patologias.tsx`.
 - `src/paciente/` — contexto del paciente (persistido en `localStorage`, clave `urg:paciente:v1`; se borra con "Nuevo").
 - `src/calculadoras/` — una calculadora por archivo + su `.test.ts`; registro en `catalogo.ts`; formulario genérico `FormCalculadora.tsx`.
 - `src/busqueda/` — índice global. `src/db/` — Dexie (favoritos, recientes; nunca datos del paciente).
@@ -50,7 +51,16 @@ npm test && npm run validate
 - Exportar/importar: formato `{ formato: 'urgencias-plantillas', version: 1, plantillas }`; se valida todo antes de escribir y un id existente entra como copia.
 - `npm run validate` revisa los ejemplos (esquema, fuentes y que cada `{dosis:x}` exista en PedMed).
 
-## Fármacos por patología e interacciones (Fases 3–4)
+## Fármacos por patología (Fase 3)
+
+- Datos: `src/data/patologias.json` y `src/data/presentaciones-cl.json`, esquema Zod en `src/patologias/esquema.ts`. Cada ítem lleva `fuente` (cita y año); la patología y cada presentación llevan `revisado`.
+- Ítem `dosis.tipo: 'fija'` (texto, adultos o dosis no ponderales) o `'peso'` (solo pediátrico): referencia un `pedmedId`. Sin `indicacion` se usa la dosis de PedMed tal cual; con `indicacion` (`base: 'dia' | 'dosis'`, `mgKgMin/Max`, `tomasDia`, topes opcionales) se calcula con `computeDose` sobre una copia derivada del fármaco. Si la indicación trae topes se usan solo esos; si no, los de PedMed. La toma nunca supera tope diario ÷ tomas.
+- Motor en `src/patologias/dosis.ts` (`dosisPeso`, `tramoRenal`, `clcrDelPaciente`, `redondeoPractico`), alertas en `alertas.ts`, línea del alta en `texto.ts`. Redondeo práctico de mL: convención de la app (< 1 mL a 0,01; 1–5 a 0,1; 5–10 a 0,5; ≥ 10 a 1), nunca sobre el tope ni con más de 10 % de diferencia.
+- Ajuste renal: `ajusteRenal` (tramos `clcrMenorQue`) exige `fuenteRenal`. Embarazo/lactancia: si el ítem no trae dato, la UI avisa "Sin información… [TODO]".
+- "Agregar al alta": `src/alta/extras.ts` (`localStorage` `urg:alta-extra:v1`, se borra con "Nuevo").
+- Para agregar una patología: editar el JSON, `npm test && npm run validate` (revisa ids de PedMed, presentaciones del mismo fármaco, unidades y cuenta los `[TODO]`).
+
+## Interacciones (Fase 4)
 
 Su contenido irá en `src/data/` (JSON validado con Zod), siempre con `fuente`, `año` y `revisado`. Las interacciones se marcan `"revisado": false` y la UI muestra "Base de interacciones incompleta: la ausencia de alerta no significa ausencia de interacción".
 

@@ -3,9 +3,10 @@ import { ETIQUETA_CATEGORIA } from '../calculadoras/tipos'
 import { medicamentos } from '../pedmed'
 import { normalizar } from '../lib/texto'
 import { ETIQUETA_CATEGORIA_PLANTILLA, type Plantilla } from '../plantillas/esquema'
+import { patologias } from '../patologias'
 
 export type ItemBusqueda = {
-  tipo: 'calculadora' | 'farmaco' | 'motivo' | 'plantilla'
+  tipo: 'calculadora' | 'farmaco' | 'motivo' | 'plantilla' | 'patologia'
   id: string
   titulo: string
   subtitulo: string
@@ -39,7 +40,15 @@ export function construirIndice(plantillas: Plantilla[] = []): ItemBusqueda[] {
     ruta: `#/alta/${encodeURIComponent(p.id)}`,
     texto: normalizar([p.titulo, p.diagnostico, p.cie10 ?? '', 'alta'].join(' ')),
   }))
-  return [...calcs, ...farmacos, ...altas]
+  const pats: ItemBusqueda[] = patologias().map((p) => ({
+    tipo: 'patologia',
+    id: p.id,
+    titulo: p.nombre,
+    subtitulo: 'Fármacos por patología',
+    ruta: `#/patologias/${p.id}`,
+    texto: normalizar([p.nombre, ...p.tags, ...p.items.map((i) => i.farmaco), 'tratamiento'].join(' ')),
+  }))
+  return [...calcs, ...pats, ...farmacos, ...altas]
 }
 
 export function buscar(indice: ItemBusqueda[], q: string, max = 20): ItemBusqueda[] {

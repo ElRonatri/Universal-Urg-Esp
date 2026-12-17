@@ -7,6 +7,7 @@ import { Calculadora } from './vistas/Calculadora'
 import { Placeholder } from './vistas/Placeholder'
 import { Farmacos } from './vistas/Farmacos'
 import { Alta } from './vistas/Alta'
+import { Patologias } from './vistas/Patologias'
 import { Plantillas } from './vistas/Plantillas'
 import { EditorPlantilla } from './vistas/EditorPlantilla'
 import './ui/theme.css'
@@ -21,6 +22,9 @@ function Rutas() {
       break
     case 'farmacos':
       vista = <Farmacos id={id} />
+      break
+    case 'patologias':
+      vista = <Patologias id={id} />
       break
     case 'dx':
       vista = <Placeholder titulo="Apoyo diagnóstico" fase={5} />

@@ -2,6 +2,7 @@ import type { Plantilla } from './esquema'
 import type { Paciente } from '../paciente/modelo'
 import { rellenar } from './variables'
 import { formatear } from '../lib/numero'
+import type { ExtraAlta } from '../alta/extras'
 
 function lineas(textos: string[]): string[] {
   const vistas = new Set<string>()
@@ -22,8 +23,16 @@ function seccion(titulo: string, ls: string[]): string {
   return ls.length ? `${titulo}\n${ls.map((l) => `- ${l}`).join('\n')}` : ''
 }
 
-/** Texto plano de la hoja de alta a partir de una o más plantillas. */
-export function componerAlta(ps: Plantilla[], p: Paciente, hoy: Date = new Date()): string {
+/**
+ * Texto plano de la hoja de alta a partir de una o más plantillas y de los fármacos
+ * agregados desde "Fármacos por patología" (`extras`).
+ */
+export function componerAlta(
+  ps: Plantilla[],
+  p: Paciente,
+  hoy: Date = new Date(),
+  extras: ExtraAlta[] = [],
+): string {
   const r = (t: string) => rellenar(t, p, hoy)
   const cabecera = ['INDICACIONES AL ALTA', `Fecha: ${r('{fecha}')}`]
   const datos = [
@@ -32,7 +41,10 @@ export function componerAlta(ps: Plantilla[], p: Paciente, hoy: Date = new Date(
   ].filter(Boolean)
   if (datos.length) cabecera.push(datos.join(' · '))
 
-  const dx = lineas(ps.map((x) => (x.cie10 ? `${x.diagnostico} (${x.cie10})` : x.diagnostico)))
+  const dx = lineas([
+    ...ps.map((x) => (x.cie10 ? `${x.diagnostico} (${x.cie10})` : x.diagnostico)),
+    ...extras.map((e) => e.diagnostico),
+  ])
   const licencias = ps.map((x) => x.licenciaDias).filter((d): d is number => d !== null && d > 0)
   const licencia = licencias.length ? Math.max(...licencias) : null
 
@@ -40,7 +52,7 @@ export function componerAlta(ps: Plantilla[], p: Paciente, hoy: Date = new Date(
     cabecera.join('\n'),
     seccion(dx.length > 1 ? 'Diagnósticos:' : 'Diagnóstico:', dx),
     seccion('Indicaciones:', lineas(ps.map((x) => r(x.indicaciones)))),
-    seccion('Medicamentos:', lineas(ps.map((x) => r(x.medicamentos)))),
+    seccion('Medicamentos:', lineas([...ps.map((x) => r(x.medicamentos)), ...extras.map((e) => e.linea)])),
     seccion(
       'Signos de alarma. Consulte de inmediato en urgencias si:',
       lineas(ps.map((x) => r(x.signosAlarma))),

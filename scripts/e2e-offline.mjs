@@ -6,8 +6,10 @@ import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
 const PUERTO = 4319
+// detached: el proceso queda como líder de su grupo para poder cerrar también el vite hijo de npx
 const servidor = spawn('npx', ['vite', 'preview', '--port', String(PUERTO), '--strictPort'], {
   stdio: 'ignore',
+  detached: true,
 })
 
 async function esperarServidor() {
@@ -45,6 +47,10 @@ try {
   console.error('FALLÓ offline:', e.message)
   codigo = 1
 } finally {
-  servidor.kill()
+  try {
+    process.kill(-servidor.pid)
+  } catch {
+    servidor.kill()
+  }
 }
 process.exit(codigo)
