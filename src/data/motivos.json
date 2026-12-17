@@ -35,6 +35,16 @@
         "fuente": "gulati"
       },
       {
+        "nombre": "Neumotórax a tensión",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
+        "nombre": "Taponamiento cardiaco",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
         "nombre": "Miopericarditis",
         "gravedad": "urgente",
         "fuente": "gulati"
@@ -162,6 +172,12 @@
         "fuente": "macaluso"
       },
       {
+        "nombre": "Torsión ovárica o testicular",
+        "gravedad": "riesgo-vital",
+        "claves": "Tiempo-dependiente: riesgo de pérdida del órgano.",
+        "fuente": "macaluso"
+      },
+      {
         "nombre": "Apendicitis aguda",
         "gravedad": "urgente",
         "fuente": "macaluso"
@@ -178,11 +194,6 @@
       },
       {
         "nombre": "Diverticulitis",
-        "gravedad": "urgente",
-        "fuente": "macaluso"
-      },
-      {
-        "nombre": "Torsión ovárica o testicular",
         "gravedad": "urgente",
         "fuente": "macaluso"
       },
@@ -323,13 +334,23 @@
       {
         "nombre": "Intoxicación por monóxido de carbono",
         "gravedad": "riesgo-vital",
-        "fuente": "do2019"
+        "fuente": null
       },
       {
         "nombre": "Preeclampsia o eclampsia",
         "gravedad": "riesgo-vital",
         "claves": "Embarazo > 20 semanas o puerperio.",
         "fuente": "acog222"
+      },
+      {
+        "nombre": "Síndrome de vasoconstricción cerebral reversible",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
+        "nombre": "Emergencia hipertensiva o encefalopatía posterior reversible (PRES)",
+        "gravedad": "riesgo-vital",
+        "fuente": null
       },
       {
         "nombre": "Arteritis de células gigantes",
@@ -452,7 +473,7 @@
         "fuente": "acep"
       },
       {
-        "texto": "Pasadas 6 h con TC normal: punción lumbar o angio-TC para descartar HSA",
+        "texto": "Pasadas 6 h con TC normal y si persiste la sospecha de HSA: punción lumbar o angio-TC",
         "fuente": "acep"
       },
       {
@@ -474,7 +495,13 @@
     "nombre": "Fiebre en el lactante menor de 3 meses",
     "sinonimos": ["fiebre sin foco", "lactante febril", "recién nacido con fiebre", "fiebre neonatal"],
     "ambito": ["pediatrico"],
-    "alcance": "Guía AAP 2021: lactantes de término de 8 a 60 días, con buen aspecto y T° ≥ 38,0 °C. Si no tiene buen aspecto, la guía no aplica: manejar como grave.",
+    "alcance": "Guía AAP 2021: lactantes de término (≥ 37 semanas) de 8 a 60 días, con buen aspecto y T° ≥ 38,0 °C. Excluye prematuros, menores de 8 días y lactantes sin buen aspecto.",
+    "edadDias": {
+      "min": 8,
+      "max": 60,
+      "fuente": "pantell",
+      "aviso": "La edad del paciente está fuera del rango de la guía AAP 2021 (8 a 60 días): sus reglas de exámenes y punción lumbar no aplican."
+    },
     "fuentes": {
       "pantell": {
         "cita": "Pantell RH, et al. Evaluation and Management of Well-Appearing Febrile Infants 8 to 60 Days Old (AAP). Pediatrics 2021;148(2):e2021052228",
@@ -565,7 +592,8 @@
     ],
     "examenes": [
       {
-        "texto": "Examen de orina y urocultivo (muestra por sondeo o punción)",
+        "texto": "Examen de orina y urocultivo",
+        "cuando": "Urocultivo por sondeo o punción; desde los 22 días se acepta orina espontánea para el examen inicial y cultivo por sondeo si está alterado",
         "fuente": "pantell"
       },
       {
@@ -636,6 +664,16 @@
         "nombre": "Obstrucción de la vía aérea superior (cuerpo extraño)",
         "gravedad": "riesgo-vital",
         "fuente": "berliner"
+      },
+      {
+        "nombre": "Taponamiento cardiaco",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
+        "nombre": "Sepsis o acidosis metabólica (p. ej. cetoacidosis)",
+        "gravedad": "urgente",
+        "fuente": null
       },
       {
         "nombre": "Crisis asmática o exacerbación de EPOC",
@@ -888,7 +926,7 @@
       "sangrado embarazo"
     ],
     "ambito": ["gineco-obstetrico"],
-    "alcance": "Embarazada < 14 semanas con sangrado vaginal.",
+    "alcance": "Embarazada del primer trimestre (hasta 12 6/7 semanas) con sangrado vaginal.",
     "fuentes": {
       "acog193": {
         "cita": "ACOG Practice Bulletin No. 193: Tubal Ectopic Pregnancy. Obstet Gynecol 2018;131(3):e91-e103",
@@ -951,7 +989,7 @@
       },
       {
         "id": "utero-vacio",
-        "texto": "Útero vacío en ecografía transvaginal con β-hCG sobre la zona discriminatoria",
+        "texto": "Útero vacío en ecografía transvaginal con β-hCG alta (la zona discriminatoria no es confiable: no decidir con un solo valor)",
         "sugiere": "Embarazo ectópico o de ubicación desconocida",
         "fuente": "acog193"
       },
@@ -996,7 +1034,7 @@
       "contusión craneana"
     ],
     "ambito": ["adulto", "pediatrico"],
-    "alcance": "Adulto (regla canadiense de TC) y niño (PECARN, NICE).",
+    "alcance": "Adulto (regla canadiense de TC, desde los 16 años) y niño (PECARN, NICE). Entre 15 y 16 años la app muestra lo de adultos, pero la regla canadiense no aplica.",
     "fuentes": {
       "stiell": {
         "cita": "Stiell IG, et al. The Canadian CT Head Rule for patients with minor head injury. Lancet 2001;357:1391-1396",
@@ -1010,6 +1048,10 @@
         "cita": "NICE NG232. Head injury: assessment and early management",
         "año": 2023,
         "url": "https://www.nice.org.uk/guidance/ng232"
+      },
+      "cg176": {
+        "cita": "NICE CG176. Head injury: assessment and early management (versión 2014; reemplazada por NG232 en 2023: verificar vigencia de los umbrales pediátricos)",
+        "año": 2014
       }
     },
     "diferenciales": [
@@ -1095,6 +1137,34 @@
         "fuente": "ng232"
       },
       {
+        "id": "gcs-ped",
+        "texto": "GCS < 14 en la evaluación inicial (< 15 en menores de 1 año)",
+        "sugiere": "TC dentro de 1 hora",
+        "poblacion": "pediatrico",
+        "fuente": "cg176"
+      },
+      {
+        "id": "gcs-2h-ped",
+        "texto": "GCS < 15 a las 2 horas del trauma",
+        "sugiere": "TC dentro de 1 hora",
+        "poblacion": "pediatrico",
+        "fuente": "cg176"
+      },
+      {
+        "id": "fractura-ped",
+        "texto": "Sospecha de fractura abierta o deprimida, o fontanela tensa",
+        "sugiere": "TC dentro de 1 hora",
+        "poblacion": "pediatrico",
+        "fuente": "cg176"
+      },
+      {
+        "id": "fractura-base-ped",
+        "texto": "Signos de fractura de base de cráneo",
+        "sugiere": "TC dentro de 1 hora",
+        "poblacion": "pediatrico",
+        "fuente": "cg176"
+      },
+      {
         "id": "convulsion",
         "texto": "Convulsión postraumática",
         "sugiere": "TC dentro de 1 hora",
@@ -1111,20 +1181,20 @@
         "texto": "Sospecha de lesión no accidental",
         "sugiere": "TC dentro de 1 hora",
         "poblacion": "pediatrico",
-        "fuente": "ng232"
+        "fuente": "cg176"
       },
       {
         "id": "hematoma-lactante",
         "texto": "Menor de 1 año con hematoma, aumento de volumen o herida > 5 cm en la cabeza",
         "sugiere": "TC dentro de 1 hora",
         "poblacion": "pediatrico",
-        "fuente": "ng232"
+        "fuente": "cg176"
       }
     ],
     "examenes": [
       {
         "texto": "TC de cerebro sin contraste según la regla canadiense de TC",
-        "cuando": "GCS 13–15 con pérdida de conciencia, amnesia o desorientación",
+        "cuando": "≥ 16 años, GCS 13–15 con pérdida de conciencia, amnesia o desorientación; excluye anticoagulados y convulsión postraumática",
         "poblacion": "adulto",
         "fuente": "stiell"
       },
@@ -1222,7 +1292,7 @@
         "nombre": "Infección del SNC",
         "gravedad": "riesgo-vital",
         "claves": "Signos meníngeos.",
-        "fuente": "aapfs"
+        "fuente": null
       },
       {
         "nombre": "Lesión estructural aguda (ACV, hemorragia, tumor, TEC)",
@@ -1242,7 +1312,7 @@
       {
         "nombre": "Convulsión febril simple",
         "gravedad": "no-urgente",
-        "claves": "6 a 60 meses; generalizada, < 15 minutos, sin recurrencia en 24 horas.",
+        "claves": "6 a 60 meses, neurológicamente sano; generalizada, < 15 minutos, sin recurrencia en 24 horas y vuelve a su estado basal.",
         "poblacion": "pediatrico",
         "fuente": "aapfs"
       }
@@ -1264,6 +1334,7 @@
         "id": "meningeos",
         "texto": "Fiebre con signos meníngeos",
         "sugiere": "Infección del SNC",
+        "poblacion": "pediatrico",
         "fuente": "aapfs"
       },
       {
@@ -1312,6 +1383,11 @@
         "texto": "Punción lumbar si hay signos meníngeos",
         "poblacion": "pediatrico",
         "fuente": "aapfs"
+      },
+      {
+        "texto": "Punción lumbar como opción entre 6 y 12 meses sin vacunas Hib o neumocócica al día (o estado desconocido), o con antibiótico previo",
+        "poblacion": "pediatrico",
+        "fuente": "aapfs"
       }
     ],
     "calculadoras": [
@@ -1327,7 +1403,7 @@
       }
     ],
     "patologias": [],
-    "nota": "Tratamiento farmacológico de la crisis: aún no está en Fármacos por patología [TODO].",
+    "nota": "Exámenes de adultos: política ACEP 2004; la de 2014 no los reevaluó. Tratamiento farmacológico de la crisis: aún no está en Fármacos por patología [TODO].",
     "revisado": false
   }
 ]

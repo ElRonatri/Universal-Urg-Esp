@@ -1,10 +1,19 @@
 import { useState } from 'react'
-import { aplica, buscarMotivos, fuenteDe, motivo, porGravedad, textoRedFlags, type Pob } from '../motivos'
+import {
+  aplica,
+  buscarMotivos,
+  fuenteDe,
+  fueraDeRangoEdad,
+  motivo,
+  porGravedad,
+  textoRedFlags,
+  type Pob,
+} from '../motivos'
 import { ETIQUETA_AMBITO, ETIQUETA_GRAVEDAD, type Motivo } from '../motivos/esquema'
 import { calculadoraPorId } from '../calculadoras/catalogo'
 import { patologia } from '../patologias'
 import { usePaciente } from '../paciente/PacienteContext'
-import { edadEnAños } from '../paciente/modelo'
+import { edadEnAños, edadEnMeses } from '../paciente/modelo'
 import { BadgeNoRevisado, Fuentes } from '../ui/comunes'
 import { BotonCopiar } from '../ui/BotonCopiar'
 
@@ -43,7 +52,10 @@ function Detalle({ m }: { m: Motivo }) {
     (porEdad === 'pediatrico' && !m.ambito.includes('pediatrico')) ||
     (porEdad === 'adulto' && !m.ambito.includes('adulto') && !m.ambito.includes('gineco-obstetrico')) ||
     (m.ambito.length === 1 && m.ambito[0] === 'gineco-obstetrico' && paciente.sexo === 'M')
+  const meses = edadEnMeses(paciente.edad)
+  const fueraEdad = fueraDeRangoEdad(m, meses === null ? null : meses * 30.4375)
   const redFlags = m.redFlags.filter((r) => aplica(r, pob))
+  const ocultas = presentes.filter((id) => !redFlags.some((r) => r.id === id)).length
   const calcs = m.calculadoras.filter((c) => aplica(c, pob))
   const sinFuente = [...m.diferenciales, ...m.redFlags, ...m.examenes].filter((i) => !i.fuente).length
 
@@ -62,6 +74,17 @@ function Detalle({ m }: { m: Motivo }) {
         <p className="advertencia" role="alert">
           ⚠ Este contenido no corresponde a la población del paciente ingresado (
           {m.ambito.map((a) => ETIQUETA_AMBITO[a].toLowerCase()).join(', ')}).
+        </p>
+      )}
+      {fueraEdad === true && m.edadDias && (
+        <p className="tope" role="alert">
+          ⛔ {m.edadDias.aviso}
+        </p>
+      )}
+      {fueraEdad === null && m.edadDias && (
+        <p className="advertencia">
+          ⚠ Ingrese la edad del paciente: este contenido aplica solo de {m.edadDias.min} a {m.edadDias.max}{' '}
+          días.
         </p>
       )}
       {conPoblacion && (
@@ -101,6 +124,11 @@ function Detalle({ m }: { m: Motivo }) {
           </li>
         ))}
       </ul>
+      {ocultas > 0 && (
+        <p className="advertencia">
+          ⚠ {ocultas} signo(s) marcado(s) quedaron ocultos por el filtro de población y no se copian.
+        </p>
+      )}
       <BotonCopiar
         etiqueta="Copiar signos de alarma"
         texto={textoRedFlags(

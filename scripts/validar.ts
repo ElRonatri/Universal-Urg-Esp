@@ -204,6 +204,18 @@ export function validarMotivos(motivos: unknown[], idsCalc: string[], idsPatolog
       usadas.add(i.fuente)
       if (!m.fuentes[i.fuente]) errores.push(`Motivo ${m.id}: fuente "${i.fuente}" no está en fuentes`)
     }
+    if (m.edadDias) {
+      usadas.add(m.edadDias.fuente)
+      if (!m.fuentes[m.edadDias.fuente]) errores.push(`Motivo ${m.id}: fuente de edadDias no está en fuentes`)
+    }
+    const conPob = [...m.diferenciales, ...m.redFlags, ...m.examenes, ...m.calculadoras]
+    for (const i of conPob)
+      if (
+        i.poblacion === 'pediatrico' &&
+        !m.ambito.includes('pediatrico') &&
+        !m.calculadoras.includes(i as never)
+      )
+        errores.push(`Motivo ${m.id}: ítem pediátrico en un motivo sin ámbito pediátrico`)
     for (const k of Object.keys(m.fuentes))
       if (!usadas.has(k)) errores.push(`Motivo ${m.id}: fuente "${k}" no se usa`)
     const rf = new Set<string>()

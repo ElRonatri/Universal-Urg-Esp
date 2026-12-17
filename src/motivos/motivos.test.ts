@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aplica, buscarMotivos, motivo, motivos, porGravedad, textoRedFlags } from '.'
+import { aplica, buscarMotivos, fueraDeRangoEdad, motivo, motivos, porGravedad, textoRedFlags } from '.'
 
 describe('motivos de consulta', () => {
   it('carga los 9 motivos iniciales, todos sin revisar', () => {
@@ -47,6 +47,25 @@ describe('motivos de consulta', () => {
     expect(textoRedFlags(m, ['subito', 'papiledema'])).toBe(
       'Cefalea: signos de alarma presentes: Inicio súbito o en trueno; Papiledema.',
     )
-    expect(textoRedFlags(m, [])).toMatch(/sin signos de alarma marcados.*no exhaustiva/)
+    expect(textoRedFlags(m, [])).toMatch(/no se marcaron signos de alarma.*no equivale a ausencia/)
+  })
+
+  it('fiebre del lactante: rango de 8 a 60 días', () => {
+    const m = motivo('fiebre-lactante')!
+    expect(fueraDeRangoEdad(m, 7)).toBe(true)
+    expect(fueraDeRangoEdad(m, 8)).toBe(false)
+    expect(fueraDeRangoEdad(m, 60)).toBe(false)
+    expect(fueraDeRangoEdad(m, 61)).toBe(true)
+    expect(fueraDeRangoEdad(m, null)).toBeNull()
+    expect(fueraDeRangoEdad(motivo('cefalea')!, 3)).toBeNull()
+  })
+
+  it('TEC pediátrico conserva los signos de fractura y de GCS', () => {
+    const ids = motivo('tec')!
+      .redFlags.filter((r) => aplica(r, 'pediatrico'))
+      .map((r) => r.id)
+    expect(ids).toEqual(
+      expect.arrayContaining(['gcs-ped', 'gcs-2h-ped', 'fractura-ped', 'fractura-base-ped']),
+    )
   })
 })

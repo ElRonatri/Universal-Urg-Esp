@@ -4,7 +4,7 @@ import { esquemaFuente } from '../patologias/esquema'
 export const GRAVEDADES = ['riesgo-vital', 'urgente', 'no-urgente'] as const
 export type Gravedad = (typeof GRAVEDADES)[number]
 export const ETIQUETA_GRAVEDAD: Record<Gravedad, string> = {
-  'riesgo-vital': 'Riesgo vital: descartar primero',
+  'riesgo-vital': 'Riesgo vital o tiempo-dependiente: descartar primero',
   urgente: 'Urgente',
   'no-urgente': 'No urgente (diagnóstico tras descartar lo grave)',
 }
@@ -52,6 +52,15 @@ export const esquemaMotivo = z.object({
   sinonimos: z.array(z.string().min(1)),
   ambito: z.array(z.enum(AMBITOS)).min(1),
   alcance: z.string().min(1),
+  /** Rango de edad en días en que aplica la guía del motivo; fuera de él la UI muestra `aviso`. */
+  edadDias: z
+    .object({
+      min: z.number().int().min(0),
+      max: z.number().int().positive(),
+      fuente: z.string().min(1),
+      aviso: z.string().min(1),
+    })
+    .optional(),
   fuentes: z.record(z.string(), esquemaFuente),
   diferenciales: z.array(esquemaDiferencial).min(1),
   redFlags: z.array(esquemaRedFlag).min(1),

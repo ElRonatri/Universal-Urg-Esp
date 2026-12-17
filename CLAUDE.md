@@ -76,7 +76,7 @@ npm test && npm run validate
 ## Apoyo diagnóstico (Fase 5)
 
 - Datos: `src/data/motivos.json`, esquema en `src/motivos/esquema.ts`, utilidades en `src/motivos/index.ts` (`porGravedad`, `aplica`, `textoRedFlags`); vista `src/vistas/Diagnostico.tsx` (`#/dx/<id>`).
-- Cada diferencial, red flag y examen lleva `fuente` = clave de `motivo.fuentes`, o `null` (la UI muestra "TODO fuente"). `poblacion` opcional filtra por edad.
+- Cada diferencial, red flag y examen lleva `fuente` = clave de `motivo.fuentes`, o `null` (la UI muestra "TODO fuente"). `poblacion` opcional filtra por edad. `edadDias` (con fuente y aviso) limita el motivo a un rango de edad; fuera de él la UI avisa en rojo. El texto copiado nunca afirma ausencia de signos de alarma.
 - Para agregar un motivo: editar el JSON y `npm test && npm run validate` (revisa claves de fuente usadas y existentes, calculadoras y patologías enlazadas, y cuenta los ítems sin fuente).
 - Sin IA generativa; nunca enviar datos del paciente a servicios externos.
 

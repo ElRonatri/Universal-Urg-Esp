@@ -24,7 +24,7 @@ it('lista los motivos, filtra por sinónimo y abre el detalle con fuentes', asyn
   await user.type(screen.getByLabelText('Filtrar motivos de consulta'), 'desmayo')
   await user.click(screen.getByRole('link', { name: 'Síncope' }))
   expect(await screen.findByRole('heading', { level: 1, name: /Síncope/ })).toBeInTheDocument()
-  expect(screen.getByText('Riesgo vital: descartar primero')).toBeInTheDocument()
+  expect(screen.getByText('Riesgo vital o tiempo-dependiente: descartar primero')).toBeInTheDocument()
   expect(
     screen.getByText(/2018 ESC Guidelines for the diagnosis and management of syncope/),
   ).toBeInTheDocument()
@@ -55,4 +55,23 @@ it('TEC filtra por la edad del paciente y avisa si el motivo no corresponde', as
   window.location.hash = '#/dx/dolor-toracico'
   render(<App />)
   expect(await screen.findByRole('alert')).toHaveTextContent('no corresponde a la población del paciente')
+})
+
+it('fiebre del lactante avisa en rojo fuera de 8–60 días', async () => {
+  localStorage.setItem(
+    CLAVE_PACIENTE,
+    JSON.stringify({ ...PACIENTE_VACIO, edad: { valor: 5, unidad: 'meses' }, guardadoEn: Date.now() }),
+  )
+  window.location.hash = '#/dx/fiebre-lactante'
+  render(<App />)
+  expect(await screen.findByRole('alert')).toHaveTextContent('fuera del rango de la guía AAP 2021')
+})
+
+it('avisa si un signo marcado queda oculto al cambiar la población', async () => {
+  const user = userEvent.setup()
+  window.location.hash = '#/dx/tec'
+  render(<App />)
+  await user.click(await screen.findByLabelText(/Edad ≥ 65 años/))
+  await user.click(screen.getByRole('button', { name: 'Pediátrico' }))
+  expect(screen.getByText(/1 signo\(s\) marcado\(s\) quedaron ocultos/)).toBeInTheDocument()
 })

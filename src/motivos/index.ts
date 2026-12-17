@@ -47,5 +47,11 @@ export function textoRedFlags(m: Motivo, presentes: string[]): string {
   const marcadas = m.redFlags.filter((r) => presentes.includes(r.id)).map((r) => r.texto)
   return marcadas.length
     ? `${m.nombre}: signos de alarma presentes: ${marcadas.join('; ')}.`
-    : `${m.nombre}: sin signos de alarma marcados en la lista de apoyo (lista no exhaustiva).`
+    : `${m.nombre}: no se marcaron signos de alarma en la lista de apoyo (no equivale a ausencia: lista no exhaustiva).`
+}
+
+/** true si la edad (en días) está fuera del rango de la guía del motivo. Sin edad: null (desconocido). */
+export function fueraDeRangoEdad(m: Motivo, dias: number | null): boolean | null {
+  if (!m.edadDias || dias === null) return null
+  return dias < m.edadDias.min || dias > m.edadDias.max
 }
