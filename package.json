@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sync:revision": "tsx scripts/sync-revision-pedmed.ts"
   },
   "dependencies": {
     "dexie": "^4.4.7",
