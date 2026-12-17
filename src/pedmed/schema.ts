@@ -22,7 +22,9 @@ export const esquemaMedPed = z
     venue: z.enum(['hospital', 'neonatal']).optional(),
     source: z.union([fuentePedMed, z.array(fuentePedMed).min(1)]),
     ageFlags: z
-      .array(z.object({ maxMonths: z.number(), level: z.enum(['caution', 'contraindicated']), text: z.string() }))
+      .array(
+        z.object({ maxMonths: z.number(), level: z.enum(['caution', 'contraindicated']), text: z.string() }),
+      )
       .optional(),
     frequencyText: z.string().optional(),
     concentrationLabel: z.string().optional(),

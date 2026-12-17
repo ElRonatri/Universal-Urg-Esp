@@ -8,7 +8,12 @@ function Sonda() {
   api = usePaciente()
   return <span data-testid="peso">{String(api.paciente.pesoKg)}</span>
 }
-const montar = () => render(<PacienteProvider><Sonda /></PacienteProvider>)
+const montar = () =>
+  render(
+    <PacienteProvider>
+      <Sonda />
+    </PacienteProvider>,
+  )
 
 beforeEach(() => localStorage.clear())
 

@@ -11,11 +11,35 @@ const prueba: Calculadora = {
   fuentes: [{ cita: 'Test', año: 2020 }],
   revisado: false,
   campos: [
-    { id: 'a', tipo: 'opciones', etiqueta: 'A', opciones: [{ valor: 'x', etiqueta: 'X', puntos: 2 }, { valor: 'y', etiqueta: 'Y', puntos: 0 }] },
+    {
+      id: 'a',
+      tipo: 'opciones',
+      etiqueta: 'A',
+      opciones: [
+        { valor: 'x', etiqueta: 'X', puntos: 2 },
+        { valor: 'y', etiqueta: 'Y', puntos: 0 },
+      ],
+    },
     { id: 'b', tipo: 'booleano', etiqueta: 'B', puntos: 1 },
     { id: 'fc', tipo: 'numero', etiqueta: 'FC', unidad: 'lpm', min: 20, max: 300 },
-    { id: 'edad', tipo: 'numero', etiqueta: 'Edad', unidad: 'años', min: 0, max: 120, desdeContexto: 'edadAños' },
-    { id: 'peso', tipo: 'numero', etiqueta: 'Peso', unidad: 'kg', min: 0.3, max: 300, desdeContexto: 'pesoKg' },
+    {
+      id: 'edad',
+      tipo: 'numero',
+      etiqueta: 'Edad',
+      unidad: 'años',
+      min: 0,
+      max: 120,
+      desdeContexto: 'edadAños',
+    },
+    {
+      id: 'peso',
+      tipo: 'numero',
+      etiqueta: 'Peso',
+      unidad: 'kg',
+      min: 0.3,
+      max: 300,
+      desdeContexto: 'pesoKg',
+    },
   ],
   calcular: (v) => ({
     puntaje: sumaPuntos(prueba, v),
@@ -55,6 +79,11 @@ describe('evaluar', () => {
 })
 
 it('prellenar usa edad y peso del contexto', () => {
-  const v = prellenar(prueba, { ...PACIENTE_VACIO, edad: { valor: 30, unidad: 'años' }, pesoKg: 70, guardadoEn: 1 })
+  const v = prellenar(prueba, {
+    ...PACIENTE_VACIO,
+    edad: { valor: 30, unidad: 'años' },
+    pesoKg: 70,
+    guardadoEn: 1,
+  })
   expect(v).toEqual({ edad: 30, peso: 70 })
 })

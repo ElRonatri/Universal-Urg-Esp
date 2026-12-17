@@ -1,4 +1,11 @@
-import { pesoAPLS, edadEnMeses, edadEnAños, advertenciasPeso, antiguedadHoras, PACIENTE_VACIO } from './modelo'
+import {
+  pesoAPLS,
+  edadEnMeses,
+  edadEnAños,
+  advertenciasPeso,
+  antiguedadHoras,
+  PACIENTE_VACIO,
+} from './modelo'
 
 describe('pesoAPLS', () => {
   it.each([
