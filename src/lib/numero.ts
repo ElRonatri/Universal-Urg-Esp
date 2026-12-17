@@ -14,3 +14,8 @@ export function redondear(valor: number, decimales = 1): number {
 export function formatear(valor: number, maxDecimales = 2): string {
   return valor.toLocaleString('es-CL', { maximumFractionDigits: maxDecimales })
 }
+
+/** "100 – 150 mg" o "100 mg" si ambos extremos coinciden. */
+export function formatearRango(a: number, b: number, unidad: string): string {
+  return a === b ? `${formatear(a)} ${unidad}` : `${formatear(a)} – ${formatear(b)} ${unidad}`
+}
