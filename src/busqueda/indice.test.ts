@@ -18,3 +18,9 @@ it('varias palabras deben aparecer todas', () =>
   expect(buscar(i, 'glasgow lactante').map((x) => x.id)).toEqual(['glasgow-ped']))
 it('consulta vacía devuelve []', () => expect(buscar(i, '  ')).toEqual([]))
 it('normalizar quita tildes', () => expect(normalizar('Fármaco')).toBe('farmaco'))
+
+it('incluye plantillas', async () => {
+  const { EJEMPLOS } = await import('../plantillas/ejemplos')
+  const r = buscar(construirIndice(EJEMPLOS), 'otitis')
+  expect(r.some((x) => x.tipo === 'plantilla' && x.ruta === '#/alta/ej-oma')).toBe(true)
+})

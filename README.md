@@ -5,14 +5,21 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 > ⚠ **Herramienta de apoyo: no reemplaza el criterio clínico. Verifique siempre las dosis.**
 > Todo dato marcado **"No revisado"** está pendiente de validación por un médico.
 
-## Qué hace (Fase 1)
+## Fase 1: scores, dosis y contexto
 
 - **Contexto del paciente** (edad, peso, sexo, embarazo, alergias) en la barra superior. Peso estimado por edad (APLS) marcado como **ESTIMADO**. Se guarda solo en este navegador y se borra con **Nuevo**. No tiene campos para datos identificables.
 - **15 calculadoras** con su fuente y "Copiar para ficha": Glasgow (adulto y pediátrico), HEART, Wells TEP, PERC, CURB-65, qSOFA, NEWS2, Alvarado, PECARN TEC, Tal modificado, Westley, Holliday-Segar, Cockcroft-Gault y CKD-EPI 2021.
 - **Fármacos pediátricos** de [PedMed](https://github.com/ElRonatri/PedMed): dosis por peso y edad, mL de la suspensión cuando PedMed tiene la presentación, topes en rojo y seguridad por edad.
 - **Búsqueda global**, favoritos y recientes.
 
-Próximas fases: plantillas de alta, medicamentos por patología, interacciones y apoyo diagnóstico.
+## Fase 2: alta e indicaciones
+
+- **Plantillas** por categoría (adulto, pediatría, gineco) que se crean, editan, duplican y eliminan dentro de la app. Se guardan solo en este navegador.
+- Variables que se rellenan con el paciente: `{peso}`, `{edad}`, `{fecha}`, `{dosis:paracetamol}` (cualquier id de PedMed).
+- **Generar alta:** elegir una o más plantillas → texto editable → **Copiar alta** para pegar en la ficha.
+- 12 plantillas de **ejemplo** (revisar antes de usar) y **exportar/importar JSON** para respaldar o compartir con colegas.
+
+Próximas fases: medicamentos por patología, interacciones y apoyo diagnóstico.
 
 ## Usarla
 

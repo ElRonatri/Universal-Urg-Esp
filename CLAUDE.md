@@ -41,9 +41,22 @@ npm run sync:revision                    # ids nuevos quedan revisado:false
 npm test && npm run validate
 ```
 
-## Plantillas, fármacos por patología e interacciones
+## Plantillas de alta (Fase 2)
 
-Llegan en las Fases 2–4: su contenido irá en `src/data/` (JSON validado con Zod), siempre con `fuente`, `año` y `revisado`. Las interacciones se marcan `"revisado": false` y la UI muestra "Base de interacciones incompleta: la ausencia de alerta no significa ausencia de interacción".
+- Modelo: `src/plantillas/esquema.ts` (Zod). Se guardan en IndexedDB (`db.plantillas`); las de ejemplo están en `src/plantillas/ejemplos.ts` y se siembran una sola vez (`meta.semilla-v1`).
+- Cada texto va **una indicación por línea**. Variables: `{peso}`, `{edad}`, `{fecha}`, `{dosis:<id PedMed>}` (`src/plantillas/variables.ts`). Un dato faltante produce un marcador entre corchetes (`[falta peso]`), nunca NaN.
+- `componerAlta` arma el texto plano (sin PDF ni impresión): deduplica líneas, omite secciones vacías y usa la licencia mayor.
+- Ejemplos: `ejemplo: true`, `revisado: false`, fuente con año. Dosis de adultos o específicas por patología como `[TODO …]` hasta tener fuente (Fase 3). Plazos que decide el médico como `[completar]`.
+- Exportar/importar: formato `{ formato: 'urgencias-plantillas', version: 1, plantillas }`; se valida todo antes de escribir y un id existente entra como copia.
+- `npm run validate` revisa los ejemplos (esquema, fuentes y que cada `{dosis:x}` exista en PedMed).
+
+## Fármacos por patología e interacciones (Fases 3–4)
+
+Su contenido irá en `src/data/` (JSON validado con Zod), siempre con `fuente`, `año` y `revisado`. Las interacciones se marcan `"revisado": false` y la UI muestra "Base de interacciones incompleta: la ausencia de alerta no significa ausencia de interacción".
+
+## Dosis diarias en PedMed
+
+Los `weightDose` con `maxDailyMax` y sin `maxDailyPerKg` (28 fármacos, `esRangoDiario`) tienen su rango en mg/kg/**día**; la app los muestra como dosis diaria con aviso. Corregirlo en PedMed, no aquí.
 
 ## Comandos
 

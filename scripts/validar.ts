@@ -1,3 +1,5 @@
+import type { Plantilla } from '../src/plantillas/esquema'
+import { esquemaPlantilla } from '../src/plantillas/esquema'
 import type { Calculadora } from '../src/calculadoras/tipos'
 
 const AÑO_ACTUAL = new Date().getFullYear()
@@ -42,6 +44,24 @@ export function validarRevisionPedmed(ids: string[], revision: Record<string, un
       errores.push(`revision-pedmed.json ${id}: falta "revisado" booleano`)
     if (x?.año !== null && typeof x?.año !== 'number')
       errores.push(`revision-pedmed.json ${id}: "año" debe ser número o null`)
+  }
+  return errores
+}
+
+export function validarPlantillas(ps: Plantilla[], idsPedMed: string[]): string[] {
+  const errores: string[] = []
+  const conocidos = new Set(idsPedMed)
+  const vistos = new Set<string>()
+  for (const p of ps) {
+    if (vistos.has(p.id)) errores.push(`Plantilla duplicada: ${p.id}`)
+    vistos.add(p.id)
+    const r = esquemaPlantilla.safeParse(p)
+    if (!r.success) errores.push(`Plantilla ${p.id}: ${r.error.issues.map((i) => i.message).join('; ')}`)
+    if (!p.fuentes.length) errores.push(`Plantilla ${p.id}: sin fuentes`)
+    const textos = [p.indicaciones, p.medicamentos, p.signosAlarma, p.controles, p.derivacion].join('\n')
+    for (const [, id] of textos.matchAll(/\{dosis:([a-z0-9-]+)\}/gi))
+      if (!conocidos.has(id.toLowerCase()))
+        errores.push(`Plantilla ${p.id}: {dosis:${id}} no existe en PedMed`)
   }
   return errores
 }

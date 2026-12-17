@@ -2,6 +2,7 @@ import { CATALOGO } from '../calculadoras/catalogo'
 import { ETIQUETA_CATEGORIA } from '../calculadoras/tipos'
 import { medicamentos } from '../pedmed'
 import { normalizar } from '../lib/texto'
+import { ETIQUETA_CATEGORIA_PLANTILLA, type Plantilla } from '../plantillas/esquema'
 
 export type ItemBusqueda = {
   tipo: 'calculadora' | 'farmaco' | 'motivo' | 'plantilla'
@@ -13,7 +14,7 @@ export type ItemBusqueda = {
 }
 
 /** Índice global. Las fases siguientes agregan motivos de consulta y plantillas. */
-export function construirIndice(): ItemBusqueda[] {
+export function construirIndice(plantillas: Plantilla[] = []): ItemBusqueda[] {
   const calcs: ItemBusqueda[] = CATALOGO.map((c) => ({
     tipo: 'calculadora',
     id: c.id,
@@ -30,7 +31,15 @@ export function construirIndice(): ItemBusqueda[] {
     ruta: `#/farmacos/${encodeURIComponent(m.id)}`,
     texto: normalizar([m.name, m.id, m.category, m.indication ?? ''].join(' ')),
   }))
-  return [...calcs, ...farmacos]
+  const altas: ItemBusqueda[] = plantillas.map((p) => ({
+    tipo: 'plantilla',
+    id: p.id,
+    titulo: p.titulo,
+    subtitulo: `Plantilla de alta · ${ETIQUETA_CATEGORIA_PLANTILLA[p.categoria]}`,
+    ruta: `#/alta/${encodeURIComponent(p.id)}`,
+    texto: normalizar([p.titulo, p.diagnostico, p.cie10 ?? '', 'alta'].join(' ')),
+  }))
+  return [...calcs, ...farmacos, ...altas]
 }
 
 export function buscar(indice: ItemBusqueda[], q: string, max = 20): ItemBusqueda[] {

@@ -36,3 +36,13 @@ it('la revisión de PedMed calza con los ids', () => {
   void _p
   expect(validarRevisionPedmed(ids, falta).join('\n')).toContain('paracetamol')
 })
+
+it('valida plantillas de ejemplo y detecta {dosis:x} inexistente', async () => {
+  const { validarPlantillas } = await import('./validar')
+  const { EJEMPLOS } = await import('../src/plantillas/ejemplos')
+  const ids = medicamentos().map((m) => m.id)
+  expect(validarPlantillas(EJEMPLOS, ids)).toEqual([])
+  const mala = { ...EJEMPLOS[0], id: 'mala', medicamentos: '{dosis:inventado}' }
+  expect(validarPlantillas([mala], ids).join('\n')).toContain('inventado')
+  expect(validarPlantillas([EJEMPLOS[0], EJEMPLOS[0]], ids).join('\n')).toMatch(/duplicad/)
+})

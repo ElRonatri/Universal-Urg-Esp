@@ -3,11 +3,16 @@ import { CATALOGO } from '../src/calculadoras/catalogo'
 import { medicamentos } from '../src/pedmed'
 import { esquemaMedPed } from '../src/pedmed/schema'
 import revision from '../src/data/revision-pedmed.json'
-import { validarCatalogo, validarRevisionPedmed } from './validar'
+import { validarCatalogo, validarPlantillas, validarRevisionPedmed } from './validar'
+import { EJEMPLOS } from '../src/plantillas/ejemplos'
 
 const meds = medicamentos()
 const errores = [
   ...validarCatalogo(CATALOGO),
+  ...validarPlantillas(
+    EJEMPLOS,
+    meds.map((m) => m.id),
+  ),
   ...validarRevisionPedmed(
     meds.map((m) => m.id),
     revision,
@@ -28,4 +33,7 @@ const pedSinRevisar = Object.values(revision as Record<string, { revisado: boole
   (r) => !r.revisado,
 ).length
 console.log(`✓ ${CATALOGO.length} calculadoras y ${meds.length} fármacos PedMed validados.`)
-console.log(`⚠ Sin revisar: ${calcSinRevisar} calculadoras, ${pedSinRevisar} fármacos PedMed.`)
+console.log(`✓ ${EJEMPLOS.length} plantillas de ejemplo validadas.`)
+console.log(
+  `⚠ Sin revisar: ${calcSinRevisar} calculadoras, ${pedSinRevisar} fármacos PedMed, ${EJEMPLOS.filter((p) => !p.revisado).length} plantillas de ejemplo.`,
+)

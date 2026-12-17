@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { buscar, construirIndice } from '../busqueda/indice'
+import { usePlantillas } from '../plantillas/repositorio'
 
 export function BarraBusqueda() {
-  const indice = useMemo(() => construirIndice(), [])
+  const plantillas = usePlantillas()
+  const indice = useMemo(() => construirIndice(plantillas), [plantillas])
   const [q, setQ] = useState('')
   const resultados = buscar(indice, q)
   return (
