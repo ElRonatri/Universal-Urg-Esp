@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "sync:revision": "tsx scripts/sync-revision-pedmed.ts"
+    "sync:revision": "tsx scripts/sync-revision-pedmed.ts",
+    "validate": "tsx scripts/validate.ts && node vendor/pedmed/scripts/validate-medications.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
