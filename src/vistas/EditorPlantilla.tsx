@@ -131,6 +131,13 @@ function Formulario({ inicial }: { inicial: Plantilla }) {
           onChange={(e) => setFuentesTxt(e.target.value)}
         />
       </div>
+      <label className="campo-bool">
+        <input type="checkbox" checked={p.revisado} onChange={(e) => set('revisado', e.target.checked)} />
+        <span>
+          Revisada por mí
+          <small className="ayuda">Confirmo que revisé el contenido clínico de esta plantilla.</small>
+        </span>
+      </label>
       {error && (
         <p role="alert" className="error">
           {error}

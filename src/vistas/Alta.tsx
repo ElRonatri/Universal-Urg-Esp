@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { usePlantillas } from '../plantillas/repositorio'
-import { componerAlta } from '../plantillas/componer'
+import { componerAlta, farmacosRepetidos } from '../plantillas/componer'
 import { ETIQUETA_CATEGORIA_PLANTILLA, CATEGORIAS_PLANTILLA, type Plantilla } from '../plantillas/esquema'
 import { usePaciente } from '../paciente/PacienteContext'
 import { BotonCopiar } from '../ui/BotonCopiar'
@@ -73,6 +73,17 @@ export function Alta({ id }: { id?: string }) {
           )}
           {elegidas.some((p) => !p.revisado) && !elegidas.every((p) => p.ejemplo) && (
             <p className="advertencia">⚠ Incluye plantillas no revisadas.</p>
+          )}
+          {farmacosRepetidos(elegidas).length > 0 && (
+            <p className="advertencia">
+              ⚠ El mismo fármaco aparece en más de una plantilla: {farmacosRepetidos(elegidas).join(', ')}.
+              Deje una sola indicación.
+            </p>
+          )}
+          {/\[(contraindicado|precaución)/i.test(texto) && (
+            <p className="tope" role="alert">
+              ⛔ Hay fármacos contraindicados o con precaución para la edad: revise los [corchetes].
+            </p>
           )}
           {/\[(TODO|falta|completar|fármaco desconocido)/i.test(texto) && (
             <p className="advertencia">⚠ Hay campos entre [corchetes] por completar antes de entregar.</p>

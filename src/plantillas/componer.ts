@@ -52,3 +52,15 @@ export function componerAlta(ps: Plantilla[], p: Paciente, hoy: Date = new Date(
   ]
   return bloques.filter(Boolean).join('\n\n')
 }
+
+/** Ids de PedMed usados con {dosis:x} en más de una de las plantillas elegidas. */
+export function farmacosRepetidos(ps: Plantilla[]): string[] {
+  const cuenta = new Map<string, number>()
+  for (const p of ps) {
+    const ids = new Set(
+      [...p.medicamentos.matchAll(/\{dosis:([a-z0-9-]+)\}/gi)].map((m) => m[1].toLowerCase()),
+    )
+    for (const id of ids) cuenta.set(id, (cuenta.get(id) ?? 0) + 1)
+  }
+  return [...cuenta].filter(([, n]) => n > 1).map(([id]) => id)
+}

@@ -23,8 +23,24 @@ it('dosis sin peso', () =>
   expect(rellenar('{dosis:paracetamol}', pac())).toBe('[falta peso para paracetamol]'))
 it('rango diario', () =>
   expect(textoDosis('cefotaxima', pac({ pesoKg: 20, edad: { valor: 5, unidad: 'años' } }))).toContain(
-    'mg/día',
+    'mg al día',
   ))
 it('variable desconocida queda igual', () => expect(rellenar('{otra}', pac())).toBe('{otra}'))
 it('nunca NaN', () =>
   expect(rellenar('{dosis:ibuprofeno} {peso} {edad}', pac({ pesoKg: 15 }))).not.toMatch(/NaN|undefined/))
+
+describe('seguridad y frecuencia en el alta', () => {
+  const lactante = pac({ pesoKg: 5, edad: { valor: 2, unidad: 'meses' } })
+  it('contraindicado por edad → marcador, sin dosis', () => {
+    const t = textoDosis('ibuprofeno', lactante)
+    expect(t).toMatch(/^\[contraindicado: ibuprofeno/)
+    expect(t).not.toMatch(/mg por toma/)
+  })
+  it('precaución por edad → nota visible', () =>
+    expect(textoDosis('paracetamol', lactante)).toMatch(/\[precaución:/))
+  it('incluye marcador de frecuencia y máximo diario', () => {
+    const t = textoDosis('paracetamol', pac({ pesoKg: 16, edad: { valor: 4, unidad: 'años' } }))
+    expect(t).toContain('[completar frecuencia]')
+    expect(t).toContain('máximo 960 mg al día')
+  })
+})

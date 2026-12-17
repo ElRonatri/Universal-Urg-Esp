@@ -68,3 +68,35 @@ it('lista de plantillas muestra los ejemplos agrupados', async () => {
   expect(await screen.findByText('Bronquiolitis leve')).toBeInTheDocument()
   expect(screen.getByRole('heading', { name: 'Pediatría' })).toBeInTheDocument()
 })
+
+it('el editor permite marcar la plantilla como revisada', async () => {
+  const user = userEvent.setup()
+  window.location.hash = '#/plantillas/nueva'
+  render(<App />)
+  await user.type(await screen.findByLabelText('Título'), 'Revisada')
+  await user.type(screen.getByLabelText('Diagnóstico'), 'Dx')
+  await user.click(screen.getByRole('checkbox', { name: /Revisada por mí/ }))
+  await user.click(screen.getByRole('button', { name: 'Guardar' }))
+  await vi.waitFor(async () => {
+    const p = (await db.plantillas.toArray()).find((x) => x.titulo === 'Revisada')
+    expect(p?.revisado).toBe(true)
+  })
+})
+
+it('advierte fármaco repetido entre plantillas elegidas', async () => {
+  const user = userEvent.setup()
+  localStorage.setItem(
+    CLAVE_PACIENTE,
+    JSON.stringify({
+      ...PACIENTE_VACIO,
+      pesoKg: 16,
+      edad: { valor: 4, unidad: 'años' },
+      guardadoEn: Date.now(),
+    }),
+  )
+  window.location.hash = '#/alta'
+  render(<App />)
+  await user.click(await screen.findByRole('checkbox', { name: /Faringoamigdalitis/ }))
+  await user.click(screen.getByRole('checkbox', { name: /Fiebre sin foco/ }))
+  expect(screen.getByText(/aparece en más de una plantilla: .*ibuprofeno/)).toBeInTheDocument()
+})

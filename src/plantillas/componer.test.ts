@@ -52,3 +52,14 @@ it('signos de alarma con su encabezado', () => {
   expect(t).toContain('Consulte de inmediato en urgencias si')
   expect(t).toContain('- Dificultad para respirar')
 })
+
+it('detecta el mismo fármaco en varias plantillas', async () => {
+  const { farmacosRepetidos } = await import('./componer')
+  const a = plantilla({ id: 'a', medicamentos: 'Ibuprofeno {dosis:ibuprofeno} si dolor' })
+  const b = plantilla({
+    id: 'b',
+    medicamentos: 'Ibuprofeno {dosis:ibuprofeno} alternativa\nParacetamol {dosis:paracetamol}',
+  })
+  expect(farmacosRepetidos([a, b])).toEqual(['ibuprofeno'])
+  expect(farmacosRepetidos([a])).toEqual([])
+})
