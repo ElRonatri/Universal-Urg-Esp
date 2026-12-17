@@ -7,4 +7,4 @@ it('3 → 13,2 %', () => expect(ok(calc, { edad: true, aas: true, st: true }).in
 it('7 → 40,9 %, alto', () =>
   expect(
     ok(calc, { edad: true, fr: true, ec: true, aas: true, angina: true, st: true, marcadores: true }),
-  ).toMatchObject({ puntaje: 7, nivel: 'alto' }))
+  ).toMatchObject({ puntaje: 7, tramo: 'riesgo a 14 días ≈ 40,9 %' }))

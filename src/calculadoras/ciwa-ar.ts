@@ -32,18 +32,14 @@ const calc: Calculadora = {
   calcular(v) {
     const total = items.reduce((s, [id]) => s + Number(v[id]), 0)
     const [nivel, tramo] =
-      total < 10
-        ? (['bajo', 'abstinencia mínima o leve'] as const)
-        : total <= 15
-          ? (['intermedio', 'abstinencia moderada'] as const)
-          : (['alto', 'abstinencia grave'] as const)
+      total < 10 ? (['bajo', '< 10: abstinencia mínima o leve'] as const) : (['info', '≥ 10'] as const)
     return resultado(
       'CIWA-Ar',
       total,
       pts(total),
       nivel,
       tramo,
-      '< 10: habitualmente no requiere medicación adicional. El corte de abstinencia grave varía entre fuentes (> 15 o ≥ 20) [verificar].',
+      '< 10: habitualmente no requiere medicación adicional. Sobre 10, los cortes de abstinencia moderada y grave varían entre fuentes (> 15 o ≥ 20) y no se muestran [TODO fuente].',
       total < 10
         ? 'Reevaluar periódicamente.'
         : 'Tratamiento según el protocolo local; reevaluar con la escala.',

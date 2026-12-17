@@ -20,13 +20,18 @@ const calc: Calculadora = {
   ],
   revisado: false,
   campos: [
-    op('urea', 'Urea (BUN equivalente)', [
-      ['<6.5', '< 6,5 mmol/L (BUN < 18,2 mg/dL)', 0],
-      ['6.5-8', '6,5–7,9 mmol/L (BUN 18,2–22,3)', 2],
-      ['8-10', '8–9,9 mmol/L (BUN 22,4–27,9)', 3],
-      ['10-25', '10–24,9 mmol/L (BUN 28–69,9)', 4],
-      ['>=25', '≥ 25 mmol/L (BUN ≥ 70)', 6],
-    ]),
+    op(
+      'urea',
+      'Urea plasmática',
+      [
+        ['<6.5', '< 6,5 mmol/L · urea < 39 mg/dL · BUN < 18,2 mg/dL', 0],
+        ['6.5-8', '6,5–7,9 mmol/L · urea 39–47 · BUN 18,2–22,3', 2],
+        ['8-10', '8–9,9 mmol/L · urea 48–59 · BUN 22,4–27,9', 3],
+        ['10-25', '10–24,9 mmol/L · urea 60–149 · BUN 28–69,9', 4],
+        ['>=25', '≥ 25 mmol/L · urea ≥ 150 · BUN ≥ 70', 6],
+      ],
+      'Fíjese si su laboratorio informa urea o nitrógeno ureico (BUN): urea (mg/dL) ≈ BUN × 2,14',
+    ),
     num('hb', 'Hemoglobina', 'g/dL', 2, 25),
     { id: 'sexo', tipo: 'sexo', etiqueta: 'Sexo', desdeContexto: 'sexo' },
     op('pas', 'Presión sistólica', [
@@ -51,7 +56,7 @@ const calc: Calculadora = {
       'Glasgow-Blatchford',
       total,
       pts(total),
-      bajo ? 'bajo' : total >= 7 ? 'alto' : 'intermedio',
+      bajo ? 'bajo' : 'intermedio',
       bajo ? 'riesgo muy bajo' : 'requiere evaluación hospitalaria',
       'ESGE 2021: ≤ 1 identifica a pacientes de muy bajo riesgo de resangrado, intervención o muerte.',
       bajo

@@ -27,7 +27,12 @@ const calc: Calculadora = {
       'Caída ≥ 0,9 m o 5 escalones, carga axial en la cabeza, choque a alta velocidad (> 100 km/h), volcamiento o eyección, vehículo recreativo motorizado, colisión en bicicleta',
     ),
     bool('parestesias', 'Alto riesgo: parestesias en las extremidades'),
-    bool('alcance', 'Bajo riesgo: choque simple por alcance trasero'),
+    bool(
+      'alcance',
+      'Bajo riesgo: choque simple por alcance trasero',
+      1,
+      'Excluye: empujado al tráfico contrario, impacto por bus o camión grande, volcamiento o alta velocidad',
+    ),
     bool('sentado', 'Bajo riesgo: sentado en la urgencia'),
     bool('deambula', 'Bajo riesgo: ha deambulado en algún momento'),
     bool('tardio', 'Bajo riesgo: dolor cervical de inicio tardío'),

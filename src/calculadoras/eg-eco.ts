@@ -14,7 +14,7 @@ const calc: Calculadora = {
     },
   ],
   revisado: false,
-  nota: 'Si la diferencia con la FUR supera el umbral de ACOG para la edad gestacional de la ecografía, se usa la ecografía (ver interpretación).',
+  nota: 'Para decidir si corregir la FUR, compare esta EG con la de la FUR (calculadora EG por FUR) usando los umbrales de ACOG de la interpretación.',
   campos: [
     { id: 'fechaEco', tipo: 'fecha', etiqueta: 'Fecha de la ecografía' },
     num('sem', 'EG en la ecografía: semanas', 'semanas', 4, 42),

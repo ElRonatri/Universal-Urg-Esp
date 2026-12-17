@@ -15,6 +15,7 @@ const calc: Calculadora = {
     },
   ],
   revisado: false,
+  nota: 'Pugh 1973 usó el tiempo de protrombina en segundos; la versión con INR es una adaptación posterior [TODO fuente de la adaptación].',
   campos: [
     op('bili', 'Bilirrubina total', [
       ['<2', '< 2 mg/dL', 1],

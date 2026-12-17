@@ -24,7 +24,7 @@ const calc: Calculadora = {
     op('resp', 'PaO₂/FiO₂ (mmHg)', [
       ['>=400', '≥ 400', 0],
       ['<400', '< 400', 1],
-      ['<300', '< 300', 2],
+      ['<300', '< 300 (o < 200 sin soporte ventilatorio)', 2],
       ['<200', '< 200 con soporte ventilatorio', 3],
       ['<100', '< 100 con soporte ventilatorio', 4],
     ]),
@@ -70,8 +70,8 @@ const calc: Calculadora = {
       'SOFA',
       total,
       pts(total),
-      total >= 2 ? 'alto' : 'bajo',
-      total >= 2 ? '≥ 2 puntos' : '< 2 puntos',
+      'info',
+      'puntaje total (no es el cambio respecto al basal)',
       'Con infección sospechada, un aumento ≥ 2 puntos define sepsis (Sepsis-3) y se asocia a mayor mortalidad.',
       'Comparar con el SOFA basal del paciente.',
     )

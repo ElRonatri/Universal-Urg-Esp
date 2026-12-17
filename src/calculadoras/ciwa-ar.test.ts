@@ -6,9 +6,10 @@ const ceros = Object.fromEntries(calc.campos.map((c) => [c.id, 0]))
 it('0 → mínima', () => expect(ok(calc, ceros).nivel).toBe('bajo'))
 it('9 → leve; 10 → moderada', () => {
   expect(ok(calc, { ...ceros, temblor: 4, ansiedad: 5 }).nivel).toBe('bajo')
-  expect(ok(calc, { ...ceros, temblor: 5, ansiedad: 5 }).nivel).toBe('intermedio')
+  expect(ok(calc, { ...ceros, temblor: 5, ansiedad: 5 }).nivel).toBe('info')
 })
-it('16 → grave', () => expect(ok(calc, { ...ceros, temblor: 7, ansiedad: 7, sudor: 2 }).nivel).toBe('alto'))
+it('sobre 10 no presenta cortes sin fuente', () =>
+  expect(ok(calc, { ...ceros, temblor: 7, ansiedad: 7, sudor: 2 }).tramo).toBe('≥ 10'))
 it('máximo 67', () =>
   expect(
     ok(calc, Object.fromEntries(calc.campos.map((c) => [c.id, c.tipo === 'numero' ? c.max : 0]))).puntaje,

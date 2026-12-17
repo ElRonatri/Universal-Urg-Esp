@@ -19,6 +19,7 @@ const calc: Calculadora = {
     },
   ],
   revisado: false,
+  nota: 'La guía ESC 2024 de fibrilación auricular reemplaza este score por CHA₂DS₂-VA (sin el punto por sexo femenino); los umbrales sin el sexo son los que usa esta calculadora.',
   campos: [
     bool('ic', 'Insuficiencia cardiaca o disfunción ventricular izquierda'),
     bool('hta', 'Hipertensión arterial'),

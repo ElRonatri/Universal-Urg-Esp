@@ -25,7 +25,7 @@ const calc: Calculadora = {
     },
   ],
   revisado: false,
-  nota: 'Aplique la escala según las instrucciones oficiales del NIH. Los ítems no evaluables (UN) no suman.',
+  nota: 'Versión de 15 ítems (0–42) del NIH, derivada de la escala original de Brott 1989. Aplique la escala según las instrucciones oficiales del NIH. Los ítems no evaluables (UN) no suman.',
   campos: [
     op('1a', '1a Nivel de conciencia', [
       ['0', '0 Alerta', 0],

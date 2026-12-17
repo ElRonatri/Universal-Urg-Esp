@@ -24,3 +24,19 @@ it('máximo 23', () =>
       ic: true,
     }).puntaje,
   ).toBe(23))
+
+it('límites de Hb en hombre: 13 → 0, 12 → 1, 10 → 3, 9,9 → 6', () => {
+  expect(ok(calc, { ...base, hb: 13 }).puntaje).toBe(0)
+  expect(ok(calc, { ...base, hb: 12 }).puntaje).toBe(1)
+  expect(ok(calc, { ...base, hb: 10 }).puntaje).toBe(3)
+  expect(ok(calc, { ...base, hb: 9.9 }).puntaje).toBe(6)
+})
+it('límites de Hb en mujer: 12 → 0, 10 → 1, 9,9 → 6', () => {
+  expect(ok(calc, { ...base, sexo: 'F', hb: 12 }).puntaje).toBe(0)
+  expect(ok(calc, { ...base, sexo: 'F', hb: 10 }).puntaje).toBe(1)
+  expect(ok(calc, { ...base, sexo: 'F', hb: 9.9 }).puntaje).toBe(6)
+})
+it('puntos por banda de urea', () =>
+  expect(
+    ['<6.5', '6.5-8', '8-10', '10-25', '>=25'].map((u) => ok(calc, { ...base, urea: u }).puntaje),
+  ).toEqual([0, 2, 3, 4, 6]))

@@ -41,7 +41,7 @@ const calc: Calculadora = {
       'MELD',
       meldNa,
       `MELD ${meld} · MELD-Na ${meldNa}`,
-      meldNa >= 20 ? 'alto' : meldNa >= 10 ? 'intermedio' : 'bajo',
+      'info',
       'mortalidad a 3 meses aumenta con el puntaje',
       'Valores < 1 se llevan a 1; creatinina máxima 4 (o 4 si está en diálisis); sodio acotado a 125–137.',
       '',

@@ -33,13 +33,12 @@ const calc: Calculadora = {
   ],
   calcular(v) {
     const total = sumaPuntos(calc, v)
-    const nivel = total <= 2 ? 'bajo' : total <= 4 ? 'intermedio' : 'alto'
     return resultado(
       'TIMI',
       total,
       pts(total),
-      nivel,
-      `riesgo ${nivel === 'bajo' ? 'bajo' : nivel === 'intermedio' ? 'intermedio' : 'alto'}`,
+      'info',
+      `riesgo a 14 días ≈ ${RIESGO[total]}`,
       `Muerte, IAM o revascularización urgente a 14 días ≈ ${RIESGO[total]}`,
       'Integrar con ECG, troponinas y clínica.',
     )
