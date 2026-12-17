@@ -5,6 +5,7 @@ import { normalizar } from '../lib/texto'
 import { ETIQUETA_CATEGORIA_PLANTILLA, type Plantilla } from '../plantillas/esquema'
 import { patologias } from '../patologias'
 import { farmacosInteraccion } from '../interacciones/motor'
+import { motivos } from '../motivos'
 
 export type ItemBusqueda = {
   tipo: 'calculadora' | 'farmaco' | 'motivo' | 'plantilla' | 'patologia' | 'interaccion'
@@ -15,7 +16,7 @@ export type ItemBusqueda = {
   texto: string
 }
 
-/** Índice global. Las fases siguientes agregan motivos de consulta y plantillas. */
+/** Índice global. Calculadoras, motivos de consulta, patologías, interacciones, fármacos y plantillas. */
 export function construirIndice(plantillas: Plantilla[] = []): ItemBusqueda[] {
   const calcs: ItemBusqueda[] = CATALOGO.map((c) => ({
     tipo: 'calculadora',
@@ -49,6 +50,16 @@ export function construirIndice(plantillas: Plantilla[] = []): ItemBusqueda[] {
     ruta: `#/patologias/${p.id}`,
     texto: normalizar([p.nombre, ...p.tags, ...p.items.map((i) => i.farmaco), 'tratamiento'].join(' ')),
   }))
+  const dx: ItemBusqueda[] = motivos().map((m) => ({
+    tipo: 'motivo',
+    id: m.id,
+    titulo: m.nombre,
+    subtitulo: 'Apoyo diagnóstico · motivo de consulta',
+    ruta: `#/dx/${m.id}`,
+    texto: normalizar(
+      [m.nombre, ...m.sinonimos, ...m.diferenciales.map((d) => d.nombre), 'motivo'].join(' '),
+    ),
+  }))
   const inter: ItemBusqueda = {
     tipo: 'interaccion',
     id: 'interacciones',
@@ -65,7 +76,7 @@ export function construirIndice(plantillas: Plantilla[] = []): ItemBusqueda[] {
       ].join(' '),
     ),
   }
-  return [...calcs, ...pats, inter, ...farmacos, ...altas]
+  return [...calcs, ...dx, ...pats, inter, ...farmacos, ...altas]
 }
 
 export function buscar(indice: ItemBusqueda[], q: string, max = 20): ItemBusqueda[] {

@@ -21,6 +21,7 @@ App de apoyo clínico para Urgencias (adulto, pediatría y gineco-obstetricia). 
 - `src/data/revision-pedmed.json` — `año` y `revisado` de cada fármaco de PedMed, sin tocar PedMed.
 - `src/patologias/` — fármacos por patología (motor de dosis, alertas, texto del alta); vista `src/vistas/Patologias.tsx`.
 - `src/interacciones/` — catálogo, motor y medicación actual; vista `src/vistas/Interacciones.tsx`.
+- `src/motivos/` — apoyo diagnóstico por motivo de consulta; vista `src/vistas/Diagnostico.tsx`.
 - `src/paciente/` — contexto del paciente (persistido en `localStorage`, clave `urg:paciente:v1`; se borra con "Nuevo").
 - `src/calculadoras/` — una calculadora por archivo + su `.test.ts`; registro en `catalogo.ts`; formulario genérico `FormCalculadora.tsx`.
 - `src/busqueda/` — índice global. `src/db/` — Dexie (favoritos, recientes; nunca datos del paciente).
@@ -71,6 +72,13 @@ npm test && npm run validate
 - Motor `src/interacciones/motor.ts` (`buscarInteracciones`, `interaccionesDe`, `idPorNombre`). Medicación actual en `localStorage` `urg:medicacion:v1` (se borra con "Nuevo").
 - La UI muestra siempre "Base de interacciones incompleta: la ausencia de alerta no significa ausencia de interacción". En "Fármacos por patología" cada fármaco se cruza con la medicación actual y la línea del alta lleva `[revisar interacción (…): …]`.
 - Solo agregar interacciones con fuente citable; nunca inventarlas. `npm run validate` revisa referencias y cuenta las no revisadas.
+
+## Apoyo diagnóstico (Fase 5)
+
+- Datos: `src/data/motivos.json`, esquema en `src/motivos/esquema.ts`, utilidades en `src/motivos/index.ts` (`porGravedad`, `aplica`, `textoRedFlags`); vista `src/vistas/Diagnostico.tsx` (`#/dx/<id>`).
+- Cada diferencial, red flag y examen lleva `fuente` = clave de `motivo.fuentes`, o `null` (la UI muestra "TODO fuente"). `poblacion` opcional filtra por edad.
+- Para agregar un motivo: editar el JSON y `npm test && npm run validate` (revisa claves de fuente usadas y existentes, calculadoras y patologías enlazadas, y cuenta los ítems sin fuente).
+- Sin IA generativa; nunca enviar datos del paciente a servicios externos.
 
 ## Dosis diarias en PedMed
 

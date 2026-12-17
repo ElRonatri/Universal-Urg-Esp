@@ -44,9 +44,7 @@ export function Inicio() {
           <a href="#/farmacos">Fármacos pediátricos (PedMed)</a>
         </li>
         <li>
-          <a href="#/dx">
-            Apoyo diagnóstico <small>(Fase 5)</small>
-          </a>
+          <a href="#/dx">Apoyo diagnóstico por motivo de consulta</a>
         </li>
         <li>
           <a href="#/interacciones">Interacciones</a>

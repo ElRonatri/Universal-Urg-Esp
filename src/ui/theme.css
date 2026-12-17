@@ -583,3 +583,49 @@ a.btn-primario {
   background: #3d3214;
   color: #f2cc60;
 }
+
+/* Apoyo diagnóstico */
+.lista-check {
+  list-style: none;
+  padding: 0;
+}
+.lista-check li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+.lista-check label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  min-height: 44px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.lista-check input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.1rem;
+}
+.lista-check small {
+  color: var(--texto-2);
+}
+.grupo-gravedad {
+  border-left: 4px solid var(--borde);
+  padding-left: 0.75rem;
+  margin: 0.75rem 0;
+}
+.grupo-gravedad h3 {
+  margin: 0.25rem 0;
+  font-size: 1rem;
+}
+.grav-riesgo-vital {
+  border-left-color: var(--rojo);
+}
+.grav-urgente {
+  border-left-color: #f2cc60;
+}
+.ref {
+  color: var(--acento);
+  cursor: help;
+}

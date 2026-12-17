@@ -33,12 +33,18 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 - **Base curada e incompleta** (17 interacciones y 3 reglas de efecto aditivo: QT, serotoninérgico y depresión del SNC): la ausencia de alerta no significa ausencia de interacción.
 - Cada fármaco de "Fármacos por patología" se cruza con la medicación actual, y la alerta llega a la línea del alta.
 
-Próxima fase: apoyo diagnóstico.
+## Fase 5: apoyo diagnóstico
+
+- **9 motivos de consulta** (dolor torácico, dolor abdominal, cefalea, fiebre en el lactante, disnea, síncope, sangrado del primer trimestre, TEC, convulsión).
+- Por motivo: **signos de alarma** marcables y copiables a la ficha, **diferenciales ordenados por gravedad**, **exámenes sugeridos** y enlaces a los **scores** y a los fármacos por patología. Cada ítem cita su fuente; los que no tienen fuente aparecen como "TODO fuente".
+- Filtra por la edad del paciente (adulto/pediátrico) y avisa si el motivo no corresponde. Sin IA generativa.
+
+Próxima fase: calculadoras restantes, pulido y despliegue.
 
 ## Usarla
 
 - En línea: `https://elronatri.github.io/Universal-Urg-Esp/` (después del merge a `main`).
-- **Instalar en el celular:** abrir la URL en Chrome (Android) → menú → *Instalar app*; en Safari (iPhone) → Compartir → *Agregar a pantalla de inicio*. Tras la primera carga funciona sin red.
+- **Instalar en el celular:** abrir la URL en Chrome (Android) → menú → _Instalar app_; en Safari (iPhone) → Compartir → _Agregar a pantalla de inicio_. Tras la primera carga funciona sin red.
 
 ## Desarrollo
 
@@ -49,14 +55,14 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
-| Comando | Qué hace |
-|---|---|
-| `npm test` | Tests (Vitest) |
-| `npm run validate` | Revisa la consistencia de los datos clínicos y lista lo no revisado |
-| `npm run lint` / `npm run typecheck` | Calidad del código |
-| `npm run build` | Compila la PWA en `dist/` |
-| `npm run e2e` | Tras `build`: comprueba que funciona sin red (requiere Playwright) |
-| `npm run sync:revision` | Agrega a la capa de revisión los fármacos nuevos de PedMed |
+| Comando                              | Qué hace                                                            |
+| ------------------------------------ | ------------------------------------------------------------------- |
+| `npm test`                           | Tests (Vitest)                                                      |
+| `npm run validate`                   | Revisa la consistencia de los datos clínicos y lista lo no revisado |
+| `npm run lint` / `npm run typecheck` | Calidad del código                                                  |
+| `npm run build`                      | Compila la PWA en `dist/`                                           |
+| `npm run e2e`                        | Tras `build`: comprueba que funciona sin red (requiere Playwright)  |
+| `npm run sync:revision`              | Agrega a la capa de revisión los fármacos nuevos de PedMed          |
 
 Convenciones y reglas de seguridad clínica: ver [`CLAUDE.md`](CLAUDE.md). Diseño: [`docs/superpowers/specs`](docs/superpowers/specs).
 

@@ -4,7 +4,9 @@ import {
   validarCatalogo,
   validarPatologias,
   validarRevisionPedmed,
+  validarMotivos,
 } from './validar'
+import motivos from '../src/data/motivos.json'
 import patologias from '../src/data/patologias.json'
 import farmacosInter from '../src/data/farmacos-interaccion.json'
 import interacciones from '../src/data/interacciones.json'
@@ -90,5 +92,23 @@ describe('validarInteracciones', () => {
     const mal = structuredClone(interacciones) as any[]
     mal[0].participantes[0] = ['@no-existe']
     expect(validarInteracciones(farmacosInter, mal, aditivos).join('\n')).toMatch(/@no-existe no existe/)
+  })
+})
+
+describe('validarMotivos', () => {
+  const calcs = CATALOGO.map((c) => c.id)
+  const pats = patologias.map((p) => p.id)
+  it('los datos reales no tienen errores', () => {
+    expect(validarMotivos(motivos, calcs, pats)).toEqual([])
+  })
+  it('detecta fuentes, calculadoras y patologías inexistentes', () => {
+    const mal = structuredClone(motivos) as any[]
+    mal[0].diferenciales[0].fuente = 'no-existe'
+    mal[0].calculadoras.push({ id: 'calc-x' })
+    mal[0].patologias.push('pat-x')
+    const e = validarMotivos(mal, calcs, pats).join('\n')
+    expect(e).toMatch(/fuente "no-existe" no está/)
+    expect(e).toMatch(/calculadora calc-x no existe/)
+    expect(e).toMatch(/patología pat-x no existe/)
   })
 })

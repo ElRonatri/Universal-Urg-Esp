@@ -10,7 +10,10 @@ import {
   validarPatologias,
   validarPlantillas,
   validarRevisionPedmed,
+  validarMotivos,
+  contarSinFuenteMotivos,
 } from './validar'
+import motivos from '../src/data/motivos.json'
 import patologias from '../src/data/patologias.json'
 import farmacosInter from '../src/data/farmacos-interaccion.json'
 import interacciones from '../src/data/interacciones.json'
@@ -26,6 +29,11 @@ const errores = [
     meds.map((m) => m.id),
   ),
   ...validarInteracciones(farmacosInter, interacciones, aditivos),
+  ...validarMotivos(
+    motivos,
+    CATALOGO.map((c) => c.id),
+    patologias.map((p) => p.id),
+  ),
   ...validarPatologias(patologias, presentaciones, meds as any),
   ...validarRevisionPedmed(
     meds.map((m) => m.id),
@@ -63,4 +71,7 @@ console.log(
 )
 console.log(
   `⚠ Marcadores [TODO] en patologías: ${contarTodo(patologias)}; en interacciones: ${contarTodo(farmacosInter) + contarTodo(interacciones)}.`,
+)
+console.log(
+  `✓ ${motivos.length} motivos de consulta validados. ⚠ Sin revisar: ${motivos.filter((m) => !m.revisado).length}; ítems sin fuente [TODO]: ${contarSinFuenteMotivos(motivos)}; marcadores [TODO] en el texto: ${contarTodo(motivos)}.`,
 )

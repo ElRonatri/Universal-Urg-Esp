@@ -3,6 +3,7 @@ import { esquemaPlantilla } from '../src/plantillas/esquema'
 import type { Calculadora } from '../src/calculadoras/tipos'
 import { z } from 'zod'
 import { esquemaPatologia, esquemaPresentacion } from '../src/patologias/esquema'
+import { esquemaMotivo } from '../src/motivos/esquema'
 import {
   esquemaEfectoAditivo,
   esquemaFarmacoInteraccion,
@@ -185,4 +186,44 @@ export function validarInteracciones(
     for (const e of x.efectos)
       if (!efectos.has(e.efecto)) errores.push(`${x.id}: efecto ${e.efecto} sin regla aditiva`)
   return errores
+}
+
+/** Motivos de consulta: esquema, ids únicos, claves de fuente existentes, calculadoras y patologías existentes. */
+export function validarMotivos(motivos: unknown[], idsCalc: string[], idsPatologias: string[]): string[] {
+  const r = z.array(esquemaMotivo).safeParse(motivos)
+  if (!r.success)
+    return [`motivos.json: ${r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`]
+  const errores: string[] = []
+  const ids = new Set<string>()
+  for (const m of r.data) {
+    if (ids.has(m.id)) errores.push(`Motivo duplicado: ${m.id}`)
+    ids.add(m.id)
+    const usadas = new Set<string>()
+    for (const i of [...m.diferenciales, ...m.redFlags, ...m.examenes]) {
+      if (i.fuente === null) continue
+      usadas.add(i.fuente)
+      if (!m.fuentes[i.fuente]) errores.push(`Motivo ${m.id}: fuente "${i.fuente}" no está en fuentes`)
+    }
+    for (const k of Object.keys(m.fuentes))
+      if (!usadas.has(k)) errores.push(`Motivo ${m.id}: fuente "${k}" no se usa`)
+    const rf = new Set<string>()
+    for (const x of m.redFlags) {
+      if (rf.has(x.id)) errores.push(`Motivo ${m.id}: red flag duplicada ${x.id}`)
+      rf.add(x.id)
+    }
+    for (const c of m.calculadoras)
+      if (!idsCalc.includes(c.id)) errores.push(`Motivo ${m.id}: calculadora ${c.id} no existe`)
+    for (const p of m.patologias)
+      if (!idsPatologias.includes(p)) errores.push(`Motivo ${m.id}: patología ${p} no existe`)
+  }
+  return errores
+}
+
+/** Ítems de motivos sin fuente (fuente: null), que la UI marca como [TODO]. */
+export function contarSinFuenteMotivos(motivos: unknown[]): number {
+  return z
+    .array(esquemaMotivo)
+    .parse(motivos)
+    .flatMap((m) => [...m.diferenciales, ...m.redFlags, ...m.examenes])
+    .filter((i) => i.fuente === null).length
 }

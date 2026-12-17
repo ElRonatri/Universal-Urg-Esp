@@ -4,7 +4,7 @@ import { useRuta } from './ui/ruta'
 import { Inicio } from './vistas/Inicio'
 import { Calculadoras } from './vistas/Calculadoras'
 import { Calculadora } from './vistas/Calculadora'
-import { Placeholder } from './vistas/Placeholder'
+import { Diagnostico } from './vistas/Diagnostico'
 import { Interacciones } from './vistas/Interacciones'
 import { Farmacos } from './vistas/Farmacos'
 import { Alta } from './vistas/Alta'
@@ -28,7 +28,7 @@ function Rutas() {
       vista = <Patologias id={id} />
       break
     case 'dx':
-      vista = <Placeholder titulo="Apoyo diagnóstico" fase={5} />
+      vista = <Diagnostico id={id} />
       break
     case 'interacciones':
       vista = <Interacciones />
