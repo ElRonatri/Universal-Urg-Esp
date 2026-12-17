@@ -14,6 +14,16 @@ export type Campo =
       max: number
       ayuda?: string
       desdeContexto?: OrigenContexto
+      /** Si es opcional, puede quedar vacío (null) y `calcular` debe manejarlo. */
+      opcional?: boolean
+    }
+  | {
+      id: string
+      tipo: 'fecha'
+      etiqueta: string
+      ayuda?: string
+      /** Prellenar con la fecha de hoy (editable). */
+      hoy?: boolean
     }
   | { id: string; tipo: 'sexo'; etiqueta: string; desdeContexto?: 'sexo'; ayuda?: string }
 
@@ -42,6 +52,8 @@ export type Calculadora = {
   campos: Campo[]
   fuentes: Fuente[]
   revisado: boolean
+  /** Conversión puramente aritmética, sin dato clínico: se permite una fuente sin año. */
+  aritmetica?: true
   /** Nota visible antes de usarla (criterios de aplicación). */
   nota?: string
   calcular(v: Valores): CalcResultado

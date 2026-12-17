@@ -11,9 +11,10 @@ export function evaluar(calc: Calculadora, v: Valores): Evaluacion {
     const x = v[c.id]
     if (c.tipo === 'booleano') continue
     if (vacio(x)) {
-      faltan.push(c.id)
+      if (!(c.tipo === 'numero' && c.opcional)) faltan.push(c.id)
       continue
     }
+    if (c.tipo === 'fecha' && (typeof x !== 'string' || !fechaValida(x))) errores[c.id] = 'Fecha inválida'
     if (c.tipo === 'numero') {
       if (typeof x !== 'number' || Number.isNaN(x)) errores[c.id] = 'Número inválido'
       else if (x < c.min || x > c.max)
@@ -38,6 +39,20 @@ export function sumaPuntos(calc: Calculadora, v: Valores): number {
   return total
 }
 
+/** 'AAAA-MM-DD' de una fecha real. */
+export function fechaValida(s: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s)
+  if (!m) return false
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))
+  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]
+}
+
+/** Fecha local de hoy como 'AAAA-MM-DD'. */
+export function hoyISO(ahora = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${ahora.getFullYear()}-${p(ahora.getMonth() + 1)}-${p(ahora.getDate())}`
+}
+
 export function prellenar(calc: Calculadora, p: Paciente): Valores {
   const v: Valores = {}
   for (const c of calc.campos) {
@@ -51,6 +66,7 @@ export function prellenar(calc: Calculadora, p: Paciente): Valores {
       if (x !== null) v[c.id] = Math.round(x * 100) / 100
     }
     if (c.tipo === 'sexo' && p.sexo) v[c.id] = p.sexo
+    if (c.tipo === 'fecha' && c.hoy) v[c.id] = hoyISO()
   }
   return v
 }

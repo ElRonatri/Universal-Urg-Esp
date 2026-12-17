@@ -39,7 +39,11 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 - Por motivo: **signos de alarma** marcables y copiables a la ficha, **diferenciales ordenados por gravedad**, **exámenes sugeridos** y enlaces a los **scores** y a los fármacos por patología. Cada ítem cita su fuente; los que no tienen fuente aparecen como "TODO fuente".
 - Filtra por la edad del paciente (adulto/pediátrico) y avisa si el motivo no corresponde. Sin IA generativa.
 
-Próxima fase: calculadoras restantes, pulido y despliegue.
+## Fase 6: calculadoras restantes
+
+- **48 calculadoras** en total. Nuevas: Wells TVP, Geneva revisado, TIMI, CHA₂DS₂-VASc, HAS-BLED, ABCD², NIHSS, regla canadiense de TC y de columna cervical, NEXUS, Ottawa tobillo/pie y rodilla, Glasgow-Blatchford, BISAP, Child-Pugh, MELD/MELD-Na, SOFA, CIWA-Ar, Gorelick, PAS, edad gestacional por FUR y por ecografía, Bishop, índice de shock obstétrico, anion gap, osmolaridad, sodio corregido, déficit de agua libre, calcio corregido, superficie corporal, Parkland, regla de los 9 y goteo.
+- Búsqueda por texto en la lista de calculadoras y campos de fecha para las calculadoras obstétricas.
+- Pendientes sin fuente verificada: Rochester, Step-by-Step, Lund-Browder, conversión de opioides y Ranson.
 
 ## Usarla
 

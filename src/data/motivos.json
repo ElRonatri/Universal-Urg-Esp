@@ -113,7 +113,15 @@
         "para": "Riesgo de eventos coronarios"
       },
       {
+        "id": "timi",
+        "para": "Riesgo en SCA sin elevación del ST"
+      },
+      {
         "id": "wells-tep",
+        "para": "Probabilidad de TEP"
+      },
+      {
+        "id": "geneva",
         "para": "Probabilidad de TEP"
       },
       {
@@ -272,6 +280,18 @@
       {
         "id": "qsofa",
         "para": "Sospecha de sepsis"
+      },
+      {
+        "id": "bisap",
+        "para": "Gravedad de la pancreatitis"
+      },
+      {
+        "id": "glasgow-blatchford",
+        "para": "Hemorragia digestiva alta"
+      },
+      {
+        "id": "anion-gap",
+        "para": "Acidosis metabólica"
       }
     ],
     "patologias": ["colico-renal", "gastroenteritis-aguda"],
@@ -613,7 +633,7 @@
     ],
     "calculadoras": [],
     "patologias": ["infeccion-urinaria"],
-    "nota": "Rochester y Step-by-Step aún no están implementados [TODO Fase 6].",
+    "nota": "Rochester y Step-by-Step no se implementaron: no se pudieron verificar todos sus criterios con la fuente original [TODO]. La referencia es la guía AAP 2021.",
     "revisado": false
   },
   {
@@ -758,6 +778,10 @@
       {
         "id": "news2",
         "para": "Gravedad"
+      },
+      {
+        "id": "sofa",
+        "para": "Disfunción orgánica"
       },
       {
         "id": "wells-tep",
@@ -911,7 +935,12 @@
         "fuente": "esc"
       }
     ],
-    "calculadoras": [],
+    "calculadoras": [
+      {
+        "id": "cha2ds2-vasc",
+        "para": "Si se diagnostica fibrilación auricular"
+      }
+    ],
     "patologias": [],
     "revisado": false
   },
@@ -1018,9 +1047,21 @@
         "fuente": "acog200"
       }
     ],
-    "calculadoras": [],
+    "calculadoras": [
+      {
+        "id": "indice-shock",
+        "para": "Gravedad de la hemorragia"
+      },
+      {
+        "id": "eg-fur",
+        "para": "Edad gestacional"
+      },
+      {
+        "id": "eg-eco",
+        "para": "Edad gestacional por ecografía"
+      }
+    ],
     "patologias": [],
-    "nota": "Índice de shock obstétrico y edad gestacional por FUR: calculadoras pendientes [TODO Fase 6].",
     "revisado": false
   },
   {
@@ -1216,6 +1257,20 @@
         "para": "Nivel de conciencia"
       },
       {
+        "id": "canadian-ct-head",
+        "poblacion": "adulto",
+        "para": "Indicación de TC"
+      },
+      {
+        "id": "canadian-c-spine",
+        "poblacion": "adulto",
+        "para": "Imagen de columna cervical"
+      },
+      {
+        "id": "nexus",
+        "para": "Imagen de columna cervical"
+      },
+      {
         "id": "glasgow-ped",
         "poblacion": "pediatrico",
         "para": "Nivel de conciencia"
@@ -1227,7 +1282,6 @@
       }
     ],
     "patologias": [],
-    "nota": "Regla canadiense de TC y de columna cervical como calculadoras: pendientes [TODO Fase 6].",
     "revisado": false
   },
   {
@@ -1400,6 +1454,10 @@
         "id": "glasgow-ped",
         "poblacion": "pediatrico",
         "para": "Nivel de conciencia"
+      },
+      {
+        "id": "na-corregido",
+        "para": "Sodio en hiperglicemia"
       }
     ],
     "patologias": [],

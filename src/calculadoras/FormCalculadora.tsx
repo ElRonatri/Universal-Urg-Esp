@@ -47,6 +47,7 @@ function CampoUI({
       <div className="campo">
         <label htmlFor={`f-${c.id}`}>
           {c.etiqueta} <span className="unidad">({c.unidad})</span>
+          {c.opcional && <span className="unidad"> · opcional</span>}
         </label>
         <input
           id={`f-${c.id}`}
@@ -54,6 +55,21 @@ function CampoUI({
           value={texto}
           aria-invalid={!!error}
           onChange={(e) => setTexto(e.target.value)}
+        />
+        {ayuda}
+        {error && <small className="error">{error}</small>}
+      </div>
+    )
+  if (c.tipo === 'fecha')
+    return (
+      <div className="campo">
+        <label htmlFor={`f-${c.id}`}>{c.etiqueta}</label>
+        <input
+          id={`f-${c.id}`}
+          type="date"
+          value={typeof valor === 'string' ? valor : ''}
+          aria-invalid={!!error}
+          onChange={(e) => set(e.target.value || null)}
         />
         {ayuda}
         {error && <small className="error">{error}</small>}

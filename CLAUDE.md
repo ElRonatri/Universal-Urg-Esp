@@ -29,7 +29,8 @@ App de apoyo clínico para Urgencias (adulto, pediatría y gineco-obstetricia). 
 
 ## Cómo agregar una calculadora
 
-1. Crear `src/calculadoras/<id>.ts` que exporte por defecto un `Calculadora` (ver `tipos.ts`): `campos` declarativos (`opciones`, `booleano`, `numero` con `min`/`max`/`unidad` y `desdeContexto` opcional, `sexo`), `fuentes` con cita y año, `revisado: false` y `calcular(valores)` puro que devuelva `{ puntaje, valorTexto, nivel, tramo, interpretacion, conducta, textoFicha }`.
+1. Crear `src/calculadoras/<id>.ts` que exporte por defecto un `Calculadora` (ver `tipos.ts`): `campos` declarativos (`opciones`, `booleano`, `numero` con `min`/`max`/`unidad`, `desdeContexto` y `opcional`, `sexo`, `fecha` 'AAAA-MM-DD' con `hoy` para prellenar; helpers en `_util.ts`: `num`, `op`, `bool`, `diaUTC`, `fechaChile`), `fuentes` con cita y año, `revisado: false` y `calcular(valores)` puro que devuelva `{ puntaje, valorTexto, nivel, tramo, interpretacion, conducta, textoFicha }`.
+   Si un corte o criterio no se pudo verificar con la fuente, no inventarlo: mostrar el puntaje sin tramos (`nivel: 'info'`) o dejar la calculadora fuera y avisar. `aritmetica: true` solo para conversiones sin dato clínico (permite fuente sin año).
 2. Escribir primero `src/calculadoras/<id>.test.ts` con **casos publicados** (o casos construidos desde los criterios, documentados como tales) y límites de cada tramo. Usar `ok()` de `_test-utils.ts`.
 3. Registrar en `catalogo.ts` y actualizar `catalogo.test.ts`.
 4. `npm test && npm run validate`.

@@ -24,7 +24,7 @@ export function validarCatalogo(calcs: Calculadora[]): string[] {
       if (f.año !== null && (f.año < 1900 || f.año > AÑO_ACTUAL))
         errores.push(`${c.id}: año inválido ${f.año}`)
     }
-    if (!c.fuentes.some((f) => f.año !== null)) errores.push(`${c.id}: ninguna fuente tiene año`)
+    if (!c.aritmetica && !c.fuentes.some((f) => f.año !== null)) errores.push(`${c.id}: ninguna fuente tiene año`)
     const campos = new Set<string>()
     for (const k of c.campos) {
       if (campos.has(k.id)) errores.push(`${c.id}: campo duplicado ${k.id}`)
