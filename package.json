@@ -14,7 +14,7 @@
     "validate": "tsx scripts/validate.ts && node vendor/pedmed/scripts/validate-medications.mjs",
     "e2e": "node scripts/e2e-offline.mjs",
     "escritorio": "vite build --mode escritorio && electron .",
-    "build:win": "vite build --mode escritorio && electron-builder --win --x64"
+    "build:win": "vite build --mode escritorio && electron-builder --win --x64 --publish never"
   },
   "dependencies": {
     "dexie": "^4.4.7",
