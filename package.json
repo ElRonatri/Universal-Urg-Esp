@@ -12,7 +12,9 @@
     "test": "vitest run",
     "sync:revision": "tsx scripts/sync-revision-pedmed.ts",
     "validate": "tsx scripts/validate.ts && node vendor/pedmed/scripts/validate-medications.mjs",
-    "e2e": "node scripts/e2e-offline.mjs"
+    "e2e": "node scripts/e2e-offline.mjs",
+    "escritorio": "vite build --mode escritorio && electron .",
+    "build:win": "vite build --mode escritorio && electron-builder --win --x64"
   },
   "dependencies": {
     "dexie": "^4.4.7",
@@ -30,6 +32,8 @@
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "fake-indexeddb": "^6.2.9",
@@ -42,5 +46,39 @@
     "vite": "^8.4.4",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
+  },
+  "main": "electron/main.cjs",
+  "description": "Apoyo clínico offline para el Servicio de Urgencias del Hospital de Molina",
+  "author": "Urgencias Molina",
+  "build": {
+    "appId": "cl.urgencias.molina",
+    "productName": "Urgencias Molina",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "dist-escritorio/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icono.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Urgencias-Molina-${version}-instalador.${ext}",
+      "language": "3082"
+    },
+    "portable": {
+      "artifactName": "Urgencias-Molina-${version}-portable.${ext}"
+    }
   }
 }

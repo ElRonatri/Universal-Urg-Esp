@@ -56,6 +56,15 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 - **92 calculadoras** en total. Urgencia: criterios de Light, IMC, equivalencia de corticoides, Bacterial Meningitis Score, gravedad de colangitis (Tokio 2018), factor R, CKiD U25, CAGE, PAINAD y RCRI. Policlínico y hospitalización: MDRD, FIB-4, APRI, Padua, Glasgow Prognostic Score y BODE.
 - No incluidas por no poder verificar sus coeficientes en la fuente original: SCAP, ASCVD (Pooled Cohort Equations), Framingham 2008, Gupta MICA y ACEF II. Tampoco ISS (requiere AIS, con derechos de autor), Braden y MIDAS (licencia por revisar) ni biopsia de ganglio centinela en melanoma.
 
+## App de Windows (.exe)
+
+- Hecha con Electron: el .exe incluye su propio motor (Chromium) y todas sus librerías. **No necesita Python, Node ni instalar DLL** en el otro computador. Windows 10 u 11 de 64 bits.
+- Dos formatos: **instalador** (`Urgencias-Molina-<versión>-instalador.exe`, crea acceso directo) y **portable** (`…-portable.exe`, se ejecuta sin instalar, p. ej. desde un pendrive).
+- Se descargan desde GitHub: pestaña **Actions → "App de Windows" → la última ejecución → Artifacts**.
+- Sin red: la app bloquea toda conexión externa; los datos (favoritos, contexto) quedan solo en ese computador.
+- Como no está firmado digitalmente, Windows SmartScreen puede mostrar "Windows protegió su PC": **Más información → Ejecutar de todas formas**.
+- Compilar localmente en Windows: `npm ci && npm run build:win` (queda en `release/`). Probar sin empaquetar: `npm run escritorio`.
+
 ## Usarla
 
 - En línea: `https://elronatri.github.io/Universal-Urg-Esp/` (después del merge a `main`).
