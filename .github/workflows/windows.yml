@@ -1,14 +1,16 @@
 name: App de Windows
 
 # Compila el instalador y el .exe portable en un Windows real.
-# Los archivos quedan como "artifact" de la ejecución (pestaña Actions → la ejecución → Artifacts).
+# En cada push quedan como "artifact" de la ejecución (Actions → la ejecución → Artifacts).
+# Al subir una etiqueta v* (p. ej. v0.1.0) además se publica un release con ambos .exe.
 on:
   push:
     branches: [main, 'claude/**']
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   windows:
@@ -35,3 +37,12 @@ jobs:
             release/*-portable.exe
           if-no-files-found: error
           retention-days: 30
+      - name: Publicar release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/*-instalador.exe release/*-portable.exe \
+            --title "Urgencias Molina $GITHUB_REF_NAME (Windows)" \
+            --notes-file .github/release-notas.md
