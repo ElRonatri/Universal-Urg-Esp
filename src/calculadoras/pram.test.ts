@@ -19,3 +19,7 @@ it('máximo 12', () =>
       sibilancias: 'audibles',
     }).puntaje,
   ).toBe(12))
+it('7 → moderada', () =>
+  expect(ok(calc, { ...base, supraesternal: 'si', escalenos: 'si', sibilancias: 'audibles' }).nivel).toBe(
+    'intermedio',
+  ))

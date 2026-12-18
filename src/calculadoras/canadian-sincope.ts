@@ -19,7 +19,7 @@ const calc: Calculadora = {
     },
   ],
   revisado: false,
-  nota: 'Riesgo de evento grave a 30 días. Las categorías se tomaron del resumen de AFP 2021: verificar con la tabla original.',
+  nota: 'Riesgo de evento grave a 30 días. El riesgo de cada categoría queda como [TODO] hasta verificarlo en la tabla original (CMAJ 2016).',
   campos: [
     bool(
       'vasovagal',
@@ -40,23 +40,23 @@ const calc: Calculadora = {
   ],
   calcular(v) {
     const t = sumaPuntos(calc, v)
-    const [nivel, tramo, riesgo] =
+    const [nivel, tramo] =
       t <= -2
-        ? (['bajo', 'riesgo muy bajo', '0,2 %'] as const)
+        ? (['bajo', 'riesgo muy bajo'] as const)
         : t <= 0
-          ? (['bajo', 'riesgo bajo', '0,7 %'] as const)
+          ? (['bajo', 'riesgo bajo'] as const)
           : t <= 3
-            ? (['intermedio', 'riesgo medio', '8 %'] as const)
+            ? (['intermedio', 'riesgo medio'] as const)
             : t <= 5
-              ? (['alto', 'riesgo alto', '19 %'] as const)
-              : (['alto', 'riesgo muy alto', '51 %'] as const)
+              ? (['alto', 'riesgo alto'] as const)
+              : (['alto', 'riesgo muy alto'] as const)
     return resultado(
       'Canadian Syncope Risk Score',
       t,
       pts(t),
       nivel,
-      `${tramo} (evento grave a 30 días ≈ ${riesgo})`,
-      'Muy bajo ≤ −2 · bajo −1 a 0 · medio 1–3 · alto 4–5 · muy alto ≥ 6.',
+      `${tramo} (riesgo de evento grave a 30 días: [TODO] verificar)`,
+      'Muy bajo ≤ −2 · bajo −1 a 0 · medio 1–3 · alto 4–5 · muy alto ≥ 6. En la derivación el riesgo fue de 0,4 % con −3 a 83,6 % con 11.',
       nivel === 'bajo'
         ? 'Riesgo bajo: el alta puede considerarse junto con la evaluación clínica.'
         : 'Considerar observación, monitorización y estudio.',

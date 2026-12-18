@@ -45,6 +45,12 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 - Búsqueda por texto en la lista de calculadoras y campos de fecha para las calculadoras obstétricas.
 - Pendientes sin fuente verificada: Rochester, Step-by-Step, Lund-Browder, conversión de opioides y Ranson.
 
+## Lote adicional (inspirado en la lista de MDCalc)
+
+- **76 calculadoras** en total. MDCalc solo se usó como lista de nombres: sus términos prohíben copiar o traducir su contenido. Cada score se implementó desde su publicación original, con texto propio en español.
+- Nuevas: regla de Ottawa para HSA, ICH score, Hunt y Hess, WFNS, 4AT, RASS, regla de síncope de San Francisco, Canadian Syncope Risk Score, sPESI, YEARS, CRB-65, Centor/McIsaac, LRINEC, AIMS65, Maddrey, ABC (transfusión masiva), SIRS, QTc (Bazett, Fridericia y Framingham), gradiente A-a, Winter, FENa/FEUrea, peso predicho ARDSNet, Rumack-Matthew, PECARN lactante febril, PECARN trauma abdominal, Kocher, PRAM y criterios de Kawasaki.
+- Con `[TODO]`: riesgo por categoría del Canadian Syncope Risk Score, mortalidad intermedia de AIMS65 y peso ajustado. Se dejaron fuera los instrumentos con derechos de autor (MMSE, CAM).
+
 ## Usarla
 
 - En línea: `https://elronatri.github.io/Universal-Urg-Esp/` (después del merge a `main`).

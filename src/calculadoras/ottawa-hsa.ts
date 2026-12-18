@@ -16,7 +16,7 @@ const calc: Calculadora = {
     },
   ],
   revisado: false,
-  nota: 'No aplica con déficit neurológico nuevo, aneurisma, HSA o tumor cerebral previos, ni cefaleas recurrentes similares (≥ 3 en 6 meses).',
+  nota: 'No aplica con déficit neurológico nuevo, aneurisma, HSA o tumor cerebral previos, ni cefaleas recurrentes similares (≥ 3 episodios a lo largo de ≥ 6 meses).',
   campos: [
     bool('edad', 'Edad ≥ 40 años'),
     bool('cuello', 'Dolor o rigidez de cuello'),

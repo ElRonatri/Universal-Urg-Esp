@@ -2,7 +2,7 @@ import type { Calculadora } from './tipos'
 import { bool, op, resultado, pts } from './_util'
 import { sumaPuntos } from './evaluar'
 
-const MORT = ['0 %', '13 %', '26 %', '72 %', '97 %', '100 %', '100 %']
+const MORT = ['0 %', '13 %', '26 %', '72 %', '97 %', '100 %']
 
 const calc: Calculadora = {
   id: 'ich-score',
@@ -36,8 +36,10 @@ const calc: Calculadora = {
       total,
       pts(total),
       'info',
-      `mortalidad a 30 días ≈ ${MORT[total]}`,
-      'Mortalidad a 30 días en la cohorte original: 0: 0 % · 1: 13 % · 2: 26 % · 3: 72 % · 4: 97 % · 5: 100 %.',
+      total === 6
+        ? 'sin pacientes con 6 puntos en la cohorte original'
+        : `mortalidad a 30 días ≈ ${MORT[total]}`,
+      'Mortalidad a 30 días en la cohorte original: 0: 0 % · 1: 13 % · 2: 26 % · 3: 72 % · 4: 97 % · 5: 100 % (no hubo pacientes con 6).',
       'No usar como única base para decisiones de limitación del esfuerzo terapéutico.',
     )
   },

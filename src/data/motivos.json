@@ -838,6 +838,7 @@
       },
       {
         "id": "gradiente-aa",
+        "poblacion": "adulto",
         "para": "Gases arteriales"
       },
       {
@@ -998,6 +999,7 @@
       },
       {
         "id": "qtc",
+        "poblacion": "adulto",
         "para": "QT en el ECG"
       },
       {

@@ -5,9 +5,9 @@ import { formatear } from '../lib/numero'
 const calc: Calculadora = {
   id: 'qtc',
   nombre: 'QT corregido (QTc)',
-  categoria: 'general',
+  categoria: 'adulto',
   tags: ['qtc', 'qt', 'bazett', 'fridericia', 'framingham', 'ecg', 'arritmia'],
-  poblacion: 'Todas las edades (cortes de QT prolongado para adultos)',
+  poblacion: 'Adultos',
   fuentes: [
     {
       cita: 'Bazett HC. An analysis of the time-relations of electrocardiograms. Heart 1920;7:353-370',
@@ -24,6 +24,10 @@ const calc: Calculadora = {
     {
       cita: 'Rautaharju PM et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram, part IV: the ST segment, T and U waves, and the QT interval. Circulation 2009;119:e241-e250',
       año: 2009,
+    },
+    {
+      cita: 'Drew BJ et al. Prevention of torsade de pointes in hospital settings: a scientific statement from the AHA and the ACCF. Circulation 2010;121:1047-1060',
+      año: 2010,
     },
   ],
   revisado: false,
@@ -54,7 +58,7 @@ const calc: Calculadora = {
       `Bazett ${f(baz)} · Fridericia ${f(fri)} · Framingham ${f(fra)} ms`,
       nivel,
       tramo,
-      `QT prolongado: ≥ 450 ms en hombres y ≥ 460 ms en mujeres; > 500 ms marca alto riesgo (AHA 2009).`,
+      `QT prolongado: ≥ 450 ms en hombres y ≥ 460 ms en mujeres; > 500 ms marca alto riesgo de torsade de pointes (Drew 2010).`,
       nivel === 'bajo' ? '' : 'Revisar fármacos que prolongan el QT, K⁺ y Mg²⁺; monitorizar.',
     )
   },

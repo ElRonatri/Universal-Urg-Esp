@@ -39,7 +39,7 @@ const calc: Calculadora = {
       'Hunt y Hess',
       g,
       `grado ${g}`,
-      g <= 2 ? 'bajo' : g === 3 ? 'intermedio' : 'alto',
+      'info',
       GRADOS[g - 1][1],
       'A mayor grado, mayor riesgo quirúrgico y peor pronóstico (Hunt y Hess 1968).',
       '',

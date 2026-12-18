@@ -17,6 +17,16 @@ const calc: Calculadora = {
   revisado: false,
   campos: [num('hco3', 'HCO₃⁻', 'mmol/L', 1, 40), num('paco2', 'PaCO₂ medida', 'mmHg', 5, 150)],
   calcular(v) {
+    if (Number(v.hco3) >= 22)
+      return resultado(
+        'Winter',
+        null,
+        'no corresponde',
+        'info',
+        'HCO₃⁻ no está bajo: la fórmula de Winter solo se aplica en acidosis metabólica',
+        '',
+        '',
+      )
     const esp = 1.5 * Number(v.hco3) + 8
     const pc = Number(v.paco2)
     const [nivel, tramo] =

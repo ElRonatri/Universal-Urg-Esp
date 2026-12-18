@@ -7,3 +7,7 @@ it('6 → intermedio', () =>
   expect(ok(calc, { ...base, pcr: '>=150', leucocitos: '>25' }).nivel).toBe('intermedio'))
 it('8 → alto', () =>
   expect(ok(calc, { ...base, pcr: '>=150', leucocitos: '>25', na: '<135' }).nivel).toBe('alto'))
+it('máximo 13', () =>
+  expect(
+    ok(calc, { pcr: '>=150', leucocitos: '>25', hb: '<11', na: '<135', cr: '>1.6', glucosa: '>180' }).puntaje,
+  ).toBe(13))

@@ -30,10 +30,10 @@ const calc: Calculadora = {
       'Kocher',
       t,
       pts(t),
-      t <= 1 ? 'bajo' : t === 2 ? 'intermedio' : 'alto',
+      'info',
       `probabilidad de artritis séptica ≈ ${PROB[t]}`,
       'Probabilidades en la derivación: 0: < 0,2 % · 1: 3 % · 2: 40 % · 3: 93,1 % · 4: 99,6 %.',
-      t >= 2 ? 'Evaluación urgente por traumatología (ecografía, artrocentesis).' : '',
+      '',
     )
   },
 }

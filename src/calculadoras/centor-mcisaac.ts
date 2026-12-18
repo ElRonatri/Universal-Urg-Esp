@@ -5,7 +5,7 @@ import { sumaPuntos } from './evaluar'
 const calc: Calculadora = {
   id: 'centor-mcisaac',
   nombre: 'Centor modificado (McIsaac)',
-  categoria: 'adulto',
+  categoria: 'general',
   tags: ['faringitis', 'faringoamigdalitis', 'estreptococo', 'centor', 'mcisaac'],
   poblacion: 'Niños ≥ 3 años y adultos con odinofagia',
   fuentes: [

@@ -33,7 +33,7 @@ const calc: Calculadora = {
       'WFNS',
       g,
       `grado ${['I', 'II', 'III', 'IV', 'V'][g - 1]}`,
-      g <= 2 ? 'bajo' : g === 3 ? 'intermedio' : 'alto',
+      'info',
       'I: GCS 15 · II: 13–14 sin déficit · III: 13–14 con déficit · IV: 7–12 · V: 3–6',
       'A mayor grado, peor pronóstico.',
       '',

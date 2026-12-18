@@ -19,7 +19,8 @@ const calc: Calculadora = {
   campos: [
     op('alerta', '1. Alerta', [
       ['normal', 'Normal (plenamente alerta, no agitado)', 0],
-      ['alterada', 'Somnolencia leve < 10 s al despertar, o claramente anormal', 4],
+      ['somnolencia', 'Somnolencia leve < 10 s al despertar, luego normal', 0],
+      ['anormal', 'Claramente anormal', 4],
     ]),
     op('amt4', '2. AMT4 (edad, fecha de nacimiento, lugar, año)', [
       ['0', 'Sin errores', 0],

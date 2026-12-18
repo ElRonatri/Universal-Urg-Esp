@@ -12,3 +12,7 @@ it('12 → IV; 6 → V', () => {
   expect(ok(calc, { gcs: 6 }).valorTexto).toBe('grado V')
 })
 it('15 con déficit no está definido', () => expect(ok(calc, { gcs: 15, motor: true }).puntaje).toBeNull())
+it('7 → IV; 3 → V', () => {
+  expect(ok(calc, { gcs: 7 }).valorTexto).toBe('grado IV')
+  expect(ok(calc, { gcs: 3 }).valorTexto).toBe('grado V')
+})

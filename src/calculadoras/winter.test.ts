@@ -11,3 +11,4 @@ it('acidosis respiratoria', () =>
   expect(ok(calc, { hco3: 12, paco2: 29 }).tramo).toMatch('acidosis respiratoria'))
 it('alcalosis respiratoria', () =>
   expect(ok(calc, { hco3: 12, paco2: 23 }).tramo).toMatch('alcalosis respiratoria'))
+it('HCO₃⁻ ≥ 22 → no corresponde', () => expect(ok(calc, { hco3: 24, paco2: 40 }).puntaje).toBeNull())

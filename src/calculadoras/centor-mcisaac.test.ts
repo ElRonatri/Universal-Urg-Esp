@@ -13,3 +13,8 @@ it('≥ 4 → alto', () =>
   expect(ok(calc, { edad: '15-44', fiebre: true, exudado: true, tos: true, adenopatias: true }).nivel).toBe(
     'alto',
   ))
+it('1 → bajo; 2 → intermedio; −1', () => {
+  expect(ok(calc, { edad: '15-44', fiebre: true }).nivel).toBe('bajo')
+  expect(ok(calc, { edad: '15-44', fiebre: true, tos: true }).nivel).toBe('intermedio')
+  expect(ok(calc, { edad: '45+' }).puntaje).toBe(-1)
+})

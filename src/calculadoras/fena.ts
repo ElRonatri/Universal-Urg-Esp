@@ -35,8 +35,10 @@ const calc: Calculadora = {
       ? ((Number(v.ureau) * Number(v.crp)) / (Number(v.ureap) * Number(v.cru))) * 100
       : null
     const pre = fena < 1
-    const txtUrea =
-      feurea === null
+    const unaSola = !hayUrea && [v.ureap, v.ureau].some((x) => x != null && x !== '')
+    const txtUrea = unaSola
+      ? ' · FEUrea no calculada: falta urea plasmática o urinaria'
+      : feurea === null
         ? ''
         : ` · FEUrea ${formatear(feurea, 1)} % (${feurea <= 35 ? '≤ 35 %: sugiere prerrenal' : '> 35 %: sugiere causa renal'})`
     return resultado(

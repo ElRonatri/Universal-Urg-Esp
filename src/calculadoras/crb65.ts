@@ -20,7 +20,7 @@ const calc: Calculadora = {
   ],
   revisado: false,
   campos: [
-    bool('confusion', 'Confusión'),
+    bool('confusion', 'Confusión de inicio reciente'),
     bool('fr', 'FR ≥ 30 rpm'),
     bool('pa', 'PAS < 90 o PAD ≤ 60 mmHg'),
     bool('edad', 'Edad ≥ 65 años'),

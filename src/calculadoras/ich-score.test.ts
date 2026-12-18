@@ -8,3 +8,7 @@ it('máximo 6', () =>
   expect(
     ok(calc, { gcs: '3-4', volumen: true, ventricular: true, infratentorial: true, edad: true }).puntaje,
   ).toBe(6))
+it('6 → sin pacientes en la cohorte', () =>
+  expect(
+    ok(calc, { gcs: '3-4', volumen: true, ventricular: true, infratentorial: true, edad: true }).tramo,
+  ).toMatch('sin pacientes'))
