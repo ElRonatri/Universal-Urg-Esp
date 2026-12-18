@@ -1,0 +1,1538 @@
+[
+  {
+    "id": "dolor-toracico",
+    "nombre": "Dolor torácico",
+    "sinonimos": ["dolor de pecho", "opresión torácica", "angina", "precordialgia"],
+    "ambito": ["adulto"],
+    "alcance": "Adulto con dolor torácico agudo en urgencia.",
+    "fuentes": {
+      "gulati": {
+        "cita": "Gulati M, et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain. Circulation 2021;144:e368-e454",
+        "año": 2021,
+        "url": "https://doi.org/10.1161/CIR.0000000000001029"
+      }
+    },
+    "diferenciales": [
+      {
+        "nombre": "Síndrome coronario agudo",
+        "gravedad": "riesgo-vital",
+        "claves": "La intensidad del dolor no predice gravedad; ECG y troponina.",
+        "fuente": "gulati"
+      },
+      {
+        "nombre": "Disección aórtica aguda",
+        "gravedad": "riesgo-vital",
+        "fuente": "gulati"
+      },
+      {
+        "nombre": "Tromboembolismo pulmonar",
+        "gravedad": "riesgo-vital",
+        "fuente": "gulati"
+      },
+      {
+        "nombre": "Rotura esofágica",
+        "gravedad": "riesgo-vital",
+        "fuente": "gulati"
+      },
+      {
+        "nombre": "Neumotórax a tensión",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
+        "nombre": "Taponamiento cardiaco",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
+        "nombre": "Miopericarditis",
+        "gravedad": "urgente",
+        "fuente": "gulati"
+      },
+      {
+        "nombre": "Causas gastrointestinales (p. ej. reflujo)",
+        "gravedad": "no-urgente",
+        "fuente": "gulati"
+      },
+      {
+        "nombre": "Causas musculoesqueléticas",
+        "gravedad": "no-urgente",
+        "fuente": "gulati"
+      },
+      {
+        "nombre": "Causas psicológicas (ansiedad)",
+        "gravedad": "no-urgente",
+        "claves": "Solo tras descartar las causas de riesgo vital.",
+        "fuente": "gulati"
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "inestable",
+        "texto": "Inestabilidad hemodinámica, arritmia o síncope",
+        "fuente": "gulati"
+      },
+      {
+        "id": "ecg-isquemia",
+        "texto": "Elevación del ST u otros cambios isquémicos en el ECG",
+        "sugiere": "Síndrome coronario agudo",
+        "fuente": "gulati"
+      },
+      {
+        "id": "diseccion",
+        "texto": "Dolor brusco e intenso irradiado al dorso, diferencia de pulsos o déficit neurológico",
+        "sugiere": "Disección aórtica",
+        "fuente": "gulati"
+      },
+      {
+        "id": "tep",
+        "texto": "Disnea, taquicardia o hipoxemia sin otra explicación",
+        "sugiere": "Tromboembolismo pulmonar",
+        "fuente": "gulati"
+      }
+    ],
+    "examenes": [
+      {
+        "texto": "ECG de 12 derivaciones dentro de 10 minutos desde la llegada",
+        "fuente": "gulati"
+      },
+      {
+        "texto": "Troponina, de preferencia de alta sensibilidad, seriada según protocolo",
+        "cuando": "Sospecha de síndrome coronario agudo",
+        "fuente": "gulati"
+      },
+      {
+        "texto": "Radiografía de tórax",
+        "cuando": "Para buscar causas alternativas",
+        "fuente": "gulati"
+      }
+    ],
+    "calculadoras": [
+      {
+        "id": "heart",
+        "para": "Riesgo de eventos coronarios"
+      },
+      {
+        "id": "timi",
+        "para": "Riesgo en SCA sin elevación del ST"
+      },
+      {
+        "id": "wells-tep",
+        "para": "Probabilidad de TEP"
+      },
+      {
+        "id": "geneva",
+        "para": "Probabilidad de TEP"
+      },
+      {
+        "id": "perc",
+        "para": "Descartar TEP en baja probabilidad"
+      },
+      {
+        "id": "years",
+        "para": "Descartar TEP con dímero D"
+      },
+      {
+        "id": "spesi",
+        "para": "Pronóstico si se confirma TEP"
+      }
+    ],
+    "patologias": [],
+    "revisado": false
+  },
+  {
+    "id": "dolor-abdominal",
+    "nombre": "Dolor abdominal agudo",
+    "sinonimos": ["abdomen agudo", "dolor de estómago", "dolor de guata", "epigastralgia"],
+    "ambito": ["adulto"],
+    "alcance": "Adulto con dolor abdominal agudo en urgencia.",
+    "fuentes": {
+      "macaluso": {
+        "cita": "Macaluso CR, McNamara RM. Evaluation and management of acute abdominal pain in the emergency department. Int J Gen Med 2012;5:789-797",
+        "año": 2012,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3468117/"
+      }
+    },
+    "diferenciales": [
+      {
+        "nombre": "Aneurisma de aorta abdominal complicado",
+        "gravedad": "riesgo-vital",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Isquemia mesentérica",
+        "gravedad": "riesgo-vital",
+        "claves": "Dolor desproporcionado al examen físico.",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Perforación de víscera hueca",
+        "gravedad": "riesgo-vital",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Embarazo ectópico",
+        "gravedad": "riesgo-vital",
+        "claves": "Toda mujer en edad fértil.",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Obstrucción intestinal",
+        "gravedad": "riesgo-vital",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Infarto agudo de miocardio (dolor epigástrico)",
+        "gravedad": "riesgo-vital",
+        "claves": "Causa extraabdominal.",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Torsión ovárica o testicular",
+        "gravedad": "riesgo-vital",
+        "claves": "Tiempo-dependiente: riesgo de pérdida del órgano.",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Apendicitis aguda",
+        "gravedad": "urgente",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Colecistitis o colangitis",
+        "gravedad": "urgente",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Pancreatitis aguda",
+        "gravedad": "urgente",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Diverticulitis",
+        "gravedad": "urgente",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Cólico renal o pielonefritis",
+        "gravedad": "urgente",
+        "fuente": "macaluso"
+      },
+      {
+        "nombre": "Gastroenteritis aguda",
+        "gravedad": "no-urgente",
+        "claves": "Diagnóstico tras descartar causas quirúrgicas.",
+        "fuente": "macaluso"
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "inicio-brusco",
+        "texto": "Dolor de inicio brusco e intenso",
+        "sugiere": "Catástrofe intraabdominal",
+        "fuente": "macaluso"
+      },
+      {
+        "id": "inestable",
+        "texto": "Hipotensión, taquicardia o mala perfusión",
+        "fuente": "macaluso"
+      },
+      {
+        "id": "anciano",
+        "texto": "Edad avanzada: presentación atípica y mayor mortalidad",
+        "fuente": "macaluso"
+      },
+      {
+        "id": "desproporcion",
+        "texto": "Dolor desproporcionado al examen físico",
+        "sugiere": "Isquemia mesentérica",
+        "fuente": "macaluso"
+      },
+      {
+        "id": "peritonismo",
+        "texto": "Signos de irritación peritoneal",
+        "fuente": "macaluso"
+      },
+      {
+        "id": "edad-fertil",
+        "texto": "Mujer en edad fértil con dolor abdominal o sangrado",
+        "sugiere": "Embarazo ectópico",
+        "fuente": "macaluso"
+      }
+    ],
+    "examenes": [
+      {
+        "texto": "Test de embarazo",
+        "cuando": "Toda mujer en edad fértil",
+        "fuente": "macaluso"
+      },
+      {
+        "texto": "ECG",
+        "cuando": "Dolor epigástrico o paciente mayor",
+        "fuente": "macaluso"
+      },
+      {
+        "texto": "Hemograma, lipasa, función renal, pruebas hepáticas y orina según sospecha",
+        "fuente": "macaluso"
+      },
+      {
+        "texto": "Imagen según sospecha (ecografía o TC)",
+        "fuente": "macaluso"
+      }
+    ],
+    "calculadoras": [
+      {
+        "id": "alvarado",
+        "para": "Apendicitis"
+      },
+      {
+        "id": "qsofa",
+        "para": "Sospecha de sepsis"
+      },
+      {
+        "id": "bisap",
+        "para": "Gravedad de la pancreatitis"
+      },
+      {
+        "id": "glasgow-blatchford",
+        "para": "Hemorragia digestiva alta"
+      },
+      {
+        "id": "aims65",
+        "para": "Mortalidad en hemorragia digestiva alta"
+      },
+      {
+        "id": "anion-gap",
+        "para": "Acidosis metabólica"
+      }
+    ],
+    "patologias": ["colico-renal", "gastroenteritis-aguda"],
+    "revisado": false
+  },
+  {
+    "id": "cefalea",
+    "nombre": "Cefalea",
+    "sinonimos": ["dolor de cabeza", "jaqueca", "migraña", "cefalea en trueno"],
+    "ambito": ["adulto"],
+    "alcance": "Adulto con cefalea no traumática. Signos de alarma: lista SNNOOP10.",
+    "fuentes": {
+      "do2019": {
+        "cita": "Do TP, et al. Red and orange flags for secondary headaches in clinical practice: SNNOOP10 list. Neurology 2019;92(3):134-144",
+        "año": 2019,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6340385/"
+      },
+      "acep": {
+        "cita": "Godwin SA, et al. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Headache (ACEP). Ann Emerg Med 2019;74(4):e41-e74",
+        "año": 2019,
+        "url": "https://doi.org/10.1016/j.annemergmed.2019.07.009"
+      },
+      "acog222": {
+        "cita": "ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia. Obstet Gynecol 2020;135(6):e237-e260",
+        "año": 2020
+      }
+    },
+    "diferenciales": [
+      {
+        "nombre": "Hemorragia subaracnoidea",
+        "gravedad": "riesgo-vital",
+        "claves": "Cefalea súbita (en trueno).",
+        "fuente": "do2019"
+      },
+      {
+        "nombre": "Meningitis o encefalitis",
+        "gravedad": "riesgo-vital",
+        "fuente": "do2019"
+      },
+      {
+        "nombre": "Hemorragia intracerebral",
+        "gravedad": "riesgo-vital",
+        "fuente": "do2019"
+      },
+      {
+        "nombre": "Trombosis venosa cerebral",
+        "gravedad": "riesgo-vital",
+        "fuente": "do2019"
+      },
+      {
+        "nombre": "Disección arterial cervical",
+        "gravedad": "riesgo-vital",
+        "fuente": "do2019"
+      },
+      {
+        "nombre": "Apoplejía hipofisaria",
+        "gravedad": "riesgo-vital",
+        "fuente": "do2019"
+      },
+      {
+        "nombre": "Intoxicación por monóxido de carbono",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
+        "nombre": "Preeclampsia o eclampsia",
+        "gravedad": "riesgo-vital",
+        "claves": "Embarazo > 20 semanas o puerperio.",
+        "fuente": "acog222"
+      },
+      {
+        "nombre": "Síndrome de vasoconstricción cerebral reversible",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
+        "nombre": "Emergencia hipertensiva o encefalopatía posterior reversible (PRES)",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
+        "nombre": "Arteritis de células gigantes",
+        "gravedad": "urgente",
+        "claves": "Mayores de 50 años.",
+        "fuente": "do2019"
+      },
+      {
+        "nombre": "Glaucoma agudo de ángulo cerrado",
+        "gravedad": "urgente",
+        "fuente": "do2019"
+      },
+      {
+        "nombre": "Lesión ocupante de espacio",
+        "gravedad": "urgente",
+        "fuente": "do2019"
+      },
+      {
+        "nombre": "Cefalea primaria (migraña, tensional, en racimos)",
+        "gravedad": "no-urgente",
+        "claves": "Tras descartar signos de alarma.",
+        "fuente": "do2019"
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "sistemicos",
+        "texto": "Síntomas sistémicos, incluida fiebre",
+        "sugiere": "Infección del SNC, arteritis",
+        "fuente": "do2019"
+      },
+      {
+        "id": "neoplasia",
+        "texto": "Antecedente de neoplasia",
+        "sugiere": "Metástasis cerebral",
+        "fuente": "do2019"
+      },
+      {
+        "id": "neurologico",
+        "texto": "Déficit neurológico o compromiso de conciencia",
+        "fuente": "do2019"
+      },
+      {
+        "id": "subito",
+        "texto": "Inicio súbito o en trueno",
+        "sugiere": "Hemorragia subaracnoidea",
+        "fuente": "do2019"
+      },
+      {
+        "id": "mayor-50",
+        "texto": "Inicio después de los 50 años",
+        "sugiere": "Arteritis de células gigantes",
+        "fuente": "do2019"
+      },
+      {
+        "id": "cambio-patron",
+        "texto": "Cambio de patrón o cefalea de inicio reciente",
+        "fuente": "do2019"
+      },
+      {
+        "id": "posicional",
+        "texto": "Cefalea posicional",
+        "sugiere": "Hipertensión o hipotensión intracraneal",
+        "fuente": "do2019"
+      },
+      {
+        "id": "valsalva",
+        "texto": "Desencadenada por tos, estornudo o ejercicio",
+        "sugiere": "Lesión de fosa posterior",
+        "fuente": "do2019"
+      },
+      {
+        "id": "papiledema",
+        "texto": "Papiledema",
+        "fuente": "do2019"
+      },
+      {
+        "id": "progresiva",
+        "texto": "Cefalea progresiva o de presentación atípica",
+        "fuente": "do2019"
+      },
+      {
+        "id": "embarazo",
+        "texto": "Embarazo o puerperio",
+        "sugiere": "Preeclampsia, trombosis venosa",
+        "fuente": "do2019"
+      },
+      {
+        "id": "ojo",
+        "texto": "Ojo doloroso con signos autonómicos",
+        "sugiere": "Glaucoma agudo",
+        "fuente": "do2019"
+      },
+      {
+        "id": "postraumatica",
+        "texto": "Inicio después de un traumatismo",
+        "sugiere": "Ver motivo TEC",
+        "fuente": "do2019"
+      },
+      {
+        "id": "inmuno",
+        "texto": "Inmunosupresión (p. ej. VIH)",
+        "sugiere": "Infección oportunista",
+        "fuente": "do2019"
+      },
+      {
+        "id": "farmaco",
+        "texto": "Abuso de analgésicos o fármaco nuevo",
+        "fuente": "do2019"
+      }
+    ],
+    "examenes": [
+      {
+        "texto": "TC de cerebro sin contraste",
+        "cuando": "Sospecha de hemorragia subaracnoidea",
+        "fuente": "acep"
+      },
+      {
+        "texto": "TC normal dentro de 6 h del inicio (tomógrafo de 3.ª generación o superior) en paciente neurológicamente normal: puede descartar HSA",
+        "fuente": "acep"
+      },
+      {
+        "texto": "Pasadas 6 h con TC normal y si persiste la sospecha de HSA: punción lumbar o angio-TC",
+        "fuente": "acep"
+      },
+      {
+        "texto": "Presión arterial y proteinuria",
+        "cuando": "Embarazo > 20 semanas o puerperio",
+        "fuente": "acog222"
+      },
+      {
+        "texto": "Punción lumbar si se sospecha infección del SNC",
+        "fuente": null
+      }
+    ],
+    "calculadoras": [
+      {
+        "id": "ottawa-hsa",
+        "poblacion": "adulto",
+        "para": "Descartar hemorragia subaracnoidea"
+      },
+      {
+        "id": "hunt-hess",
+        "poblacion": "adulto",
+        "para": "Gravedad de la HSA"
+      },
+      {
+        "id": "wfns",
+        "poblacion": "adulto",
+        "para": "Gravedad de la HSA"
+      }
+    ],
+    "patologias": [],
+    "revisado": false
+  },
+  {
+    "id": "fiebre-lactante",
+    "nombre": "Fiebre en el lactante menor de 3 meses",
+    "sinonimos": ["fiebre sin foco", "lactante febril", "recién nacido con fiebre", "fiebre neonatal"],
+    "ambito": ["pediatrico"],
+    "alcance": "Guía AAP 2021: lactantes de término (≥ 37 semanas) de 8 a 60 días, con buen aspecto y T° ≥ 38,0 °C. Excluye prematuros, menores de 8 días y lactantes sin buen aspecto.",
+    "edadDias": {
+      "min": 8,
+      "max": 60,
+      "fuente": "pantell",
+      "aviso": "La edad del paciente está fuera del rango de la guía AAP 2021 (8 a 60 días): sus reglas de exámenes y punción lumbar no aplican."
+    },
+    "fuentes": {
+      "pantell": {
+        "cita": "Pantell RH, et al. Evaluation and Management of Well-Appearing Febrile Infants 8 to 60 Days Old (AAP). Pediatrics 2021;148(2):e2021052228",
+        "año": 2021,
+        "url": "https://doi.org/10.1542/peds.2021-052228"
+      },
+      "ng143": {
+        "cita": "NICE NG143. Fever in under 5s: assessment and initial management (tabla semáforo)",
+        "año": 2019,
+        "url": "https://www.nice.org.uk/guidance/ng143"
+      }
+    },
+    "diferenciales": [
+      {
+        "nombre": "Infección bacteriana invasora (bacteriemia, meningitis)",
+        "gravedad": "riesgo-vital",
+        "fuente": "pantell"
+      },
+      {
+        "nombre": "Infección por virus herpes simple",
+        "gravedad": "riesgo-vital",
+        "fuente": "pantell"
+      },
+      {
+        "nombre": "Infección urinaria",
+        "gravedad": "urgente",
+        "claves": "Infección bacteriana más frecuente a esta edad.",
+        "fuente": "pantell"
+      },
+      {
+        "nombre": "Infección viral",
+        "gravedad": "no-urgente",
+        "claves": "No excluye por sí sola una infección bacteriana.",
+        "fuente": "pantell"
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "mal-aspecto",
+        "texto": "No tiene buen aspecto: la guía AAP no aplica",
+        "fuente": "pantell"
+      },
+      {
+        "id": "8-21-dias",
+        "texto": "Edad 8 a 21 días: hospitalizar y antibiótico parenteral",
+        "fuente": "pantell"
+      },
+      {
+        "id": "menor-3-meses",
+        "texto": "Menor de 3 meses con T° ≥ 38 °C (rojo en la tabla NICE)",
+        "fuente": "ng143"
+      },
+      {
+        "id": "color",
+        "texto": "Palidez, piel moteada, cenicienta o cianosis",
+        "fuente": "ng143"
+      },
+      {
+        "id": "respuesta",
+        "texto": "No responde, se ve enfermo, no despierta o llanto débil, agudo o continuo",
+        "fuente": "ng143"
+      },
+      {
+        "id": "respiratorio",
+        "texto": "Quejido, FR > 60/min o retracción moderada o grave",
+        "fuente": "ng143"
+      },
+      {
+        "id": "turgor",
+        "texto": "Disminución de la turgencia de la piel",
+        "fuente": "ng143"
+      },
+      {
+        "id": "petequias",
+        "texto": "Exantema que no se blanquea a la presión",
+        "fuente": "ng143"
+      },
+      {
+        "id": "fontanela",
+        "texto": "Fontanela abombada o rigidez de nuca",
+        "fuente": "ng143"
+      },
+      {
+        "id": "convulsion",
+        "texto": "Estado convulsivo, signos o convulsiones focales",
+        "fuente": "ng143"
+      }
+    ],
+    "examenes": [
+      {
+        "texto": "Examen de orina y urocultivo",
+        "cuando": "Urocultivo por sondeo o punción; desde los 22 días se acepta orina espontánea para el examen inicial y cultivo por sondeo si está alterado",
+        "fuente": "pantell"
+      },
+      {
+        "texto": "Hemocultivo",
+        "fuente": "pantell"
+      },
+      {
+        "texto": "Marcadores inflamatorios: procalcitonina, RAN, PCR y temperatura",
+        "cuando": "Alterados: T° > 38,5 °C, PCT > 0,5 ng/mL, PCR > 20 mg/L o RAN > 4000/mm³ (> 5200/mm³ si no hay PCT)",
+        "fuente": "pantell"
+      },
+      {
+        "texto": "Punción lumbar",
+        "cuando": "8–21 días: siempre. 22–28 días: si los marcadores están alterados (considerar aunque sean normales). 29–60 días: considerar si están alterados",
+        "fuente": "pantell"
+      }
+    ],
+    "calculadoras": [
+      {
+        "id": "pecarn-lactante-febril",
+        "para": "Bajo riesgo de infección bacteriana grave"
+      }
+    ],
+    "patologias": ["infeccion-urinaria"],
+    "nota": "Rochester y Step-by-Step no se implementaron: no se pudieron verificar todos sus criterios con la fuente original [TODO]. La referencia es la guía AAP 2021.",
+    "revisado": false
+  },
+  {
+    "id": "disnea",
+    "nombre": "Disnea",
+    "sinonimos": ["dificultad respiratoria", "falta de aire", "ahogo", "insuficiencia respiratoria"],
+    "ambito": ["adulto"],
+    "alcance": "Adulto con disnea aguda. En pediatría usar los scores de Tal y Westley.",
+    "fuentes": {
+      "berliner": {
+        "cita": "Berliner D, Schneider N, Welte T, Bauersachs J. The Differential Diagnosis of Dyspnea. Dtsch Arztebl Int 2016;113(49):834-845",
+        "año": 2016,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5247680/"
+      },
+      "news2": {
+        "cita": "Royal College of Physicians. National Early Warning Score (NEWS) 2",
+        "año": 2017,
+        "url": "https://www.rcp.ac.uk/improving-care/resources/national-early-warning-score-news-2/"
+      }
+    },
+    "diferenciales": [
+      {
+        "nombre": "Insuficiencia cardiaca aguda o edema pulmonar",
+        "gravedad": "riesgo-vital",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Síndrome coronario agudo",
+        "gravedad": "riesgo-vital",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Tromboembolismo pulmonar",
+        "gravedad": "riesgo-vital",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Neumotórax",
+        "gravedad": "riesgo-vital",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Anafilaxia o angioedema",
+        "gravedad": "riesgo-vital",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Obstrucción de la vía aérea superior (cuerpo extraño)",
+        "gravedad": "riesgo-vital",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Taponamiento cardiaco",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
+        "nombre": "Sepsis o acidosis metabólica (p. ej. cetoacidosis)",
+        "gravedad": "urgente",
+        "fuente": null
+      },
+      {
+        "nombre": "Crisis asmática o exacerbación de EPOC",
+        "gravedad": "urgente",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Neumonía",
+        "gravedad": "urgente",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Arritmia",
+        "gravedad": "urgente",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Derrame pleural",
+        "gravedad": "urgente",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Anemia",
+        "gravedad": "no-urgente",
+        "fuente": "berliner"
+      },
+      {
+        "nombre": "Ansiedad o hiperventilación",
+        "gravedad": "no-urgente",
+        "claves": "Diagnóstico de exclusión.",
+        "fuente": "berliner"
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "news2-5",
+        "texto": "NEWS2 ≥ 5: respuesta urgente (≥ 7: emergencia)",
+        "fuente": "news2"
+      },
+      {
+        "id": "news2-3",
+        "texto": "Un parámetro NEWS2 con 3 puntos (p. ej. FR ≥ 25, SatO₂ ≤ 91 % en escala 1, PAS ≤ 90, FC ≥ 131 o confusión nueva)",
+        "fuente": "news2"
+      },
+      {
+        "id": "estridor",
+        "texto": "Estridor o voz alterada",
+        "sugiere": "Obstrucción de vía aérea superior",
+        "fuente": null
+      }
+    ],
+    "examenes": [
+      {
+        "texto": "Saturación de oxígeno y gases arteriales según gravedad",
+        "fuente": "berliner"
+      },
+      {
+        "texto": "ECG",
+        "fuente": "berliner"
+      },
+      {
+        "texto": "Radiografía de tórax",
+        "fuente": "berliner"
+      },
+      {
+        "texto": "Péptidos natriuréticos (BNP o NT-proBNP)",
+        "cuando": "Sospecha de insuficiencia cardiaca",
+        "fuente": "berliner"
+      },
+      {
+        "texto": "Troponina",
+        "cuando": "Sospecha de síndrome coronario agudo",
+        "fuente": "berliner"
+      },
+      {
+        "texto": "Dímero D",
+        "cuando": "Sospecha de TEP según probabilidad clínica",
+        "fuente": "berliner"
+      }
+    ],
+    "calculadoras": [
+      {
+        "id": "news2",
+        "para": "Gravedad"
+      },
+      {
+        "id": "sofa",
+        "para": "Disfunción orgánica"
+      },
+      {
+        "id": "wells-tep",
+        "para": "Probabilidad de TEP"
+      },
+      {
+        "id": "perc",
+        "para": "Descartar TEP en baja probabilidad"
+      },
+      {
+        "id": "curb65",
+        "para": "Gravedad de la neumonía"
+      },
+      {
+        "id": "crb65",
+        "para": "Gravedad de la neumonía sin urea"
+      },
+      {
+        "id": "years",
+        "para": "Descartar TEP con dímero D"
+      },
+      {
+        "id": "gradiente-aa",
+        "poblacion": "adulto",
+        "para": "Gases arteriales"
+      },
+      {
+        "id": "pram",
+        "poblacion": "pediatrico",
+        "para": "Gravedad de la crisis asmática"
+      },
+      {
+        "id": "tal",
+        "poblacion": "pediatrico",
+        "para": "Obstrucción bronquial en lactantes"
+      },
+      {
+        "id": "westley",
+        "poblacion": "pediatrico",
+        "para": "Laringitis (croup)"
+      }
+    ],
+    "patologias": ["neumonia-adquirida-comunidad", "crisis-asmatica", "anafilaxia", "crup"],
+    "revisado": false
+  },
+  {
+    "id": "sincope",
+    "nombre": "Síncope",
+    "sinonimos": ["desmayo", "pérdida de conciencia", "lipotimia", "pérdida transitoria de conciencia"],
+    "ambito": ["adulto"],
+    "alcance": "Adulto con pérdida transitoria de conciencia. Estratificación de riesgo de la ESC 2018.",
+    "fuentes": {
+      "esc": {
+        "cita": "Brignole M, et al. 2018 ESC Guidelines for the diagnosis and management of syncope. Eur Heart J 2018;39:1883-1948",
+        "año": 2018,
+        "url": "https://doi.org/10.1093/eurheartj/ehy037"
+      }
+    },
+    "diferenciales": [
+      {
+        "nombre": "Arritmia (bradi o taquiarritmia)",
+        "gravedad": "riesgo-vital",
+        "fuente": "esc"
+      },
+      {
+        "nombre": "Cardiopatía estructural (estenosis aórtica, miocardiopatía hipertrófica, isquemia)",
+        "gravedad": "riesgo-vital",
+        "fuente": "esc"
+      },
+      {
+        "nombre": "Tromboembolismo pulmonar",
+        "gravedad": "riesgo-vital",
+        "fuente": "esc"
+      },
+      {
+        "nombre": "Disección aórtica aguda",
+        "gravedad": "riesgo-vital",
+        "fuente": "esc"
+      },
+      {
+        "nombre": "Hipovolemia por hemorragia",
+        "gravedad": "riesgo-vital",
+        "claves": "Hemorragia digestiva, embarazo ectópico roto.",
+        "fuente": "esc"
+      },
+      {
+        "nombre": "Hipotensión ortostática (fármacos, deshidratación, disautonomía)",
+        "gravedad": "urgente",
+        "fuente": "esc"
+      },
+      {
+        "nombre": "Crisis epiléptica (simula síncope)",
+        "gravedad": "urgente",
+        "fuente": "esc"
+      },
+      {
+        "nombre": "Síncope reflejo (vasovagal, situacional)",
+        "gravedad": "no-urgente",
+        "fuente": "esc"
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "sintomas-nuevos",
+        "texto": "Dolor torácico, disnea, dolor abdominal o cefalea de inicio reciente",
+        "fuente": "esc"
+      },
+      {
+        "id": "esfuerzo",
+        "texto": "Síncope durante el esfuerzo o en decúbito",
+        "sugiere": "Causa cardiaca",
+        "fuente": "esc"
+      },
+      {
+        "id": "palpitaciones",
+        "texto": "Palpitaciones súbitas seguidas de síncope",
+        "sugiere": "Arritmia",
+        "fuente": "esc"
+      },
+      {
+        "id": "cardiopatia",
+        "texto": "Cardiopatía estructural grave o enfermedad coronaria",
+        "fuente": "esc"
+      },
+      {
+        "id": "hipotension",
+        "texto": "PAS < 90 mmHg no explicada",
+        "fuente": "esc"
+      },
+      {
+        "id": "hemorragia",
+        "texto": "Sospecha de hemorragia digestiva",
+        "fuente": "esc"
+      },
+      {
+        "id": "bradicardia",
+        "texto": "Bradicardia persistente < 40/min en vigilia sin entrenamiento físico",
+        "fuente": "esc"
+      },
+      {
+        "id": "soplo",
+        "texto": "Soplo sistólico no diagnosticado",
+        "fuente": "esc"
+      },
+      {
+        "id": "ecg",
+        "texto": "ECG con isquemia aguda, bloqueo AV de 2.º grado Mobitz II o de 3.er grado, u otras alteraciones de alto riesgo",
+        "fuente": "esc"
+      }
+    ],
+    "examenes": [
+      {
+        "texto": "ECG de 12 derivaciones",
+        "cuando": "A todos",
+        "fuente": "esc"
+      },
+      {
+        "texto": "Presión arterial en decúbito y de pie",
+        "cuando": "Sospecha de hipotensión ortostática",
+        "fuente": "esc"
+      },
+      {
+        "texto": "Exámenes de sangre (hemograma, troponina, dímero D) solo según sospecha clínica",
+        "fuente": "esc"
+      },
+      {
+        "texto": "Monitorización ECG",
+        "cuando": "Pacientes de alto riesgo",
+        "fuente": "esc"
+      }
+    ],
+    "calculadoras": [
+      {
+        "id": "san-francisco-sincope",
+        "poblacion": "adulto",
+        "para": "Riesgo de evento grave"
+      },
+      {
+        "id": "canadian-sincope",
+        "poblacion": "adulto",
+        "para": "Riesgo de evento grave a 30 días"
+      },
+      {
+        "id": "qtc",
+        "poblacion": "adulto",
+        "para": "QT en el ECG"
+      },
+      {
+        "id": "cha2ds2-vasc",
+        "para": "Si se diagnostica fibrilación auricular"
+      }
+    ],
+    "patologias": [],
+    "revisado": false
+  },
+  {
+    "id": "sangrado-primer-trimestre",
+    "nombre": "Sangrado del primer trimestre",
+    "sinonimos": [
+      "metrorragia del primer trimestre",
+      "amenaza de aborto",
+      "aborto",
+      "embarazo ectópico",
+      "sangrado embarazo"
+    ],
+    "ambito": ["gineco-obstetrico"],
+    "alcance": "Embarazada del primer trimestre (hasta 12 6/7 semanas) con sangrado vaginal.",
+    "fuentes": {
+      "acog193": {
+        "cita": "ACOG Practice Bulletin No. 193: Tubal Ectopic Pregnancy. Obstet Gynecol 2018;131(3):e91-e103",
+        "año": 2018
+      },
+      "acog200": {
+        "cita": "ACOG Practice Bulletin No. 200: Early Pregnancy Loss. Obstet Gynecol 2018;132(5):e197-e207",
+        "año": 2018
+      }
+    },
+    "diferenciales": [
+      {
+        "nombre": "Embarazo ectópico",
+        "gravedad": "riesgo-vital",
+        "claves": "Inestable: urgencia quirúrgica.",
+        "fuente": "acog193"
+      },
+      {
+        "nombre": "Aborto séptico",
+        "gravedad": "riesgo-vital",
+        "fuente": null
+      },
+      {
+        "nombre": "Aborto incompleto o en curso",
+        "gravedad": "urgente",
+        "fuente": "acog200"
+      },
+      {
+        "nombre": "Enfermedad trofoblástica gestacional",
+        "gravedad": "urgente",
+        "fuente": null
+      },
+      {
+        "nombre": "Amenaza de aborto",
+        "gravedad": "no-urgente",
+        "fuente": "acog200"
+      },
+      {
+        "nombre": "Aborto completo",
+        "gravedad": "no-urgente",
+        "fuente": "acog200"
+      },
+      {
+        "nombre": "Causas cervicales o vaginales",
+        "gravedad": "no-urgente",
+        "fuente": null
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "inestable",
+        "texto": "Inestabilidad hemodinámica o signos de rotura",
+        "sugiere": "Embarazo ectópico roto: cirugía urgente",
+        "fuente": "acog193"
+      },
+      {
+        "id": "dolor",
+        "texto": "Dolor abdominal o pélvico",
+        "fuente": "acog193"
+      },
+      {
+        "id": "utero-vacio",
+        "texto": "Útero vacío en ecografía transvaginal con β-hCG alta (la zona discriminatoria no es confiable: no decidir con un solo valor)",
+        "sugiere": "Embarazo ectópico o de ubicación desconocida",
+        "fuente": "acog193"
+      },
+      {
+        "id": "fiebre",
+        "texto": "Fiebre o flujo de mal olor",
+        "sugiere": "Aborto séptico",
+        "fuente": null
+      }
+    ],
+    "examenes": [
+      {
+        "texto": "β-hCG cuantitativa, seriada si el embarazo es de ubicación desconocida",
+        "fuente": "acog193"
+      },
+      {
+        "texto": "Ecografía transvaginal",
+        "fuente": "acog200"
+      },
+      {
+        "texto": "Hemograma, grupo sanguíneo y Rh",
+        "fuente": "acog200"
+      },
+      {
+        "texto": "Profilaxis anti-D si es Rh negativo: según la guía local [completar]",
+        "fuente": "acog200"
+      }
+    ],
+    "calculadoras": [
+      {
+        "id": "indice-shock",
+        "para": "Gravedad de la hemorragia"
+      },
+      {
+        "id": "eg-fur",
+        "para": "Edad gestacional"
+      },
+      {
+        "id": "eg-eco",
+        "para": "Edad gestacional por ecografía"
+      }
+    ],
+    "patologias": [],
+    "revisado": false
+  },
+  {
+    "id": "tec",
+    "nombre": "Traumatismo encefalocraneano (TEC)",
+    "sinonimos": [
+      "tec",
+      "golpe en la cabeza",
+      "trauma craneal",
+      "traumatismo de cráneo",
+      "contusión craneana"
+    ],
+    "ambito": ["adulto", "pediatrico"],
+    "alcance": "Adulto (regla canadiense de TC, desde los 16 años) y niño (PECARN, NICE). Entre 15 y 16 años la app muestra lo de adultos, pero la regla canadiense no aplica.",
+    "fuentes": {
+      "stiell": {
+        "cita": "Stiell IG, et al. The Canadian CT Head Rule for patients with minor head injury. Lancet 2001;357:1391-1396",
+        "año": 2001
+      },
+      "kuppermann": {
+        "cita": "Kuppermann N, et al. Identification of children at very low risk of clinically-important brain injuries after head trauma (PECARN). Lancet 2009;374:1160-1170",
+        "año": 2009
+      },
+      "ng232": {
+        "cita": "NICE NG232. Head injury: assessment and early management",
+        "año": 2023,
+        "url": "https://www.nice.org.uk/guidance/ng232"
+      },
+      "cg176": {
+        "cita": "NICE CG176. Head injury: assessment and early management (versión 2014; reemplazada por NG232 en 2023: verificar vigencia de los umbrales pediátricos)",
+        "año": 2014
+      }
+    },
+    "diferenciales": [
+      {
+        "nombre": "Hematoma epidural",
+        "gravedad": "riesgo-vital",
+        "fuente": "ng232"
+      },
+      {
+        "nombre": "Hematoma subdural agudo",
+        "gravedad": "riesgo-vital",
+        "fuente": "ng232"
+      },
+      {
+        "nombre": "Contusión o hemorragia intraparenquimatosa",
+        "gravedad": "riesgo-vital",
+        "fuente": "ng232"
+      },
+      {
+        "nombre": "Lesión de columna cervical asociada",
+        "gravedad": "riesgo-vital",
+        "fuente": "ng232"
+      },
+      {
+        "nombre": "Fractura de cráneo (deprimida o de base)",
+        "gravedad": "urgente",
+        "fuente": "ng232"
+      },
+      {
+        "nombre": "TEC leve sin lesión intracraneal (conmoción)",
+        "gravedad": "no-urgente",
+        "fuente": "ng232"
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "gcs-2h",
+        "texto": "GCS < 15 a las 2 horas del trauma",
+        "poblacion": "adulto",
+        "fuente": "stiell"
+      },
+      {
+        "id": "fractura-abierta",
+        "texto": "Sospecha de fractura de cráneo abierta o deprimida",
+        "poblacion": "adulto",
+        "fuente": "stiell"
+      },
+      {
+        "id": "fractura-base",
+        "texto": "Signos de fractura de base de cráneo (hemotímpano, ojos de mapache, otorraquia o rinorraquia, signo de Battle)",
+        "poblacion": "adulto",
+        "fuente": "stiell"
+      },
+      {
+        "id": "vomitos",
+        "texto": "Vómitos (2 o más episodios)",
+        "poblacion": "adulto",
+        "fuente": "stiell"
+      },
+      {
+        "id": "edad-65",
+        "texto": "Edad ≥ 65 años",
+        "poblacion": "adulto",
+        "fuente": "stiell"
+      },
+      {
+        "id": "amnesia",
+        "texto": "Amnesia retrógrada ≥ 30 minutos",
+        "poblacion": "adulto",
+        "fuente": "stiell"
+      },
+      {
+        "id": "mecanismo",
+        "texto": "Mecanismo peligroso (atropello, eyección del vehículo, caída de > 0,9 m o 5 escalones)",
+        "poblacion": "adulto",
+        "fuente": "stiell"
+      },
+      {
+        "id": "anticoagulado",
+        "texto": "Uso de anticoagulantes (excluido de la regla canadiense)",
+        "sugiere": "TC según NICE",
+        "poblacion": "adulto",
+        "fuente": "ng232"
+      },
+      {
+        "id": "gcs-ped",
+        "texto": "GCS < 14 en la evaluación inicial (< 15 en menores de 1 año)",
+        "sugiere": "TC dentro de 1 hora",
+        "poblacion": "pediatrico",
+        "fuente": "cg176"
+      },
+      {
+        "id": "gcs-2h-ped",
+        "texto": "GCS < 15 a las 2 horas del trauma",
+        "sugiere": "TC dentro de 1 hora",
+        "poblacion": "pediatrico",
+        "fuente": "cg176"
+      },
+      {
+        "id": "fractura-ped",
+        "texto": "Sospecha de fractura abierta o deprimida, o fontanela tensa",
+        "sugiere": "TC dentro de 1 hora",
+        "poblacion": "pediatrico",
+        "fuente": "cg176"
+      },
+      {
+        "id": "fractura-base-ped",
+        "texto": "Signos de fractura de base de cráneo",
+        "sugiere": "TC dentro de 1 hora",
+        "poblacion": "pediatrico",
+        "fuente": "cg176"
+      },
+      {
+        "id": "convulsion",
+        "texto": "Convulsión postraumática",
+        "sugiere": "TC dentro de 1 hora",
+        "fuente": "ng232"
+      },
+      {
+        "id": "focal",
+        "texto": "Déficit neurológico focal",
+        "sugiere": "TC dentro de 1 hora",
+        "fuente": "ng232"
+      },
+      {
+        "id": "maltrato",
+        "texto": "Sospecha de lesión no accidental",
+        "sugiere": "TC dentro de 1 hora",
+        "poblacion": "pediatrico",
+        "fuente": "cg176"
+      },
+      {
+        "id": "hematoma-lactante",
+        "texto": "Menor de 1 año con hematoma, aumento de volumen o herida > 5 cm en la cabeza",
+        "sugiere": "TC dentro de 1 hora",
+        "poblacion": "pediatrico",
+        "fuente": "cg176"
+      }
+    ],
+    "examenes": [
+      {
+        "texto": "TC de cerebro sin contraste según la regla canadiense de TC",
+        "cuando": "≥ 16 años, GCS 13–15 con pérdida de conciencia, amnesia o desorientación; excluye anticoagulados y convulsión postraumática",
+        "poblacion": "adulto",
+        "fuente": "stiell"
+      },
+      {
+        "texto": "TC de cerebro según PECARN",
+        "cuando": "GCS 14–15",
+        "poblacion": "pediatrico",
+        "fuente": "kuppermann"
+      },
+      {
+        "texto": "Evaluación de columna cervical",
+        "fuente": "ng232"
+      }
+    ],
+    "calculadoras": [
+      {
+        "id": "glasgow",
+        "poblacion": "adulto",
+        "para": "Nivel de conciencia"
+      },
+      {
+        "id": "canadian-ct-head",
+        "poblacion": "adulto",
+        "para": "Indicación de TC"
+      },
+      {
+        "id": "canadian-c-spine",
+        "poblacion": "adulto",
+        "para": "Imagen de columna cervical"
+      },
+      {
+        "id": "nexus",
+        "para": "Imagen de columna cervical"
+      },
+      {
+        "id": "ich-score",
+        "poblacion": "adulto",
+        "para": "Si hay hemorragia intracerebral"
+      },
+      {
+        "id": "glasgow-ped",
+        "poblacion": "pediatrico",
+        "para": "Nivel de conciencia"
+      },
+      {
+        "id": "pecarn-tec",
+        "poblacion": "pediatrico",
+        "para": "Indicación de TC"
+      }
+    ],
+    "patologias": [],
+    "revisado": false
+  },
+  {
+    "id": "convulsion",
+    "nombre": "Convulsión",
+    "sinonimos": [
+      "crisis convulsiva",
+      "crisis epiléptica",
+      "epilepsia",
+      "convulsión febril",
+      "status epiléptico"
+    ],
+    "ambito": ["adulto", "pediatrico"],
+    "alcance": "Adulto con crisis convulsiva y niño con convulsión febril simple.",
+    "fuentes": {
+      "acep": {
+        "cita": "ACEP Clinical Policy: Critical issues in the evaluation and management of adult patients presenting to the emergency department with seizures. Ann Emerg Med 2004;43:605-625",
+        "año": 2004
+      },
+      "glauser": {
+        "cita": "Glauser T, et al. Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus in Children and Adults (American Epilepsy Society). Epilepsy Curr 2016;16(1):48-61",
+        "año": 2016
+      },
+      "aapfs": {
+        "cita": "Subcommittee on Febrile Seizures (AAP). Neurodiagnostic evaluation of the child with a simple febrile seizure. Pediatrics 2011;127(2):389-394",
+        "año": 2011
+      },
+      "acog222": {
+        "cita": "ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia. Obstet Gynecol 2020;135(6):e237-e260",
+        "año": 2020
+      },
+      "esc": {
+        "cita": "Brignole M, et al. 2018 ESC Guidelines for the diagnosis and management of syncope. Eur Heart J 2018;39:1883-1948",
+        "año": 2018,
+        "url": "https://doi.org/10.1093/eurheartj/ehy037"
+      }
+    },
+    "diferenciales": [
+      {
+        "nombre": "Estado epiléptico",
+        "gravedad": "riesgo-vital",
+        "claves": "Crisis ≥ 5 minutos o crisis repetidas sin recuperar la conciencia.",
+        "fuente": "glauser"
+      },
+      {
+        "nombre": "Hipoglicemia",
+        "gravedad": "riesgo-vital",
+        "fuente": "acep"
+      },
+      {
+        "nombre": "Hiponatremia",
+        "gravedad": "riesgo-vital",
+        "fuente": "acep"
+      },
+      {
+        "nombre": "Eclampsia",
+        "gravedad": "riesgo-vital",
+        "claves": "Embarazo > 20 semanas o puerperio.",
+        "fuente": "acog222"
+      },
+      {
+        "nombre": "Infección del SNC",
+        "gravedad": "riesgo-vital",
+        "claves": "Signos meníngeos.",
+        "fuente": null
+      },
+      {
+        "nombre": "Lesión estructural aguda (ACV, hemorragia, tumor, TEC)",
+        "gravedad": "riesgo-vital",
+        "fuente": "acep"
+      },
+      {
+        "nombre": "Intoxicación o síndrome de abstinencia",
+        "gravedad": "urgente",
+        "fuente": null
+      },
+      {
+        "nombre": "Síncope convulsivo",
+        "gravedad": "no-urgente",
+        "fuente": "esc"
+      },
+      {
+        "nombre": "Convulsión febril simple",
+        "gravedad": "no-urgente",
+        "claves": "6 a 60 meses, neurológicamente sano; generalizada, < 15 minutos, sin recurrencia en 24 horas y vuelve a su estado basal.",
+        "poblacion": "pediatrico",
+        "fuente": "aapfs"
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "status",
+        "texto": "Crisis ≥ 5 minutos o crisis repetidas sin recuperar la conciencia",
+        "sugiere": "Estado epiléptico",
+        "fuente": "glauser"
+      },
+      {
+        "id": "embarazo",
+        "texto": "Embarazo > 20 semanas o puerperio",
+        "sugiere": "Eclampsia",
+        "fuente": "acog222"
+      },
+      {
+        "id": "meningeos",
+        "texto": "Fiebre con signos meníngeos",
+        "sugiere": "Infección del SNC",
+        "poblacion": "pediatrico",
+        "fuente": "aapfs"
+      },
+      {
+        "id": "inmuno",
+        "texto": "Inmunosupresión",
+        "sugiere": "Punción lumbar tras TC",
+        "fuente": "acep"
+      },
+      {
+        "id": "no-recupera",
+        "texto": "No recupera su estado basal o déficit focal",
+        "fuente": null
+      }
+    ],
+    "examenes": [
+      {
+        "texto": "Glicemia capilar inmediata",
+        "fuente": "acep"
+      },
+      {
+        "texto": "Sodio plasmático",
+        "cuando": "Adulto con primera crisis sin otra causa",
+        "fuente": "acep"
+      },
+      {
+        "texto": "Test de embarazo",
+        "cuando": "Mujer en edad fértil",
+        "fuente": "acep"
+      },
+      {
+        "texto": "Neuroimagen (TC)",
+        "cuando": "Primera crisis en adulto",
+        "fuente": "acep"
+      },
+      {
+        "texto": "Punción lumbar después de la TC",
+        "cuando": "Inmunosupresión",
+        "fuente": "acep"
+      },
+      {
+        "texto": "Convulsión febril simple: no se recomiendan EEG, neuroimagen ni exámenes de sangre de rutina",
+        "poblacion": "pediatrico",
+        "fuente": "aapfs"
+      },
+      {
+        "texto": "Punción lumbar si hay signos meníngeos",
+        "poblacion": "pediatrico",
+        "fuente": "aapfs"
+      },
+      {
+        "texto": "Punción lumbar como opción entre 6 y 12 meses sin vacunas Hib o neumocócica al día (o estado desconocido), o con antibiótico previo",
+        "poblacion": "pediatrico",
+        "fuente": "aapfs"
+      }
+    ],
+    "calculadoras": [
+      {
+        "id": "glasgow",
+        "poblacion": "adulto",
+        "para": "Nivel de conciencia"
+      },
+      {
+        "id": "glasgow-ped",
+        "poblacion": "pediatrico",
+        "para": "Nivel de conciencia"
+      },
+      {
+        "id": "na-corregido",
+        "para": "Sodio en hiperglicemia"
+      }
+    ],
+    "patologias": [],
+    "nota": "Exámenes de adultos: política ACEP 2004; la de 2014 no los reevaluó. Tratamiento farmacológico de la crisis: aún no está en Fármacos por patología [TODO].",
+    "revisado": false
+  }
+]

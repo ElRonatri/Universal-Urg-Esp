@@ -1,0 +1,918 @@
+{
+  "paracetamol": {
+    "año": null,
+    "revisado": false
+  },
+  "ibuprofeno": {
+    "año": null,
+    "revisado": false
+  },
+  "amoxicilina": {
+    "año": null,
+    "revisado": false
+  },
+  "azitromicina": {
+    "año": null,
+    "revisado": false
+  },
+  "cefalexina": {
+    "año": null,
+    "revisado": false
+  },
+  "ondansetron": {
+    "año": null,
+    "revisado": false
+  },
+  "difenhidramina": {
+    "año": null,
+    "revisado": false
+  },
+  "prednisolona": {
+    "año": null,
+    "revisado": false
+  },
+  "dexametasona": {
+    "año": null,
+    "revisado": false
+  },
+  "ketorolaco": {
+    "año": null,
+    "revisado": false
+  },
+  "celecoxib": {
+    "año": null,
+    "revisado": false
+  },
+  "alfentanilo": {
+    "año": null,
+    "revisado": false
+  },
+  "codeina": {
+    "año": null,
+    "revisado": false
+  },
+  "fentanilo": {
+    "año": null,
+    "revisado": false
+  },
+  "hidrocodona-oxicodona": {
+    "año": null,
+    "revisado": false
+  },
+  "hidromorfona": {
+    "año": null,
+    "revisado": false
+  },
+  "meperidina": {
+    "año": null,
+    "revisado": false
+  },
+  "metadona": {
+    "año": null,
+    "revisado": false
+  },
+  "morfina": {
+    "año": null,
+    "revisado": false
+  },
+  "remifentanilo": {
+    "año": null,
+    "revisado": false
+  },
+  "sufentanilo": {
+    "año": null,
+    "revisado": false
+  },
+  "nalbufina": {
+    "año": null,
+    "revisado": false
+  },
+  "ampicilina": {
+    "año": null,
+    "revisado": false
+  },
+  "cefazolina": {
+    "año": null,
+    "revisado": false
+  },
+  "clindamicina": {
+    "año": null,
+    "revisado": false
+  },
+  "gentamicina": {
+    "año": null,
+    "revisado": false
+  },
+  "metronidazol": {
+    "año": null,
+    "revisado": false
+  },
+  "vancomicina": {
+    "año": null,
+    "revisado": false
+  },
+  "unasyn": {
+    "año": null,
+    "revisado": false
+  },
+  "zosyn": {
+    "año": null,
+    "revisado": false
+  },
+  "granisetron": {
+    "año": null,
+    "revisado": false
+  },
+  "metoclopramida": {
+    "año": null,
+    "revisado": false
+  },
+  "omeprazol": {
+    "año": null,
+    "revisado": false
+  },
+  "proclorperazina": {
+    "año": null,
+    "revisado": false
+  },
+  "prometazina": {
+    "año": null,
+    "revisado": false
+  },
+  "trimetobenzamida": {
+    "año": null,
+    "revisado": false
+  },
+  "hidroxizina": {
+    "año": null,
+    "revisado": false
+  },
+  "dexclorfeniramina": {
+    "año": null,
+    "revisado": false
+  },
+  "ketotifeno": {
+    "año": null,
+    "revisado": false
+  },
+  "cetirizina": {
+    "año": null,
+    "revisado": false
+  },
+  "desloratadina": {
+    "año": null,
+    "revisado": false
+  },
+  "ebastina": {
+    "año": null,
+    "revisado": false
+  },
+  "levocetirizina": {
+    "año": null,
+    "revisado": false
+  },
+  "loratadina": {
+    "año": null,
+    "revisado": false
+  },
+  "mequitazina": {
+    "año": null,
+    "revisado": false
+  },
+  "rupatadina": {
+    "año": null,
+    "revisado": false
+  },
+  "hidrocortisona": {
+    "año": null,
+    "revisado": false
+  },
+  "metilprednisolona": {
+    "año": null,
+    "revisado": false
+  },
+  "albuterol": {
+    "año": null,
+    "revisado": false
+  },
+  "aminofilina": {
+    "año": null,
+    "revisado": false
+  },
+  "epinefrina-sc": {
+    "año": null,
+    "revisado": false
+  },
+  "epinefrina-racemica": {
+    "año": null,
+    "revisado": false
+  },
+  "isoproterenol": {
+    "año": null,
+    "revisado": false
+  },
+  "metaproterenol": {
+    "año": null,
+    "revisado": false
+  },
+  "terbutalina": {
+    "año": null,
+    "revisado": false
+  },
+  "bisacodilo": {
+    "año": null,
+    "revisado": false
+  },
+  "docusato": {
+    "año": null,
+    "revisado": false
+  },
+  "senna": {
+    "año": null,
+    "revisado": false
+  },
+  "diazepam": {
+    "año": null,
+    "revisado": false
+  },
+  "lorazepam": {
+    "año": null,
+    "revisado": false
+  },
+  "fenobarbital": {
+    "año": null,
+    "revisado": false
+  },
+  "fenitoina": {
+    "año": null,
+    "revisado": false
+  },
+  "captopril": {
+    "año": null,
+    "revisado": false
+  },
+  "diazoxido": {
+    "año": null,
+    "revisado": false
+  },
+  "hidralazina": {
+    "año": null,
+    "revisado": false
+  },
+  "labetalol": {
+    "año": null,
+    "revisado": false
+  },
+  "nifedipina": {
+    "año": null,
+    "revisado": false
+  },
+  "fentolamina": {
+    "año": null,
+    "revisado": false
+  },
+  "adenosina": {
+    "año": null,
+    "revisado": false
+  },
+  "amiodarona": {
+    "año": null,
+    "revisado": false
+  },
+  "amrinona": {
+    "año": null,
+    "revisado": false
+  },
+  "aprotinina": {
+    "año": null,
+    "revisado": false
+  },
+  "digoxina": {
+    "año": null,
+    "revisado": false
+  },
+  "diltiazem": {
+    "año": null,
+    "revisado": false
+  },
+  "dopamina": {
+    "año": null,
+    "revisado": false
+  },
+  "dobutamina": {
+    "año": null,
+    "revisado": false
+  },
+  "epinefrina-infusion": {
+    "año": null,
+    "revisado": false
+  },
+  "norepinefrina": {
+    "año": null,
+    "revisado": false
+  },
+  "esmolol": {
+    "año": null,
+    "revisado": false
+  },
+  "lidocaina-antiarritmico": {
+    "año": null,
+    "revisado": false
+  },
+  "sulfato-magnesio": {
+    "año": null,
+    "revisado": false
+  },
+  "milrinona": {
+    "año": null,
+    "revisado": false
+  },
+  "nitroglicerina": {
+    "año": null,
+    "revisado": false
+  },
+  "nitroprusiato": {
+    "año": null,
+    "revisado": false
+  },
+  "pge1": {
+    "año": null,
+    "revisado": false
+  },
+  "fenilefrina": {
+    "año": null,
+    "revisado": false
+  },
+  "procainamida": {
+    "año": null,
+    "revisado": false
+  },
+  "propranolol": {
+    "año": null,
+    "revisado": false
+  },
+  "vasopresina": {
+    "año": null,
+    "revisado": false
+  },
+  "verapamilo": {
+    "año": null,
+    "revisado": false
+  },
+  "espironolactona": {
+    "año": null,
+    "revisado": false
+  },
+  "clorotiazida": {
+    "año": null,
+    "revisado": false
+  },
+  "furosemida": {
+    "año": null,
+    "revisado": false
+  },
+  "manitol": {
+    "año": null,
+    "revisado": false
+  },
+  "hidrato-cloral": {
+    "año": null,
+    "revisado": false
+  },
+  "clonidina-sedacion": {
+    "año": null,
+    "revisado": false
+  },
+  "etomidato": {
+    "año": null,
+    "revisado": false
+  },
+  "haloperidol": {
+    "año": null,
+    "revisado": false
+  },
+  "ketamina": {
+    "año": null,
+    "revisado": false
+  },
+  "metohexital": {
+    "año": null,
+    "revisado": false
+  },
+  "midazolam": {
+    "año": null,
+    "revisado": false
+  },
+  "pentobarbital": {
+    "año": null,
+    "revisado": false
+  },
+  "propofol": {
+    "año": null,
+    "revisado": false
+  },
+  "tiopental": {
+    "año": null,
+    "revisado": false
+  },
+  "cisatracurio": {
+    "año": null,
+    "revisado": false
+  },
+  "metubina": {
+    "año": null,
+    "revisado": false
+  },
+  "mivacurio": {
+    "año": null,
+    "revisado": false
+  },
+  "pancuronio": {
+    "año": null,
+    "revisado": false
+  },
+  "rocuronio": {
+    "año": null,
+    "revisado": false
+  },
+  "succinilcolina": {
+    "año": null,
+    "revisado": false
+  },
+  "vecuronio": {
+    "año": null,
+    "revisado": false
+  },
+  "atropina-reversion": {
+    "año": null,
+    "revisado": false
+  },
+  "edrofonio": {
+    "año": null,
+    "revisado": false
+  },
+  "flumazenil": {
+    "año": null,
+    "revisado": false
+  },
+  "glicopirrolato": {
+    "año": null,
+    "revisado": false
+  },
+  "naloxona": {
+    "año": null,
+    "revisado": false
+  },
+  "neostigmina": {
+    "año": null,
+    "revisado": false
+  },
+  "fisostigmina": {
+    "año": null,
+    "revisado": false
+  },
+  "atropina-paro": {
+    "año": null,
+    "revisado": false
+  },
+  "bicarbonato": {
+    "año": null,
+    "revisado": false
+  },
+  "cloruro-calcio": {
+    "año": null,
+    "revisado": false
+  },
+  "gluconato-calcio": {
+    "año": null,
+    "revisado": false
+  },
+  "dextrosa": {
+    "año": null,
+    "revisado": false
+  },
+  "efedrina": {
+    "año": null,
+    "revisado": false
+  },
+  "epinefrina-paro": {
+    "año": null,
+    "revisado": false
+  },
+  "dantroleno": {
+    "año": null,
+    "revisado": false
+  },
+  "heparina": {
+    "año": null,
+    "revisado": false
+  },
+  "insulina-infusion": {
+    "año": null,
+    "revisado": false
+  },
+  "amoxicilina-clavulanico": {
+    "año": null,
+    "revisado": false
+  },
+  "cefadroxilo": {
+    "año": null,
+    "revisado": false
+  },
+  "cefixima": {
+    "año": null,
+    "revisado": false
+  },
+  "cefpodoxima": {
+    "año": null,
+    "revisado": false
+  },
+  "cefuroxima-axetilo": {
+    "año": null,
+    "revisado": false
+  },
+  "ciprofloxacino": {
+    "año": null,
+    "revisado": false
+  },
+  "claritromicina": {
+    "año": null,
+    "revisado": false
+  },
+  "cloxacilina": {
+    "año": null,
+    "revisado": false
+  },
+  "cotrimoxazol": {
+    "año": null,
+    "revisado": false
+  },
+  "trimetoprim": {
+    "año": null,
+    "revisado": false
+  },
+  "doxiciclina": {
+    "año": null,
+    "revisado": false
+  },
+  "eritromicina": {
+    "año": null,
+    "revisado": false
+  },
+  "fosfomicina": {
+    "año": null,
+    "revisado": false
+  },
+  "fosfomicina-trometamol": {
+    "año": null,
+    "revisado": false
+  },
+  "josamicina": {
+    "año": null,
+    "revisado": false
+  },
+  "midecamicina": {
+    "año": null,
+    "revisado": false
+  },
+  "nitrofurantoina": {
+    "año": null,
+    "revisado": false
+  },
+  "penicilina-g": {
+    "año": null,
+    "revisado": false
+  },
+  "penicilina-g-benzatina": {
+    "año": null,
+    "revisado": false
+  },
+  "penicilina-v": {
+    "año": null,
+    "revisado": false
+  },
+  "rifampicina": {
+    "año": null,
+    "revisado": false
+  },
+  "isoniacida": {
+    "año": null,
+    "revisado": false
+  },
+  "pirazinamida": {
+    "año": null,
+    "revisado": false
+  },
+  "etambutol": {
+    "año": null,
+    "revisado": false
+  },
+  "sulfadiazina": {
+    "año": null,
+    "revisado": false
+  },
+  "linezolid": {
+    "año": null,
+    "revisado": false
+  },
+  "telitromicina": {
+    "año": null,
+    "revisado": false
+  },
+  "amikacina": {
+    "año": null,
+    "revisado": false
+  },
+  "cefepima": {
+    "año": null,
+    "revisado": false
+  },
+  "cefonicid": {
+    "año": null,
+    "revisado": false
+  },
+  "cefotaxima": {
+    "año": null,
+    "revisado": false
+  },
+  "ceftazidima": {
+    "año": null,
+    "revisado": false
+  },
+  "ceftibuteno": {
+    "año": null,
+    "revisado": false
+  },
+  "ceftriaxona": {
+    "año": null,
+    "revisado": false
+  },
+  "cefuroxima": {
+    "año": null,
+    "revisado": false
+  },
+  "ertapenem": {
+    "año": null,
+    "revisado": false
+  },
+  "imipenem": {
+    "año": null,
+    "revisado": false
+  },
+  "meropenem": {
+    "año": null,
+    "revisado": false
+  },
+  "estreptomicina": {
+    "año": null,
+    "revisado": false
+  },
+  "teicoplanina": {
+    "año": null,
+    "revisado": false
+  },
+  "tobramicina": {
+    "año": null,
+    "revisado": false
+  },
+  "amikacina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "ampicilina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "aztreonam-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "cefazolina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "cefepima-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "cefotaxima-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "cefoxitina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "ceftazidima-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "ceftriaxona-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "ciprofloxacino-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "clindamicina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "cloxacilina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "eritromicina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "imipenem-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "linezolid-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "meropenem-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "metronidazol-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "mupirocina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "penicilina-g-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "piperacilina-tazobactam-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "rifampicina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "teicoplanina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "tobramicina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "vancomicina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "anfotericina-b-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "anfotericina-b-liposomal-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "caspofungina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "fluconazol-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "flucitosina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "micafungina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "aciclovir-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "ganciclovir-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "lamivudina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "nevirapina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "valganciclovir-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "zidovudina-neonatal": {
+    "año": null,
+    "revisado": false
+  },
+  "aztreonam": {
+    "año": null,
+    "revisado": false
+  },
+  "colistina": {
+    "año": null,
+    "revisado": false
+  },
+  "daptomicina": {
+    "año": null,
+    "revisado": false
+  },
+  "levofloxacino": {
+    "año": null,
+    "revisado": false
+  },
+  "moxifloxacino": {
+    "año": null,
+    "revisado": false
+  },
+  "rifaximina": {
+    "año": null,
+    "revisado": false
+  },
+  "tigeciclina": {
+    "año": null,
+    "revisado": false
+  },
+  "anfotericina-b-desoxicolato": {
+    "año": null,
+    "revisado": false
+  },
+  "anfotericina-b-liposomal": {
+    "año": null,
+    "revisado": false
+  },
+  "anidulafungina": {
+    "año": null,
+    "revisado": false
+  },
+  "caspofungina": {
+    "año": null,
+    "revisado": false
+  },
+  "fluconazol": {
+    "año": null,
+    "revisado": false
+  },
+  "isavuconazol": {
+    "año": null,
+    "revisado": false
+  },
+  "ketoconazol": {
+    "año": null,
+    "revisado": false
+  },
+  "posaconazol": {
+    "año": null,
+    "revisado": false
+  },
+  "terbinafina": {
+    "año": null,
+    "revisado": false
+  },
+  "tinidazol": {
+    "año": null,
+    "revisado": false
+  },
+  "voriconazol": {
+    "año": null,
+    "revisado": false
+  },
+  "aciclovir": {
+    "año": null,
+    "revisado": false
+  },
+  "cidofovir": {
+    "año": null,
+    "revisado": false
+  },
+  "foscarnet": {
+    "año": null,
+    "revisado": false
+  },
+  "ganciclovir": {
+    "año": null,
+    "revisado": false
+  },
+  "valaciclovir": {
+    "año": null,
+    "revisado": false
+  },
+  "valganciclovir": {
+    "año": null,
+    "revisado": false
+  }
+}

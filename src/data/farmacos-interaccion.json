@@ -1,0 +1,671 @@
+[
+  {
+    "id": "azitromicina",
+    "nombre": "Azitromicina",
+    "sinonimos": [],
+    "grupos": ["macrolido"],
+    "efectos": [
+      {
+        "efecto": "qt",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: Azithromycin (Zithromax or Zmax) and the risk of potentially fatal heart rhythms (12-03-2013)",
+          "año": 2013,
+          "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-azithromycin-zithromax-or-zmax-and-risk-potentially-fatal-heart-rhythms"
+        }
+      }
+    ]
+  },
+  {
+    "id": "claritromicina",
+    "nombre": "Claritromicina",
+    "sinonimos": [],
+    "grupos": ["macrolido", "inhibidor-cyp3a4-potente"],
+    "efectos": []
+  },
+  {
+    "id": "ondansetron",
+    "nombre": "Ondansetrón",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": [
+      {
+        "efecto": "qt",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: New information regarding QT prolongation with ondansetron (Zofran) (29-06-2012)",
+          "año": 2012
+        }
+      }
+    ],
+    "nota": "La comunicación FDA 2012 se refiere a la dosis IV de 32 mg; el riesgo es dependiente de la dosis."
+  },
+  {
+    "id": "haloperidol",
+    "nombre": "Haloperidol",
+    "sinonimos": [],
+    "grupos": ["antipsicotico"],
+    "efectos": [
+      {
+        "efecto": "qt",
+        "fuente": {
+          "cita": "FDA Information for Healthcare Professionals: Haloperidol (marketed as Haldol) — QT prolongation and torsades de pointes with intravenous use (09-2007)",
+          "año": 2007
+        }
+      }
+    ],
+    "nota": "La alerta FDA de QT se refiere al uso intravenoso."
+  },
+  {
+    "id": "domperidona",
+    "nombre": "Domperidona",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": [
+      {
+        "efecto": "qt",
+        "fuente": {
+          "cita": "EMA/PRAC: Restrictions on the use of domperidone-containing medicines (riesgo cardíaco; 2014)",
+          "año": 2014
+        }
+      }
+    ]
+  },
+  {
+    "id": "hidroxicloroquina",
+    "nombre": "Hidroxicloroquina",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": [
+      {
+        "efecto": "qt",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA cautions against use of hydroxychloroquine or chloroquine for COVID-19 outside of the hospital setting or a clinical trial due to risk of heart rhythm problems (24-04-2020)",
+          "año": 2020
+        }
+      }
+    ]
+  },
+  {
+    "id": "citalopram",
+    "nombre": "Citalopram",
+    "sinonimos": [],
+    "grupos": ["isrs"],
+    "efectos": [
+      {
+        "efecto": "qt",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: Abnormal heart rhythms associated with high doses of Celexa (citalopram hydrobromide) (24-08-2011)",
+          "año": 2011
+        }
+      },
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Public Health Advisory: Combined use of 5-hydroxytryptamine receptor agonists (triptans), SSRIs or SNRIs may result in life-threatening serotonin syndrome (19-07-2006)",
+          "año": 2006
+        }
+      }
+    ],
+    "nota": "QT dependiente de la dosis (FDA 2011: no superar 40 mg/día)."
+  },
+  {
+    "id": "escitalopram",
+    "nombre": "Escitalopram",
+    "sinonimos": [],
+    "grupos": ["isrs"],
+    "efectos": [
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Public Health Advisory: Combined use of 5-hydroxytryptamine receptor agonists (triptans), SSRIs or SNRIs may result in life-threatening serotonin syndrome (19-07-2006)",
+          "año": 2006
+        }
+      }
+    ]
+  },
+  {
+    "id": "sertralina",
+    "nombre": "Sertralina",
+    "sinonimos": [],
+    "grupos": ["isrs"],
+    "efectos": [
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Public Health Advisory: Combined use of 5-hydroxytryptamine receptor agonists (triptans), SSRIs or SNRIs may result in life-threatening serotonin syndrome (19-07-2006)",
+          "año": 2006
+        }
+      }
+    ]
+  },
+  {
+    "id": "fluoxetina",
+    "nombre": "Fluoxetina",
+    "sinonimos": [],
+    "grupos": ["isrs"],
+    "efectos": [
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Public Health Advisory: Combined use of 5-hydroxytryptamine receptor agonists (triptans), SSRIs or SNRIs may result in life-threatening serotonin syndrome (19-07-2006)",
+          "año": 2006
+        }
+      }
+    ]
+  },
+  {
+    "id": "paroxetina",
+    "nombre": "Paroxetina",
+    "sinonimos": [],
+    "grupos": ["isrs"],
+    "efectos": [
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Public Health Advisory: Combined use of 5-hydroxytryptamine receptor agonists (triptans), SSRIs or SNRIs may result in life-threatening serotonin syndrome (19-07-2006)",
+          "año": 2006
+        }
+      }
+    ]
+  },
+  {
+    "id": "venlafaxina",
+    "nombre": "Venlafaxina",
+    "sinonimos": [],
+    "grupos": ["irsn"],
+    "efectos": [
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Public Health Advisory: Combined use of 5-hydroxytryptamine receptor agonists (triptans), SSRIs or SNRIs may result in life-threatening serotonin syndrome (19-07-2006)",
+          "año": 2006
+        }
+      }
+    ]
+  },
+  {
+    "id": "sumatriptan",
+    "nombre": "Sumatriptán",
+    "sinonimos": [],
+    "grupos": ["triptan"],
+    "efectos": [
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Public Health Advisory: Combined use of 5-hydroxytryptamine receptor agonists (triptans), SSRIs or SNRIs may result in life-threatening serotonin syndrome (19-07-2006)",
+          "año": 2006
+        }
+      }
+    ]
+  },
+  {
+    "id": "tramadol",
+    "nombre": "Tramadol",
+    "sinonimos": [],
+    "grupos": ["opioide"],
+    "efectos": [
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about several safety issues with opioid pain medicines; requires label changes (serotonin syndrome) (22-03-2016)",
+          "año": 2016
+        }
+      },
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning (31-08-2016)",
+          "año": 2016
+        }
+      }
+    ]
+  },
+  {
+    "id": "fentanilo",
+    "nombre": "Fentanilo",
+    "sinonimos": [],
+    "grupos": ["opioide"],
+    "efectos": [
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about several safety issues with opioid pain medicines; requires label changes (serotonin syndrome) (22-03-2016)",
+          "año": 2016
+        }
+      },
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning (31-08-2016)",
+          "año": 2016
+        }
+      }
+    ]
+  },
+  {
+    "id": "metadona",
+    "nombre": "Metadona",
+    "sinonimos": [],
+    "grupos": ["opioide"],
+    "efectos": [
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about several safety issues with opioid pain medicines; requires label changes (serotonin syndrome) (22-03-2016)",
+          "año": 2016
+        }
+      },
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning (31-08-2016)",
+          "año": 2016
+        }
+      },
+      {
+        "efecto": "qt",
+        "fuente": {
+          "cita": "FDA Public Health Advisory: Methadone use for pain control may result in death and life-threatening changes in breathing and heart beat (27-11-2006)",
+          "año": 2006
+        }
+      }
+    ]
+  },
+  {
+    "id": "morfina",
+    "nombre": "Morfina",
+    "sinonimos": [],
+    "grupos": ["opioide"],
+    "efectos": [
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning (31-08-2016)",
+          "año": 2016
+        }
+      }
+    ]
+  },
+  {
+    "id": "codeina",
+    "nombre": "Codeína",
+    "sinonimos": [],
+    "grupos": ["opioide"],
+    "efectos": [
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning (31-08-2016)",
+          "año": 2016
+        }
+      }
+    ]
+  },
+  {
+    "id": "diazepam",
+    "nombre": "Diazepam",
+    "sinonimos": [],
+    "grupos": ["benzodiazepina"],
+    "efectos": [
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning (31-08-2016)",
+          "año": 2016
+        }
+      }
+    ]
+  },
+  {
+    "id": "lorazepam",
+    "nombre": "Lorazepam",
+    "sinonimos": [],
+    "grupos": ["benzodiazepina"],
+    "efectos": [
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning (31-08-2016)",
+          "año": 2016
+        }
+      }
+    ]
+  },
+  {
+    "id": "midazolam",
+    "nombre": "Midazolam",
+    "sinonimos": [],
+    "grupos": ["benzodiazepina"],
+    "efectos": [
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning (31-08-2016)",
+          "año": 2016
+        }
+      }
+    ]
+  },
+  {
+    "id": "clonazepam",
+    "nombre": "Clonazepam",
+    "sinonimos": [],
+    "grupos": ["benzodiazepina"],
+    "efectos": [
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning (31-08-2016)",
+          "año": 2016
+        }
+      }
+    ]
+  },
+  {
+    "id": "alprazolam",
+    "nombre": "Alprazolam",
+    "sinonimos": [],
+    "grupos": ["benzodiazepina"],
+    "efectos": [
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning (31-08-2016)",
+          "año": 2016
+        }
+      }
+    ]
+  },
+  {
+    "id": "gabapentina",
+    "nombre": "Gabapentina",
+    "sinonimos": [],
+    "grupos": ["gabapentinoide"],
+    "efectos": [
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious breathing problems with seizure and nerve pain medicines gabapentin and pregabalin when used with CNS depressants (19-12-2019)",
+          "año": 2019
+        }
+      }
+    ]
+  },
+  {
+    "id": "pregabalina",
+    "nombre": "Pregabalina",
+    "sinonimos": [],
+    "grupos": ["gabapentinoide"],
+    "efectos": [
+      {
+        "efecto": "depresor-snc",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: FDA warns about serious breathing problems with seizure and nerve pain medicines gabapentin and pregabalin when used with CNS depressants (19-12-2019)",
+          "año": 2019
+        }
+      }
+    ]
+  },
+  {
+    "id": "linezolid",
+    "nombre": "Linezolid",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": [
+      {
+        "efecto": "serotoninergico",
+        "fuente": {
+          "cita": "FDA Drug Safety Communication: Serious CNS reactions possible when linezolid (Zyvox) is given to patients taking certain psychiatric medications (26-07-2011)",
+          "año": 2011
+        }
+      }
+    ]
+  },
+  {
+    "id": "ciprofloxacino",
+    "nombre": "Ciprofloxacino",
+    "sinonimos": ["cipro"],
+    "grupos": ["fluoroquinolona", "inhibidor-cyp1a2"],
+    "efectos": []
+  },
+  {
+    "id": "levofloxacino",
+    "nombre": "Levofloxacino",
+    "sinonimos": [],
+    "grupos": ["fluoroquinolona"],
+    "efectos": []
+  },
+  {
+    "id": "moxifloxacino",
+    "nombre": "Moxifloxacino",
+    "sinonimos": [],
+    "grupos": ["fluoroquinolona"],
+    "efectos": []
+  },
+  {
+    "id": "ibuprofeno",
+    "nombre": "Ibuprofeno",
+    "sinonimos": [],
+    "grupos": ["aine"],
+    "efectos": []
+  },
+  {
+    "id": "ketorolaco",
+    "nombre": "Ketorolaco",
+    "sinonimos": [],
+    "grupos": ["aine"],
+    "efectos": []
+  },
+  {
+    "id": "diclofenaco",
+    "nombre": "Diclofenaco",
+    "sinonimos": [],
+    "grupos": ["aine"],
+    "efectos": []
+  },
+  {
+    "id": "naproxeno",
+    "nombre": "Naproxeno",
+    "sinonimos": [],
+    "grupos": ["aine"],
+    "efectos": []
+  },
+  {
+    "id": "aspirina",
+    "nombre": "Ácido acetilsalicílico",
+    "sinonimos": ["aspirina", "aas"],
+    "grupos": ["aas"],
+    "efectos": [],
+    "nota": "No se incluye en el grupo AINE: los estudios citados no lo cubren [TODO interacciones con fuente]."
+  },
+  {
+    "id": "enalapril",
+    "nombre": "Enalapril",
+    "sinonimos": [],
+    "grupos": ["ieca"],
+    "efectos": []
+  },
+  {
+    "id": "captopril",
+    "nombre": "Captopril",
+    "sinonimos": [],
+    "grupos": ["ieca"],
+    "efectos": []
+  },
+  {
+    "id": "losartan",
+    "nombre": "Losartán",
+    "sinonimos": [],
+    "grupos": ["ara2"],
+    "efectos": []
+  },
+  {
+    "id": "espironolactona",
+    "nombre": "Espironolactona",
+    "sinonimos": [],
+    "grupos": ["ahorrador-potasio"],
+    "efectos": []
+  },
+  {
+    "id": "furosemida",
+    "nombre": "Furosemida",
+    "sinonimos": [],
+    "grupos": ["diuretico"],
+    "efectos": []
+  },
+  {
+    "id": "hidroclorotiazida",
+    "nombre": "Hidroclorotiazida",
+    "sinonimos": [],
+    "grupos": ["diuretico"],
+    "efectos": []
+  },
+  {
+    "id": "cotrimoxazol",
+    "nombre": "Cotrimoxazol (trimetoprim/sulfametoxazol)",
+    "sinonimos": ["sulfametoxazol", "bactrim"],
+    "grupos": ["trimetoprim"],
+    "efectos": []
+  },
+  {
+    "id": "warfarina",
+    "nombre": "Warfarina",
+    "sinonimos": [],
+    "grupos": ["cumarinico"],
+    "efectos": []
+  },
+  {
+    "id": "acenocumarol",
+    "nombre": "Acenocumarol",
+    "sinonimos": [],
+    "grupos": ["cumarinico"],
+    "efectos": [],
+    "nota": "Sin interacciones cargadas para acenocumarol: las cargadas para warfarina no se extrapolan [TODO fuente específica]."
+  },
+  {
+    "id": "simvastatina",
+    "nombre": "Simvastatina",
+    "sinonimos": [],
+    "grupos": ["estatina-cyp3a4"],
+    "efectos": []
+  },
+  {
+    "id": "lovastatina",
+    "nombre": "Lovastatina",
+    "sinonimos": [],
+    "grupos": ["estatina-cyp3a4"],
+    "efectos": [],
+    "nota": "Sin interacciones cargadas [TODO]."
+  },
+  {
+    "id": "clopidogrel",
+    "nombre": "Clopidogrel",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": []
+  },
+  {
+    "id": "omeprazol",
+    "nombre": "Omeprazol",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": []
+  },
+  {
+    "id": "sildenafil",
+    "nombre": "Sildenafil",
+    "sinonimos": [],
+    "grupos": ["ipde5"],
+    "efectos": []
+  },
+  {
+    "id": "tadalafil",
+    "nombre": "Tadalafil",
+    "sinonimos": [],
+    "grupos": ["ipde5"],
+    "efectos": []
+  },
+  {
+    "id": "isosorbide",
+    "nombre": "Isosorbide (mononitrato o dinitrato)",
+    "sinonimos": ["isosorbida"],
+    "grupos": ["nitrato"],
+    "efectos": []
+  },
+  {
+    "id": "nitroglicerina",
+    "nombre": "Nitroglicerina",
+    "sinonimos": [],
+    "grupos": ["nitrato"],
+    "efectos": []
+  },
+  {
+    "id": "tizanidina",
+    "nombre": "Tizanidina",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": []
+  },
+  {
+    "id": "hierro",
+    "nombre": "Sales de hierro (sulfato ferroso)",
+    "sinonimos": ["sulfato ferroso"],
+    "grupos": ["cation-polivalente"],
+    "efectos": []
+  },
+  {
+    "id": "calcio-oral",
+    "nombre": "Carbonato de calcio",
+    "sinonimos": [],
+    "grupos": ["cation-polivalente"],
+    "efectos": []
+  },
+  {
+    "id": "antiacido",
+    "nombre": "Antiácidos (hidróxido de aluminio/magnesio)",
+    "sinonimos": [],
+    "grupos": ["cation-polivalente"],
+    "efectos": []
+  },
+  {
+    "id": "ceftriaxona",
+    "nombre": "Ceftriaxona",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": []
+  },
+  {
+    "id": "calcio-iv",
+    "nombre": "Calcio intravenoso (gluconato o cloruro)",
+    "sinonimos": [],
+    "grupos": ["calcio-iv"],
+    "efectos": []
+  },
+  {
+    "id": "litio",
+    "nombre": "Litio",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": []
+  },
+  {
+    "id": "digoxina",
+    "nombre": "Digoxina",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": []
+  },
+  {
+    "id": "alopurinol",
+    "nombre": "Alopurinol",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": []
+  },
+  {
+    "id": "azatioprina",
+    "nombre": "Azatioprina",
+    "sinonimos": [],
+    "grupos": [],
+    "efectos": []
+  }
+]
