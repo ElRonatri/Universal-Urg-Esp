@@ -25,26 +25,26 @@ const calc: Calculadora = {
     num('plaq', 'Plaquetas', '×10³/µL', 1, 2000, { ayuda: 'Ej.: 150.000/µL = 150' }),
   ],
   calcular(v) {
-    const a = (Number(v.ast) / Number(v.astLsn) / Number(v.plaq)) * 100
+    const a = Math.round((Number(v.ast) / Number(v.astLsn) / Number(v.plaq)) * 100 * 100) / 100
     const cirrosis =
       a > 2
         ? 'cirrosis probable (> 2,0)'
-        : a < 1
-          ? 'cirrosis poco probable (< 1,0)'
+        : a <= 1
+          ? 'cirrosis poco probable (≤ 1,0)'
           : 'cirrosis indeterminada (1,0–2,0)'
     const fibrosis =
       a > 1.5
         ? 'fibrosis significativa probable (> 1,5)'
-        : a < 0.5
-          ? 'fibrosis significativa poco probable (< 0,5)'
+        : a <= 0.5
+          ? 'fibrosis significativa poco probable (≤ 0,5)'
           : 'fibrosis significativa indeterminada (0,5–1,5)'
     return resultado(
       'APRI',
       a,
       formatear(a, 2),
-      a > 2 ? 'alto' : a < 0.5 ? 'bajo' : 'intermedio',
+      a > 1.5 ? 'alto' : a <= 0.5 ? 'bajo' : 'intermedio',
       `${fibrosis}; ${cirrosis}`,
-      'APRI = (AST / LSN) / plaquetas (×10³/µL) × 100. Fibrosis significativa: < 0,5 / > 1,5. Cirrosis: < 1,0 / > 2,0.',
+      'APRI = (AST / LSN) / plaquetas (×10³/µL) × 100. Fibrosis significativa: ≤ 0,5 / > 1,5. Cirrosis: ≤ 1,0 / > 2,0.',
       '',
     )
   },

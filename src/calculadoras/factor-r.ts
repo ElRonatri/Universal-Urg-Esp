@@ -27,15 +27,24 @@ const calc: Calculadora = {
     num('faLsn', 'Límite superior normal de fosfatasa alcalina', 'U/L', 30, 500),
   ],
   calcular(v) {
-    const r = Number(v.alt) / Number(v.altLsn) / (Number(v.fa) / Number(v.faLsn))
-    const tramo = r >= 5 ? 'hepatocelular (R ≥ 5)' : r <= 2 ? 'colestásico (R ≤ 2)' : 'mixto (R entre 2 y 5)'
+    const xAlt = Number(v.alt) / Number(v.altLsn)
+    const xFa = Number(v.fa) / Number(v.faLsn)
+    const r = Math.round((xAlt / xFa) * 10) / 10
+    const tramo =
+      xAlt <= 2 && xFa <= 2
+        ? 'no cumple criterio de lesión hepática (ALT y FA ≤ 2 × LSN)'
+        : r >= 5
+          ? 'hepatocelular (R ≥ 5)'
+          : r <= 2
+            ? 'colestásico (R ≤ 2)'
+            : 'mixto (R entre 2 y 5)'
     return resultado(
       'Factor R',
       r,
       `R = ${formatear(r, 1)}`,
       'info',
       tramo,
-      'R = (ALT / LSN) ÷ (FA / LSN). ≥ 5: hepatocelular · ≤ 2: colestásico · entre 2 y 5: mixto.',
+      'Aplica si ALT o FA > 2 × LSN. R = (ALT / LSN) ÷ (FA / LSN). ≥ 5: hepatocelular · ≤ 2: colestásico · entre 2 y 5: mixto.',
       '',
     )
   },

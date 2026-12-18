@@ -12,7 +12,7 @@ const calc: Calculadora = {
     { cita: 'Ewing JA. Detecting alcoholism. The CAGE questionnaire. JAMA 1984;252:1905-1907', año: 1984 },
   ],
   revisado: false,
-  nota: 'Es tamizaje: un resultado positivo requiere evaluación clínica. Detecta mal el consumo de riesgo sin dependencia (considerar AUDIT).',
+  nota: 'Es tamizaje: un resultado positivo requiere evaluación clínica.',
   campos: [
     bool('cortar', '¿Ha sentido que debería disminuir (Cut down) lo que bebe?'),
     bool('molestia', '¿Le ha molestado (Annoyed) que lo critiquen por cómo bebe?'),
@@ -28,7 +28,7 @@ const calc: Calculadora = {
       t >= 2 ? 'alto' : 'bajo',
       t >= 2 ? 'tamizaje positivo (≥ 2)' : 'tamizaje negativo',
       '≥ 2 respuestas afirmativas se considera clínicamente significativo.',
-      t >= 2 ? 'Evaluación de consumo de alcohol y riesgo de abstinencia (CIWA-Ar si corresponde).' : '',
+      '',
     )
   },
 }

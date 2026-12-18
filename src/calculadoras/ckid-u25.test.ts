@@ -12,3 +12,9 @@ it('κ según la tabla de NIDDK', () => {
 // Hombre de 12 años, 150 cm, creatinina 0,6: 39 × 1,5 / 0,6 = 97,5.
 it('caso construido', () =>
   expect(ok(calc, { edad: 12, sexo: 'M', talla: 150, cr: 0.6 }).puntaje).toBeCloseTo(97.5))
+it('κ en los cambios de tramo', () => {
+  expect(kappa('M', 11.99)).toBeCloseTo(39.0, 1)
+  expect(kappa('F', 11.99)).toBeCloseTo(36.1, 1)
+  expect(kappa('M', 17.99)).toBeCloseTo(39.0 * 1.045 ** 5.99)
+  expect(kappa('F', 17.99)).toBeCloseTo(36.1 * 1.023 ** 5.99)
+})

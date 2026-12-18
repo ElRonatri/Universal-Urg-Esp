@@ -15,9 +15,13 @@ const calc: Calculadora = {
       cita: 'Lee TH et al. Derivation and prospective validation of a simple index for prediction of cardiac risk of major noncardiac surgery. Circulation 1999;100:1043-1049',
       año: 1999,
     },
+    {
+      cita: 'Ford MK, Beattie WS, Wijeysundera DN. Systematic review: prediction of perioperative cardiac complications and mortality by the revised cardiac risk index. Ann Intern Med 2010;152:26-35',
+      año: 2010,
+    },
   ],
   revisado: false,
-  nota: 'Predice peor en cirugía vascular y no predice bien la mortalidad. Las guías recientes (p. ej., CCS 2017) informan tasas mayores con medición sistemática de troponina.',
+  nota: 'Discrimina peor en cirugía vascular y no predice bien la mortalidad (Ford 2010).',
   campos: [
     bool('cirugia', 'Cirugía de alto riesgo (intraperitoneal, intratorácica o vascular suprainguinal)'),
     bool('isquemica', 'Antecedente de cardiopatía isquémica'),

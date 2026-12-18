@@ -42,11 +42,7 @@ const calc: Calculadora = {
       g === 3 ? 'alto' : g === 2 ? 'intermedio' : 'bajo',
       g === 3 ? 'grave (disfunción orgánica)' : g === 2 ? 'moderada' : 'leve',
       'Grado III: ≥ 1 disfunción orgánica. Grado II: ≥ 2 de leucocitos, fiebre ≥ 39 °C, edad ≥ 75, bilirrubina ≥ 5 o hipoalbuminemia. Grado I: el resto.',
-      g === 3
-        ? 'Soporte orgánico y drenaje biliar urgente cuando el paciente lo tolere.'
-        : g === 2
-          ? 'Drenaje biliar precoz además de antibióticos.'
-          : 'Antibióticos; drenaje si no responde.',
+      '',
     )
   },
 }

@@ -15,7 +15,7 @@ const calc: Calculadora = {
     },
   ],
   revisado: false,
-  nota: 'Preferir CKD-EPI 2021 (más exacta con VFG > 60). Creatinina trazable a IDMS. Se omite el coeficiente por raza de la ecuación original.',
+  nota: 'Menos exacta con VFG altas: sobre 60 se informa como > 60. Creatinina trazable a IDMS. Se omite el coeficiente por raza de la ecuación original.',
   campos: [
     num('cr', 'Creatinina', 'mg/dL', 0.1, 20),
     num('edad', 'Edad', 'años', 18, 120, { desdeContexto: 'edadAños' }),
@@ -26,7 +26,7 @@ const calc: Calculadora = {
     return resultado(
       'MDRD',
       vfg,
-      `${formatear(vfg, 0)} mL/min/1,73 m²`,
+      vfg > 60 ? '> 60 mL/min/1,73 m²' : `${formatear(vfg, 0)} mL/min/1,73 m²`,
       'info',
       'VFG estimada',
       'VFG = 175 × Cr^−1,154 × edad^−0,203 × 0,742 (mujer).',

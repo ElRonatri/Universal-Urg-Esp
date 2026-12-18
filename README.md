@@ -51,6 +51,11 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 - Nuevas: regla de Ottawa para HSA, ICH score, Hunt y Hess, WFNS, 4AT, RASS, regla de síncope de San Francisco, Canadian Syncope Risk Score, sPESI, YEARS, CRB-65, Centor/McIsaac, LRINEC, AIMS65, Maddrey, ABC (transfusión masiva), SIRS, QTc (Bazett, Fridericia y Framingham), gradiente A-a, Winter, FENa/FEUrea, peso predicho ARDSNet, Rumack-Matthew, PECARN lactante febril, PECARN trauma abdominal, Kocher, PRAM y criterios de Kawasaki.
 - Con `[TODO]`: riesgo por categoría del Canadian Syncope Risk Score, mortalidad intermedia de AIMS65 y peso ajustado. Se dejaron fuera los instrumentos con derechos de autor (MMSE, CAM).
 
+## Lote de urgencia, policlínico y hospitalización
+
+- **92 calculadoras** en total. Urgencia: criterios de Light, IMC, equivalencia de corticoides, Bacterial Meningitis Score, gravedad de colangitis (Tokio 2018), factor R, CKiD U25, CAGE, PAINAD y RCRI. Policlínico y hospitalización: MDRD, FIB-4, APRI, Padua, Glasgow Prognostic Score y BODE.
+- No incluidas por no poder verificar sus coeficientes en la fuente original: SCAP, ASCVD (Pooled Cohort Equations), Framingham 2008, Gupta MICA y ACEF II. Tampoco ISS (requiere AIS, con derechos de autor), Braden y MIDAS (licencia por revisar) ni biopsia de ganglio centinela en melanoma.
+
 ## Usarla
 
 - En línea: `https://elronatri.github.io/Universal-Urg-Esp/` (después del merge a `main`).

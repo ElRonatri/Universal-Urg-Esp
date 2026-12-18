@@ -16,9 +16,9 @@ const calc: Calculadora = {
   ],
   revisado: false,
   campos: [
-    bool('cancer', 'Cáncer activo', 3),
+    bool('cancer', 'Cáncer activo', 3, 'Metástasis o quimio/radioterapia en los últimos 6 meses'),
     bool('etv', 'ETV previa (excluida trombosis venosa superficial)', 3),
-    bool('movilidad', 'Movilidad reducida (reposo en cama ≥ 3 días)', 3),
+    bool('movilidad', 'Movilidad reducida', 3, 'Reposo en cama (con uso del baño) por ≥ 3 días'),
     bool('trombofilia', 'Trombofilia conocida', 3),
     bool('trauma', 'Trauma o cirugía reciente (≤ 1 mes)', 2),
     bool('edad', 'Edad ≥ 70 años'),

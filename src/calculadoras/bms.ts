@@ -16,7 +16,7 @@ const calc: Calculadora = {
     },
   ],
   revisado: false,
-  nota: 'No aplica a niños graves o con aspecto séptico, ni con antibiótico previo. Los 2 casos no detectados en la validación eran menores de 2 meses.',
+  nota: 'No aplica a niños graves o con aspecto séptico, con antibiótico previo, púrpura, derivación ventricular o neurocirugía reciente, inmunosupresión u otra infección bacteriana que requiera antibiótico. Los 2 casos no detectados en la validación eran menores de 2 meses.',
   campos: [
     bool('gram', 'Gram del LCR positivo', 2),
     bool('ranLcr', 'Neutrófilos en LCR ≥ 1.000/µL'),

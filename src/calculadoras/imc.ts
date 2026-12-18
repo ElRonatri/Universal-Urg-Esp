@@ -21,7 +21,7 @@ const calc: Calculadora = {
   ],
   calcular(v) {
     const m = Number(v.talla) / 100
-    const imc = Number(v.peso) / (m * m)
+    const imc = Math.round((Number(v.peso) / (m * m)) * 10) / 10
     const [nivel, tramo] =
       imc < 18.5
         ? (['intermedio', 'bajo peso (< 18,5)'] as const)

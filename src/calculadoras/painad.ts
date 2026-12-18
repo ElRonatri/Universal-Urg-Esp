@@ -50,7 +50,7 @@ const calc: Calculadora = {
       t,
       `${pts(t)} de 10`,
       'info',
-      t === 0 ? 'sin conductas de dolor observadas' : 'conductas sugerentes de dolor',
+      t === 0 ? 'sin conductas de dolor observadas' : 'puntaje > 0: correlacionar clínicamente',
       'Puntaje 0–10: a mayor puntaje, más conductas asociadas a dolor. Útil para seguir la respuesta a la analgesia.',
       t > 0 ? 'Evaluar causas de dolor y reevaluar tras la analgesia.' : '',
     )

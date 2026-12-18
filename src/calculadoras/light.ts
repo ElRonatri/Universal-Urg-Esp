@@ -15,7 +15,6 @@ const calc: Calculadora = {
     },
   ],
   revisado: false,
-  nota: 'Clasifica como exudado hasta un 25 % de los trasudados en pacientes con diuréticos (p. ej., insuficiencia cardiaca).',
   campos: [
     num('protPl', 'Proteínas en líquido pleural', 'g/dL', 0, 15),
     num('protS', 'Proteínas séricas', 'g/dL', 1, 15),
@@ -26,8 +25,9 @@ const calc: Calculadora = {
     }),
   ],
   calcular(v) {
-    const rProt = Number(v.protPl) / Number(v.protS)
-    const rLdh = Number(v.ldhPl) / Number(v.ldhS)
+    const r2 = (x: number) => Math.round(x * 100) / 100
+    const rProt = r2(Number(v.protPl) / Number(v.protS))
+    const rLdh = r2(Number(v.ldhPl) / Number(v.ldhS))
     const c1 = rProt > 0.5
     const c2 = rLdh > 0.6
     const c3 = Number(v.ldhPl) > (2 / 3) * Number(v.ldhLsn)

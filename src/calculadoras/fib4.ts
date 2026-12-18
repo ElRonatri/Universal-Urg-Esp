@@ -7,7 +7,7 @@ const calc: Calculadora = {
   nombre: 'FIB-4 (fibrosis hepática)',
   categoria: 'adulto',
   tags: ['fib4', 'fibrosis hepatica', 'hepatitis c', 'higado graso', 'cirrosis'],
-  poblacion: 'Adultos con hepatopatía crónica',
+  poblacion: 'Adultos con hepatitis C (cortes derivados en coinfección VIH/VHC)',
   fuentes: [
     {
       cita: 'Sterling RK et al. Development of a simple noninvasive index to predict significant fibrosis in patients with HIV/HCV coinfection. Hepatology 2006;43:1317-1325',
@@ -15,7 +15,7 @@ const calc: Calculadora = {
     },
   ],
   revisado: false,
-  nota: 'Derivado en coinfección VIH/VHC. Menos fiable en < 35 y > 65 años.',
+  nota: 'En otras hepatopatías (p. ej., hígado graso) se usan otros cortes: [TODO] sin fuente cargada.',
   campos: [
     num('edad', 'Edad', 'años', 18, 120, { desdeContexto: 'edadAños' }),
     num('ast', 'AST (GOT)', 'U/L', 1, 20000),
@@ -23,7 +23,8 @@ const calc: Calculadora = {
     num('plaq', 'Plaquetas', '×10³/µL', 1, 2000, { ayuda: 'Ej.: 150.000/µL = 150' }),
   ],
   calcular(v) {
-    const f = (Number(v.edad) * Number(v.ast)) / (Number(v.plaq) * Math.sqrt(Number(v.alt)))
+    const f =
+      Math.round(((Number(v.edad) * Number(v.ast)) / (Number(v.plaq) * Math.sqrt(Number(v.alt)))) * 100) / 100
     const [nivel, tramo] =
       f < 1.45
         ? (['bajo', '< 1,45: fibrosis avanzada poco probable'] as const)
