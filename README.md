@@ -60,14 +60,14 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 
 - Hecha con Electron: el .exe incluye su propio motor (Chromium) y todas sus librerías. **No necesita Python, Node ni instalar DLL** en el otro computador. Windows 10 u 11 de 64 bits.
 - Dos formatos: **instalador** (`Urgencias-Molina-<versión>-instalador.exe`, crea acceso directo) y **portable** (`…-portable.exe`, se ejecuta sin instalar, p. ej. desde un pendrive).
-- Se descargan desde GitHub: pestaña **Actions → "App de Windows" → la última ejecución → Artifacts**.
+- Se descargan desde la página de **Releases** del repositorio. Cada push a `main` con una versión nueva en `package.json` publica un release; los demás pushes dejan los .exe en **Actions → "App de Windows" → Artifacts**.
 - Sin red: la app bloquea toda conexión externa; los datos (favoritos, contexto) quedan solo en ese computador.
 - Como no está firmado digitalmente, Windows SmartScreen puede mostrar "Windows protegió su PC": **Más información → Ejecutar de todas formas**.
 - Compilar localmente en Windows: `npm ci && npm run build:win` (queda en `release/`). Probar sin empaquetar: `npm run escritorio`.
 
 ## Usarla
 
-- En línea: `https://elronatri.github.io/Universal-Urg-Esp/` (después del merge a `main`).
+- En línea: `https://elronatri.github.io/Universal-Urg-Esp/` .
 - **Instalar en el celular:** abrir la URL en Chrome (Android) → menú → _Instalar app_; en Safari (iPhone) → Compartir → _Agregar a pantalla de inicio_. Tras la primera carga funciona sin red.
 
 ## Desarrollo

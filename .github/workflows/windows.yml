@@ -2,7 +2,7 @@ name: App de Windows
 
 # Compila el instalador y el .exe portable en un Windows real.
 # En cada push quedan como "artifact" de la ejecución (Actions → la ejecución → Artifacts).
-# Además publica un release con ambos .exe para la versión de package.json (v<versión>),
+# En main, además publica un release con ambos .exe para la versión de package.json (v<versión>),
 # solo si ese release aún no existe: para un release nuevo, subir la versión.
 on:
   push:
@@ -37,7 +37,8 @@ jobs:
             release/*-portable.exe
           if-no-files-found: error
           retention-days: 30
-      - name: Publicar release (si no existe para esta versión)
+      - name: Publicar release (solo desde main, si no existe para esta versión)
+        if: github.ref == 'refs/heads/main'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
