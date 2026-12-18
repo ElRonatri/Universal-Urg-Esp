@@ -127,6 +127,14 @@
       {
         "id": "perc",
         "para": "Descartar TEP en baja probabilidad"
+      },
+      {
+        "id": "years",
+        "para": "Descartar TEP con dímero D"
+      },
+      {
+        "id": "spesi",
+        "para": "Pronóstico si se confirma TEP"
       }
     ],
     "patologias": [],
@@ -288,6 +296,10 @@
       {
         "id": "glasgow-blatchford",
         "para": "Hemorragia digestiva alta"
+      },
+      {
+        "id": "aims65",
+        "para": "Mortalidad en hemorragia digestiva alta"
       },
       {
         "id": "anion-gap",
@@ -506,7 +518,23 @@
         "fuente": null
       }
     ],
-    "calculadoras": [],
+    "calculadoras": [
+      {
+        "id": "ottawa-hsa",
+        "poblacion": "adulto",
+        "para": "Descartar hemorragia subaracnoidea"
+      },
+      {
+        "id": "hunt-hess",
+        "poblacion": "adulto",
+        "para": "Gravedad de la HSA"
+      },
+      {
+        "id": "wfns",
+        "poblacion": "adulto",
+        "para": "Gravedad de la HSA"
+      }
+    ],
     "patologias": [],
     "revisado": false
   },
@@ -631,7 +659,12 @@
         "fuente": "pantell"
       }
     ],
-    "calculadoras": [],
+    "calculadoras": [
+      {
+        "id": "pecarn-lactante-febril",
+        "para": "Bajo riesgo de infección bacteriana grave"
+      }
+    ],
     "patologias": ["infeccion-urinaria"],
     "nota": "Rochester y Step-by-Step no se implementaron: no se pudieron verificar todos sus criterios con la fuente original [TODO]. La referencia es la guía AAP 2021.",
     "revisado": false
@@ -796,6 +829,23 @@
         "para": "Gravedad de la neumonía"
       },
       {
+        "id": "crb65",
+        "para": "Gravedad de la neumonía sin urea"
+      },
+      {
+        "id": "years",
+        "para": "Descartar TEP con dímero D"
+      },
+      {
+        "id": "gradiente-aa",
+        "para": "Gases arteriales"
+      },
+      {
+        "id": "pram",
+        "poblacion": "pediatrico",
+        "para": "Gravedad de la crisis asmática"
+      },
+      {
         "id": "tal",
         "poblacion": "pediatrico",
         "para": "Obstrucción bronquial en lactantes"
@@ -936,6 +986,20 @@
       }
     ],
     "calculadoras": [
+      {
+        "id": "san-francisco-sincope",
+        "poblacion": "adulto",
+        "para": "Riesgo de evento grave"
+      },
+      {
+        "id": "canadian-sincope",
+        "poblacion": "adulto",
+        "para": "Riesgo de evento grave a 30 días"
+      },
+      {
+        "id": "qtc",
+        "para": "QT en el ECG"
+      },
       {
         "id": "cha2ds2-vasc",
         "para": "Si se diagnostica fibrilación auricular"
@@ -1269,6 +1333,11 @@
       {
         "id": "nexus",
         "para": "Imagen de columna cervical"
+      },
+      {
+        "id": "ich-score",
+        "poblacion": "adulto",
+        "para": "Si hay hemorragia intracerebral"
       },
       {
         "id": "glasgow-ped",

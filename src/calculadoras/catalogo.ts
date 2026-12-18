@@ -47,6 +47,34 @@ import superficieCorporal from './superficie-corporal'
 import parkland from './parkland'
 import reglaNueves from './regla-nueves'
 import goteo from './goteo'
+import ottawaHsa from './ottawa-hsa'
+import ichScore from './ich-score'
+import huntHess from './hunt-hess'
+import wfns from './wfns'
+import cuatroAt from './cuatro-at'
+import rass from './rass'
+import sanFranciscoSincope from './san-francisco-sincope'
+import canadianSincope from './canadian-sincope'
+import spesi from './spesi'
+import years from './years'
+import crb65 from './crb65'
+import centorMcisaac from './centor-mcisaac'
+import lrinec from './lrinec'
+import aims65 from './aims65'
+import maddrey from './maddrey'
+import abcTransfusion from './abc-transfusion'
+import sirs from './sirs'
+import qtc from './qtc'
+import gradienteAa from './gradiente-aa'
+import winter from './winter'
+import fena from './fena'
+import pesoPredicho from './peso-predicho'
+import rumackMatthew from './rumack-matthew'
+import pecarnLactanteFebril from './pecarn-lactante-febril'
+import pecarnAbdominal from './pecarn-abdominal'
+import kocher from './kocher'
+import pram from './pram'
+import kawasaki from './kawasaki'
 
 export const CATALOGO: Calculadora[] = [
   glasgow,
@@ -97,6 +125,34 @@ export const CATALOGO: Calculadora[] = [
   parkland,
   reglaNueves,
   goteo,
+  ottawaHsa,
+  ichScore,
+  huntHess,
+  wfns,
+  cuatroAt,
+  rass,
+  sanFranciscoSincope,
+  canadianSincope,
+  spesi,
+  years,
+  crb65,
+  centorMcisaac,
+  lrinec,
+  aims65,
+  maddrey,
+  abcTransfusion,
+  sirs,
+  qtc,
+  gradienteAa,
+  winter,
+  fena,
+  pesoPredicho,
+  rumackMatthew,
+  pecarnLactanteFebril,
+  pecarnAbdominal,
+  kocher,
+  pram,
+  kawasaki,
 ]
 
 export function calculadoraPorId(id: string): Calculadora | undefined {
