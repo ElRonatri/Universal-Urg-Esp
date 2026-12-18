@@ -302,6 +302,11 @@
         "para": "Mortalidad en hemorragia digestiva alta"
       },
       {
+        "id": "tokio-colangitis",
+        "poblacion": "adulto",
+        "para": "Gravedad de la colangitis"
+      },
+      {
         "id": "anion-gap",
         "para": "Acidosis metabólica"
       }
@@ -840,6 +845,11 @@
         "id": "gradiente-aa",
         "poblacion": "adulto",
         "para": "Gases arteriales"
+      },
+      {
+        "id": "light",
+        "poblacion": "adulto",
+        "para": "Derrame pleural: exudado o trasudado"
       },
       {
         "id": "pram",
@@ -1529,6 +1539,11 @@
       {
         "id": "na-corregido",
         "para": "Sodio en hiperglicemia"
+      },
+      {
+        "id": "bms",
+        "poblacion": "pediatrico",
+        "para": "Si hay pleocitosis en el LCR"
       }
     ],
     "patologias": [],

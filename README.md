@@ -51,9 +51,23 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 - Nuevas: regla de Ottawa para HSA, ICH score, Hunt y Hess, WFNS, 4AT, RASS, regla de síncope de San Francisco, Canadian Syncope Risk Score, sPESI, YEARS, CRB-65, Centor/McIsaac, LRINEC, AIMS65, Maddrey, ABC (transfusión masiva), SIRS, QTc (Bazett, Fridericia y Framingham), gradiente A-a, Winter, FENa/FEUrea, peso predicho ARDSNet, Rumack-Matthew, PECARN lactante febril, PECARN trauma abdominal, Kocher, PRAM y criterios de Kawasaki.
 - Con `[TODO]`: riesgo por categoría del Canadian Syncope Risk Score, mortalidad intermedia de AIMS65 y peso ajustado. Se dejaron fuera los instrumentos con derechos de autor (MMSE, CAM).
 
+## Lote de urgencia, policlínico y hospitalización
+
+- **92 calculadoras** en total. Urgencia: criterios de Light, IMC, equivalencia de corticoides, Bacterial Meningitis Score, gravedad de colangitis (Tokio 2018), factor R, CKiD U25, CAGE, PAINAD y RCRI. Policlínico y hospitalización: MDRD, FIB-4, APRI, Padua, Glasgow Prognostic Score y BODE.
+- No incluidas por no poder verificar sus coeficientes en la fuente original: SCAP, ASCVD (Pooled Cohort Equations), Framingham 2008, Gupta MICA y ACEF II. Tampoco ISS (requiere AIS, con derechos de autor), Braden y MIDAS (licencia por revisar) ni biopsia de ganglio centinela en melanoma.
+
+## App de Windows (.exe)
+
+- Hecha con Electron: el .exe incluye su propio motor (Chromium) y todas sus librerías. **No necesita Python, Node ni instalar DLL** en el otro computador. Windows 10 u 11 de 64 bits.
+- Dos formatos: **instalador** (`Urgencias-Molina-<versión>-instalador.exe`, crea acceso directo) y **portable** (`…-portable.exe`, se ejecuta sin instalar, p. ej. desde un pendrive).
+- Se descargan desde la página de **Releases** del repositorio. Cada push a `main` con una versión nueva en `package.json` publica un release; los demás pushes dejan los .exe en **Actions → "App de Windows" → Artifacts**.
+- Sin red: la app bloquea toda conexión externa; los datos (favoritos, contexto) quedan solo en ese computador.
+- Como no está firmado digitalmente, Windows SmartScreen puede mostrar "Windows protegió su PC": **Más información → Ejecutar de todas formas**.
+- Compilar localmente en Windows: `npm ci && npm run build:win` (queda en `release/`). Probar sin empaquetar: `npm run escritorio`.
+
 ## Usarla
 
-- En línea: `https://elronatri.github.io/Universal-Urg-Esp/` (después del merge a `main`).
+- En línea: `https://elronatri.github.io/Universal-Urg-Esp/` .
 - **Instalar en el celular:** abrir la URL en Chrome (Android) → menú → _Instalar app_; en Safari (iPhone) → Compartir → _Agregar a pantalla de inicio_. Tras la primera carga funciona sin red.
 
 ## Desarrollo

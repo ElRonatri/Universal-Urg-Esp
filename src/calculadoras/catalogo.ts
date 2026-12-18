@@ -75,6 +75,22 @@ import pecarnAbdominal from './pecarn-abdominal'
 import kocher from './kocher'
 import pram from './pram'
 import kawasaki from './kawasaki'
+import light from './light'
+import imc from './imc'
+import corticoides from './corticoides'
+import bms from './bms'
+import tokioColangitis from './tokio-colangitis'
+import factorR from './factor-r'
+import ckidU25 from './ckid-u25'
+import cage from './cage'
+import painad from './painad'
+import rcri from './rcri'
+import mdrd from './mdrd'
+import fib4 from './fib4'
+import apri from './apri'
+import padua from './padua'
+import gps from './gps'
+import bode from './bode'
 
 export const CATALOGO: Calculadora[] = [
   glasgow,
@@ -153,6 +169,22 @@ export const CATALOGO: Calculadora[] = [
   kocher,
   pram,
   kawasaki,
+  light,
+  imc,
+  corticoides,
+  bms,
+  tokioColangitis,
+  factorR,
+  ckidU25,
+  cage,
+  painad,
+  rcri,
+  mdrd,
+  fib4,
+  apri,
+  padua,
+  gps,
+  bode,
 ]
 
 export function calculadoraPorId(id: string): Calculadora | undefined {
