@@ -2,11 +2,11 @@ name: App de Windows
 
 # Compila el instalador y el .exe portable en un Windows real.
 # En cada push quedan como "artifact" de la ejecución (Actions → la ejecución → Artifacts).
-# Al subir una etiqueta v* (p. ej. v0.1.0) además se publica un release con ambos .exe.
+# Además publica un release con ambos .exe para la versión de package.json (v<versión>),
+# solo si ese release aún no existe: para un release nuevo, subir la versión.
 on:
   push:
     branches: [main, 'claude/**']
-    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -37,12 +37,17 @@ jobs:
             release/*-portable.exe
           if-no-files-found: error
           retention-days: 30
-      - name: Publicar release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publicar release (si no existe para esta versión)
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" release/*-instalador.exe release/*-portable.exe \
-            --title "Urgencias Molina $GITHUB_REF_NAME (Windows)" \
-            --notes-file .github/release-notas.md
+          v="v$(node -p "require('./package.json').version")"
+          if gh release view "$v" >/dev/null 2>&1; then
+            echo "El release $v ya existe: no se publica de nuevo (suba la versión en package.json para otro release)."
+          else
+            gh release create "$v" release/*-instalador.exe release/*-portable.exe \
+              --target "$GITHUB_SHA" \
+              --title "Urgencias Molina $v (Windows)" \
+              --notes-file .github/release-notas.md
+          fi
