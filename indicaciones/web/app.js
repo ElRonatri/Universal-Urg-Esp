@@ -513,6 +513,16 @@ async function iniciar() {
   $('enf-renombrar').addEventListener('click', enfermedadRenombrar)
   $('enf-eliminar').addEventListener('click', enfermedadEliminar)
   $('guardar').addEventListener('click', guardarTodo)
+  const botonTema = $('tema')
+  const NOMBRE_TEMA = { sistema: 'Sistema', oscuro: 'Oscuro', claro: 'Claro' }
+  const rotularTema = () =>
+    (botonTema.textContent = `Tema: ${NOMBRE_TEMA[globalThis.temaMolina.preferencia()]}`)
+  rotularTema()
+  botonTema.addEventListener('click', () => {
+    const { OPCIONES, preferencia, elegir } = globalThis.temaMolina
+    elegir(OPCIONES[(OPCIONES.indexOf(preferencia()) + 1) % OPCIONES.length])
+    rotularTema()
+  })
   $('copiar').addEventListener('click', async () => {
     await P.copiar(ui.texto.value)
     marcar('Copiado al portapapeles')
