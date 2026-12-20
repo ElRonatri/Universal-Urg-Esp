@@ -67,7 +67,7 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 
 ## Indicaciones Molina (app compacta para Windows)
 
-App aparte y muy liviana (`indicaciones/`) solo para guardar textos de indicaciones por enfermedad, con un perfil por médico.
+App **aparte** y muy liviana (`indicaciones/`) para computadores con pocos recursos: solo guarda textos de indicaciones por enfermedad, con un perfil por médico. **No reemplaza a la app completa** de arriba, que se sigue publicando en sus releases `v<versión>` (marcados como "Latest") para quien quiera el resto de las funciones. Ambas pueden convivir en el mismo computador y no comparten datos.
 
 - Izquierda: buscador (Ctrl+F; busca en nombre y texto) y listado de enfermedades; "+ Agregar enfermedad". Derecha: el texto de la enfermedad elegida, que se guarda solo al dejar de escribir (Ctrl+S guarda de inmediato) y se puede copiar.
 - Perfiles por médico (crear, renombrar, eliminar). Importar/exportar un perfil completo, una o varias enfermedades, o un respaldo de todos los perfiles (`.json`); ante nombres repetidos se elige omitir, reemplazar o duplicar.

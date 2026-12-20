@@ -7,6 +7,11 @@ name: App de Windows
 on:
   push:
     branches: [main, 'claude/**']
+    # La app compacta (indicaciones/) tiene su propio workflow: cambios solo ahí no recompilan esta.
+    paths-ignore:
+      - 'indicaciones/**'
+      - '.github/workflows/indicaciones.yml'
+      - '.github/release-notas-indicaciones.md'
   workflow_dispatch:
 
 permissions:

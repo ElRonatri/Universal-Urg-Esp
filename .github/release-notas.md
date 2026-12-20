@@ -2,6 +2,8 @@ App de apoyo clínico para Urgencias (adulto, pediatría y gineco-obstetricia), 
 
 > **Herramienta de apoyo: no reemplaza el criterio clínico. Verifique siempre las dosis.** Todos los datos clínicos están marcados como no revisados hasta que el médico responsable los revise.
 
+Para computadores con pocos recursos que solo necesitan guardar textos de indicaciones existe una app aparte y liviana, **Indicaciones Molina** (releases `indicaciones-v…`). Esta app completa se mantiene igual.
+
 ## Descargas
 
 - **`Urgencias-Molina-…-instalador.exe`**: instala la app para el usuario (sin permisos de administrador) y crea un acceso directo.

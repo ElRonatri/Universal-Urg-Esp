@@ -3,6 +3,7 @@ name: Indicaciones (Windows)
 # Compila "Indicaciones Molina" (Tauri, usa el WebView2 de Windows) en un Windows real.
 # En cada push que toque la app quedan el instalador y el .exe portable como "artifact".
 # En main, además publica el release indicaciones-v<versión de tauri.conf.json>, solo si aún no existe.
+# Es una app aparte: no reemplaza a la app completa (releases v<versión>), que sigue marcada como "Latest".
 on:
   push:
     branches: [main, 'claude/**']
@@ -63,6 +64,7 @@ jobs:
           else
             gh release create "$t" salida/*.exe \
               --target "$GITHUB_SHA" \
-              --title "Indicaciones Molina $VERSION (Windows)" \
-              --notes-file .github/release-notas-indicaciones.md
+              --title "Indicaciones Molina $VERSION (Windows, versión compacta)" \
+              --notes-file .github/release-notas-indicaciones.md \
+              --latest=false
           fi

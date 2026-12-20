@@ -1,4 +1,6 @@
-App liviana para guardar textos de indicaciones por enfermedad, con un perfil por médico. Windows 10/11 de 64 bits.
+Versión **compacta y aparte**, pensada para computadores con pocos recursos: solo guarda textos de indicaciones por enfermedad, con un perfil por médico. Windows 10/11 de 64 bits.
+
+No reemplaza a la app completa **Urgencias Molina** (calculadoras, dosis, interacciones, alta, apoyo diagnóstico), que se sigue descargando en sus propios releases (`v0.2.0` y siguientes). Ambas se pueden instalar en el mismo computador; no comparten datos.
 
 > **Herramienta de apoyo: no reemplaza el criterio clínico. Verifique siempre las dosis.** Los textos los escribe cada médico; la app no trae indicaciones precargadas. No guarde datos de pacientes.
 
