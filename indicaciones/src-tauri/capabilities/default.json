@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permisos mínimos: comandos propios y diálogos de abrir/guardar archivo.",
+  "description": "Permisos mínimos: comandos propios, diálogos de abrir/guardar archivo y tema de la barra de título.",
   "windows": ["main"],
-  "permissions": ["core:default", "dialog:allow-open", "dialog:allow-save"]
+  "permissions": ["core:default", "dialog:allow-open", "dialog:allow-save", "core:window:allow-set-theme"]
 }

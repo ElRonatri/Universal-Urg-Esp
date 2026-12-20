@@ -87,7 +87,7 @@ Los `weightDose` con `maxDailyMax` y sin `maxDailyPerKg` (28 fármacos, `esRango
 
 ## Indicaciones Molina (`indicaciones/`)
 
-- App aparte y liviana (Tauri v2 + WebView2) para textos de indicaciones por enfermedad y perfil de médico. Sin React, sin bundler, sin dependencias en la interfaz: `indicaciones/web/` (`logica.js` puro con `logica.test.js`, `plataforma.js` = disco/diálogos con Tauri o `localStorage` en navegador, `app.js` = interfaz).
+- App aparte y liviana (Tauri v2 + WebView2) para textos de indicaciones por enfermedad y perfil de médico. Sin React, sin bundler, sin dependencias en la interfaz: `indicaciones/web/` (`logica.js` puro con `logica.test.js`, `plataforma.js` = disco/diálogos con Tauri o `localStorage` en navegador, `app.js` = interfaz, `tema.js` = tema claro/oscuro, script clásico en `<head>` para aplicarlo antes de pintar; colores solo vía variables CSS de `estilos.css`).
 - No trae indicaciones precargadas: `ENFERMEDADES_BASE` son solo nombres; los textos los escribe cada médico. No agregar textos clínicos de ejemplo sin fuente.
 - Archivo `indicaciones.json` (formato `indicaciones-molina` v1). Las exportaciones llevan solo `{ nombre, texto }`, nunca ids; al importar se valida todo antes de escribir.
 - Rust (`indicaciones/src-tauri/src/main.rs`): comandos `cargar`, `cargar_respaldo`, `apartar_danado`, `guardar` (atómico + `.bak`), `ruta_datos`, `leer_archivo`/`escribir_archivo` (solo `.json`, con tope de tamaño) y `salir`. Al cerrar la ventana, Rust detiene el cierre y llama a `__antesDeCerrar` (guarda lo pendiente); si no responde en 3 s, cierra igual. Permisos mínimos en `capabilities/default.json`; CSP sin red.

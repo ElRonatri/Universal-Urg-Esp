@@ -15,6 +15,7 @@ El portable usa el WebView2 que viene con Windows 10/11 actualizados. En un Wind
 
 - Izquierda: buscador (Ctrl+F) y listado de enfermedades; busca en el nombre y en el texto. "+ Agregar enfermedad" usa lo escrito en el buscador como nombre.
 - Derecha: el texto de la enfermedad elegida. Se guarda solo al dejar de escribir; Ctrl+S guarda de inmediato. "Copiar" lo deja en el portapapeles.
+- Tema: botón "Tema" para elegir Sistema (sigue a Windows), Oscuro o Claro.
 - Perfil: cada médico tiene sus propias enfermedades e indicaciones.
 - Importar/Exportar: un perfil completo, una o varias enfermedades, o un respaldo de todos los perfiles (archivos `.json`). Al importar, si una enfermedad ya existe se elige omitirla, reemplazarla o agregarla como copia.
 
