@@ -85,6 +85,14 @@ npm test && npm run validate
 
 Los `weightDose` con `maxDailyMax` y sin `maxDailyPerKg` (28 fármacos, `esRangoDiario`) tienen su rango en mg/kg/**día**; la app los muestra como dosis diaria con aviso. Corregirlo en PedMed, no aquí.
 
+## Indicaciones Molina (`indicaciones/`)
+
+- App aparte y liviana (Tauri v2 + WebView2) para textos de indicaciones por enfermedad y perfil de médico. Sin React, sin bundler, sin dependencias en la interfaz: `indicaciones/web/` (`logica.js` puro con `logica.test.js`, `plataforma.js` = disco/diálogos con Tauri o `localStorage` en navegador, `app.js` = interfaz).
+- No trae indicaciones precargadas: `ENFERMEDADES_BASE` son solo nombres; los textos los escribe cada médico. No agregar textos clínicos de ejemplo sin fuente.
+- Archivo `indicaciones.json` (formato `indicaciones-molina` v1). Las exportaciones llevan solo `{ nombre, texto }`, nunca ids; al importar se valida todo antes de escribir.
+- Rust (`indicaciones/src-tauri/src/main.rs`): comandos `cargar`, `cargar_respaldo`, `apartar_danado`, `guardar` (atómico + `.bak`), `ruta_datos`, `leer_archivo`/`escribir_archivo` (solo `.json`, con tope de tamaño). Permisos mínimos en `capabilities/default.json`; CSP sin red.
+- Workflow `indicaciones.yml`: tests + build en Windows; release `indicaciones-v<versión>` desde `main` si no existe.
+
 ## Comandos
 
 `npm run dev | test | validate | lint | typecheck | build | e2e | sync:revision`. CI (`.github/workflows/ci.yml`): lint, typecheck, test, validate, build. Despliegue a Pages desde `main` (`deploy.yml`).

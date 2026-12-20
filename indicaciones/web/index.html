@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indicaciones Molina</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="barra">
+      <strong class="marca">Indicaciones</strong>
+      <label class="perfil">
+        Perfil
+        <select id="perfil" aria-label="Perfil de médico"></select>
+      </label>
+      <button id="perfil-nuevo" title="Crear un perfil de médico">+ Perfil</button>
+      <button id="perfil-renombrar">Renombrar</button>
+      <button id="perfil-eliminar">Eliminar</button>
+      <span class="espacio"></span>
+      <button id="importar">Importar…</button>
+      <button id="exportar">Exportar…</button>
+    </header>
+
+    <main class="paneles">
+      <section class="izquierda" aria-label="Enfermedades">
+        <input
+          id="buscar"
+          type="search"
+          placeholder="Buscar enfermedad o texto…  (Ctrl+F)"
+          aria-label="Buscar"
+          autocomplete="off"
+        />
+        <ul id="lista" class="lista" role="listbox" aria-label="Lista de enfermedades"></ul>
+        <div class="pie-lista">
+          <button id="agregar" class="primario">+ Agregar enfermedad</button>
+          <span id="cuenta"></span>
+        </div>
+      </section>
+
+      <section class="derecha" aria-label="Indicaciones">
+        <div id="vacio" class="vacio">Seleccione o agregue una enfermedad.</div>
+        <div id="editor" class="editor" hidden>
+          <div class="cabecera">
+            <h1 id="titulo"></h1>
+            <button id="enf-renombrar">Renombrar</button>
+            <button id="enf-eliminar">Eliminar</button>
+            <span class="espacio"></span>
+            <span id="estado" class="estado" aria-live="polite"></span>
+            <button id="copiar">Copiar</button>
+            <button id="guardar" class="primario">Guardar (Ctrl+S)</button>
+          </div>
+          <textarea
+            id="texto"
+            spellcheck="true"
+            maxlength="200000"
+            aria-label="Indicaciones"
+            placeholder="Escriba aquí las indicaciones para esta enfermedad (no escriba datos del paciente)."
+          ></textarea>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <span
+        >Herramienta de apoyo: no reemplaza el criterio clínico. Verifique siempre las dosis. No guarde datos
+        de pacientes.</span
+      >
+      <span id="ruta" class="ruta"></span>
+    </footer>
+
+    <dialog id="dialogo">
+      <form method="dialog" id="dialogo-form">
+        <p id="dialogo-mensaje"></p>
+        <div id="dialogo-cuerpo"></div>
+        <div id="dialogo-botones" class="botones"></div>
+      </form>
+    </dialog>
+  </body>
+</html>

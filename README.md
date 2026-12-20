@@ -65,6 +65,17 @@ Aplicación web instalable (PWA) y **100 % offline** de apoyo clínico para el S
 - Como no está firmado digitalmente, Windows SmartScreen puede mostrar "Windows protegió su PC": **Más información → Ejecutar de todas formas**.
 - Compilar localmente en Windows: `npm ci && npm run build:win` (queda en `release/`). Probar sin empaquetar: `npm run escritorio`.
 
+## Indicaciones Molina (app compacta para Windows)
+
+App aparte y muy liviana (`indicaciones/`) solo para guardar textos de indicaciones por enfermedad, con un perfil por médico.
+
+- Izquierda: buscador (Ctrl+F; busca en nombre y texto) y listado de enfermedades; "+ Agregar enfermedad". Derecha: el texto de la enfermedad elegida, que se guarda solo al dejar de escribir (Ctrl+S guarda de inmediato) y se puede copiar.
+- Perfiles por médico (crear, renombrar, eliminar). Importar/exportar un perfil completo, una o varias enfermedades, o un respaldo de todos los perfiles (`.json`); ante nombres repetidos se elige omitir, reemplazar o duplicar.
+- Hecha con Tauri: usa el WebView2 que ya trae Windows 10/11, sin motor propio ni dependencias, por lo que el .exe pesa pocos MB y consume poca memoria. Interfaz en HTML/CSS/JS sin librerías.
+- Datos en un solo archivo `indicaciones.json` (escritura atómica y copia `indicaciones.bak.json` del guardado anterior; si el archivo se daña, se aparta y se recupera el respaldo). Modo portátil: si junto al .exe hay una carpeta `datos`, se usa esa.
+- Releases `indicaciones-v<versión>` (versión en `indicaciones/src-tauri/tauri.conf.json` y `Cargo.toml`); los demás pushes dejan los .exe en **Actions → "Indicaciones (Windows)" → Artifacts**.
+- Desarrollo: la interfaz se puede abrir en un navegador (`indicaciones/web/index.html` servido por HTTP; guarda en `localStorage`). `npm run indicaciones` abre la app de escritorio (requiere Rust); `npm run build:indicaciones` compila. Tests: `npx vitest run indicaciones` y `cargo test --manifest-path indicaciones/src-tauri/Cargo.toml`.
+
 ## Usarla
 
 - En línea: `https://elronatri.github.io/Universal-Urg-Esp/` .
