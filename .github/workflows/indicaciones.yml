@@ -1,0 +1,70 @@
+name: Indicaciones (Windows)
+
+# Compila "Indicaciones Molina" (Tauri, usa el WebView2 de Windows) en un Windows real.
+# En cada push que toque la app quedan el instalador y el .exe portable como "artifact".
+# En main, además publica el release indicaciones-v<versión de tauri.conf.json>, solo si aún no existe.
+# Es una app aparte: no reemplaza a la app completa (releases v<versión>), que sigue marcada como "Latest".
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths:
+      - 'indicaciones/**'
+      - '.github/workflows/indicaciones.yml'
+      - '.github/release-notas-indicaciones.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Esta app no usa Electron: no descargar su binario en npm ci.
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: indicaciones/src-tauri
+      - run: npm ci
+      - run: npx vitest run indicaciones
+      - run: cargo test --manifest-path indicaciones/src-tauri/Cargo.toml
+      - run: npm run build:indicaciones
+      - name: Renombrar ejecutables
+        shell: bash
+        run: |
+          v="$(node -p "require('./indicaciones/src-tauri/tauri.conf.json').version")"
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+          mkdir salida
+          cp indicaciones/src-tauri/target/release/bundle/nsis/*-setup.exe "salida/Indicaciones-Molina-$v-instalador.exe"
+          cp indicaciones/src-tauri/target/release/indicaciones-molina.exe "salida/Indicaciones-Molina-$v-portable.exe"
+          ls -l salida
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Indicaciones-Molina-Windows
+          path: salida/*.exe
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publicar release (solo desde main, si no existe para esta versión)
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t="indicaciones-v$VERSION"
+          if gh release view "$t" >/dev/null 2>&1; then
+            echo "El release $t ya existe: suba la versión en tauri.conf.json y Cargo.toml para otro release."
+          else
+            gh release create "$t" salida/*.exe \
+              --target "$GITHUB_SHA" \
+              --title "Indicaciones Molina $VERSION (Windows, versión compacta)" \
+              --notes-file .github/release-notas-indicaciones.md \
+              --latest=false
+          fi

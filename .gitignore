@@ -5,3 +5,5 @@ dev-dist
 *.log
 dist-escritorio
 release
+indicaciones/src-tauri/target
+indicaciones/src-tauri/gen
