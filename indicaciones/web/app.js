@@ -362,7 +362,7 @@ async function importar() {
   } catch (e) {
     return aviso(`No se importó nada: ${mensajeDe(e)}`)
   }
-  volcarEditor()
+  guardarSiHayCambios()
   let lista = r.enfermedades
   if (r.tipo === 'perfiles') {
     const nombres = r.perfiles.map((p) => `• ${p.nombre} (${p.enfermedades.length})`).join('\n')
@@ -408,7 +408,7 @@ async function importar() {
 }
 
 async function exportar() {
-  volcarEditor()
+  guardarSiHayCambios()
   const e = enfermedadSel()
   const opciones = [{ valor: 'perfil', texto: `Perfil completo: ${perfil.nombre}`, clase: 'primario' }]
   if (e) opciones.push({ valor: 'actual', texto: `Solo la enfermedad seleccionada: ${e.nombre}` })
@@ -554,6 +554,15 @@ async function iniciar() {
   document.addEventListener('keydown', teclas)
   document.addEventListener('visibilitychange', guardarSiHayCambios)
   window.addEventListener('pagehide', guardarSiHayCambios)
+  // La app de escritorio llama a esto al cerrar la ventana: guarda lo pendiente y recién entonces sale.
+  globalThis.__antesDeCerrar = async () => {
+    try {
+      guardarSiHayCambios()
+      await cola
+    } finally {
+      await P.salir()
+    }
+  }
 
   P.rutaDatos().then((r) => ($('ruta').textContent = `Datos: ${r}`))
   ui.buscar.focus()

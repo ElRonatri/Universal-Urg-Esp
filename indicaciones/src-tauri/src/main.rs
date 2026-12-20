@@ -5,7 +5,8 @@
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use tauri::{AppHandle, Manager};
 
@@ -13,6 +14,11 @@ const ARCHIVO: &str = "indicaciones.json";
 const RESPALDO: &str = "indicaciones.bak.json";
 /// Límite para importar/guardar: muy por sobre lo que ocupa texto real, evita cargar archivos ajenos.
 const MAX_BYTES: u64 = 50 * 1024 * 1024;
+/// Al cerrar la ventana se le pide a la interfaz que guarde; si no responde en este plazo, se cierra igual.
+const PLAZO_CIERRE: Duration = Duration::from_secs(3);
+
+static CERRANDO: AtomicBool = AtomicBool::new(false);
+static SALIR: AtomicBool = AtomicBool::new(false);
 
 /// Modo portátil: si junto al .exe hay una carpeta `datos`, se usa esa; si no, la carpeta de datos del usuario.
 fn carpeta_datos(app: &AppHandle) -> Result<PathBuf, String> {
@@ -37,7 +43,9 @@ fn leer_si_existe(ruta: &Path) -> Result<String, String> {
 }
 
 fn es_json(ruta: &Path) -> bool {
-    ruta.extension().map(|e| e.eq_ignore_ascii_case("json")).unwrap_or(false)
+    ruta.extension()
+        .map(|e| e.eq_ignore_ascii_case("json"))
+        .unwrap_or(false)
 }
 
 #[tauri::command]
@@ -56,9 +64,13 @@ fn apartar_en(dir: &Path) -> Result<String, String> {
     if !origen.exists() {
         return Ok(String::new());
     }
-    let marca = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
+    let marca = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_millis())
+        .unwrap_or(0);
     let destino = dir.join(format!("indicaciones.danado-{marca}.json"));
-    fs::rename(&origen, &destino).map_err(|e| format!("No se pudo apartar el archivo dañado: {e}"))?;
+    fs::rename(&origen, &destino)
+        .map_err(|e| format!("No se pudo apartar el archivo dañado: {e}"))?;
     Ok(destino.display().to_string())
 }
 
@@ -71,8 +83,10 @@ fn guardar_en(dir: &Path, contenido: &str) -> Result<(), String> {
     let temporal = dir.join("indicaciones.tmp");
     {
         let mut f = fs::File::create(&temporal).map_err(|e| format!("No se pudo guardar: {e}"))?;
-        f.write_all(contenido.as_bytes()).map_err(|e| format!("No se pudo guardar: {e}"))?;
-        f.sync_all().map_err(|e| format!("No se pudo guardar: {e}"))?;
+        f.write_all(contenido.as_bytes())
+            .map_err(|e| format!("No se pudo guardar: {e}"))?;
+        f.sync_all()
+            .map_err(|e| format!("No se pudo guardar: {e}"))?;
     }
     if destino.exists() {
         // Si falla la copia de respaldo se sigue: lo importante es no perder lo que se está guardando.
@@ -103,11 +117,16 @@ fn leer_archivo(ruta: String) -> Result<String, String> {
     if !es_json(&ruta) {
         return Err("Solo se pueden importar archivos .json".into());
     }
-    let largo = fs::metadata(&ruta).map_err(|e| format!("No se pudo leer el archivo: {e}"))?.len();
+    let largo = fs::metadata(&ruta)
+        .map_err(|e| format!("No se pudo leer el archivo: {e}"))?
+        .len();
     if largo > MAX_BYTES {
-        return Err("El archivo es demasiado grande para ser una exportación de indicaciones".into());
+        return Err(
+            "El archivo es demasiado grande para ser una exportación de indicaciones".into(),
+        );
     }
-    fs::read_to_string(&ruta).map_err(|e| format!("No se pudo leer el archivo (¿está en UTF-8?): {e}"))
+    fs::read_to_string(&ruta)
+        .map_err(|e| format!("No se pudo leer el archivo (¿está en UTF-8?): {e}"))
 }
 
 /// Solo archivos .json elegidos por el usuario en el diálogo de exportar.
@@ -120,6 +139,13 @@ fn escribir_archivo(ruta: String, contenido: String) -> Result<(), String> {
     fs::write(&ruta, contenido).map_err(|e| format!("No se pudo escribir el archivo: {e}"))
 }
 
+/// La interfaz lo llama cuando terminó de guardar al cerrar.
+#[tauri::command]
+fn salir(app: AppHandle) {
+    SALIR.store(true, Ordering::SeqCst);
+    app.exit(0);
+}
+
 fn main() {
     tauri::Builder::default()
         // Una sola ventana: si ya está abierta, se trae al frente en vez de abrir otra copia.
@@ -130,6 +156,32 @@ fn main() {
             }
         }))
         .plugin(tauri_plugin_dialog::init())
+        // Cerrar la ventana no corta un guardado pendiente: primero guarda la interfaz y luego sale.
+        .on_window_event(|window, event| {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if SALIR.load(Ordering::SeqCst) {
+                    return;
+                }
+                api.prevent_close();
+                if CERRANDO.swap(true, Ordering::SeqCst) {
+                    return;
+                }
+                let app = window.app_handle().clone();
+                let pedido = app.get_webview_window(window.label()).map(|w| {
+                    w.eval("globalThis.__antesDeCerrar ? globalThis.__antesDeCerrar() : window.__TAURI__.core.invoke('salir')")
+                });
+                if !matches!(pedido, Some(Ok(()))) {
+                    SALIR.store(true, Ordering::SeqCst);
+                    app.exit(0);
+                    return;
+                }
+                std::thread::spawn(move || {
+                    std::thread::sleep(PLAZO_CIERRE);
+                    SALIR.store(true, Ordering::SeqCst);
+                    app.exit(0);
+                });
+            }
+        })
         .invoke_handler(tauri::generate_handler![
             cargar,
             cargar_respaldo,
@@ -137,7 +189,8 @@ fn main() {
             guardar,
             ruta_datos,
             leer_archivo,
-            escribir_archivo
+            escribir_archivo,
+            salir
         ])
         .run(tauri::generate_context!())
         .expect("no se pudo iniciar Indicaciones Molina");
@@ -148,7 +201,8 @@ mod tests {
     use super::*;
 
     fn carpeta(nombre: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("indicaciones-test-{nombre}-{}", std::process::id()));
+        let d =
+            std::env::temp_dir().join(format!("indicaciones-test-{nombre}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         d

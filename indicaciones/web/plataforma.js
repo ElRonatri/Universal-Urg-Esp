@@ -19,6 +19,9 @@ export async function guardar(contenido) {
   localStorage.setItem(CLAVE, contenido)
 }
 
+/** Cierra la app de escritorio (tras guardar). En el navegador no hace nada. */
+export const salir = () => (T ? invoke('salir') : Promise.resolve())
+
 export const rutaDatos = () => (T ? invoke('ruta_datos') : Promise.resolve('almacenamiento del navegador'))
 
 const FILTROS = [{ name: 'Indicaciones (JSON)', extensions: ['json'] }]
